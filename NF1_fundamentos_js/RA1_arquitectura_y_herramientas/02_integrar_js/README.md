@@ -102,7 +102,7 @@ En la consola verás: `Cannot set properties of null (setting 'innerHTML')` → 
 | `async` | `<script src="app.js" async></script>` | Descarga en paralelo y ejecuta **en cuanto llega**, sin orden. Para scripts independientes (analíticas…). |
 
 > 📒 Si un script toca elementos de la página → ponlo **al final del `body`** o usa **`defer`**.
-> Si usa `prompt` o `document.write` para escribir la página (como en muchos ejercicios de clase), puede ir en el `head`.
+> Si usa `prompt` o `document.write` para escribir la página, puede ir en el `head`.
 
 > ✍️ **Tu turno 2** — En `practica.js` añade esta línea: `document.getElementById("salida").innerHTML = "Escrito desde practica.js";`. Recarga y mira la consola: sale `Cannot set properties of null`. **Arréglalo sin mover la etiqueta del `<head>`**, solo añadiéndole un atributo.
 
@@ -116,8 +116,8 @@ En la consola verás: `Cannot set properties of null (setting 'innerHTML')` → 
 console.log("Total:", 25);          // 1. En la consola (F12). Para depurar.
 alert("Bienvenido");                // 2. Ventana emergente. Bloquea hasta pulsar Aceptar.
 document.write("<h2>Hola</h2>");    // 3. Escribe directamente en el documento.
-document.getElementById("salida").innerHTML = "<b>Hola</b>";   // 4. Inserta HTML dentro de un elemento.
-document.getElementById("salida").textContent = "<b>Hola</b>"; // 5. Inserta TEXTO plano (las etiquetas se ven tal cual).
+document.getElementById("salida").innerHTML = "<b>Hola</b>";   // 4. Inserta HTML.
+document.getElementById("salida").textContent = "<b>Hola</b>"; // 5. Inserta texto plano.
 ```
 
 | Método | Dónde se ve | Interpreta etiquetas HTML | Nota |
@@ -125,7 +125,7 @@ document.getElementById("salida").textContent = "<b>Hola</b>"; // 5. Inserta TEX
 | `console.log()` | Consola del navegador | — | Solo lo ve el programador. Acepta varios valores separados por comas. |
 | `alert()` | Ventana emergente | No | Detiene el script hasta pulsar Aceptar. |
 | `document.write()` | En la página, donde está el script | Sí | Si se usa **después** de cargar la página (por ejemplo en un clic), **borra toda la página**. Solo para pruebas. |
-| `elemento.innerHTML` | Dentro de un elemento | **Sí** | La más usada en clase. |
+| `elemento.innerHTML` | Dentro de un elemento | **Sí** | La más usada. |
 | `elemento.textContent` | Dentro de un elemento | **No** | Más segura si el texto viene del usuario. |
 
 > 📒
@@ -146,8 +146,8 @@ document.getElementById("salida").textContent = "<b>Hola</b>"; // 5. Inserta TEX
 ## 7. `prompt()` y `confirm()`
 
 ```js
-let nombre = prompt("¿Cómo te llamas?", "p.ej. Ana");   // devuelve el texto escrito, o null si cancela
-let seguir = confirm("¿Quieres continuar?");            // devuelve true (Aceptar) o false (Cancelar)
+let nombre = prompt("¿Cómo te llamas?", "p.ej. Ana");   // el texto escrito, o null si cancela
+let seguir = confirm("¿Quieres continuar?");            // true (Aceptar) o false (Cancelar)
 ```
 
 **MUY IMPORTANTE:** `prompt` **siempre devuelve un texto** (`string`), aunque el usuario escriba un número:
@@ -172,7 +172,8 @@ console.log(x + y);                     // 8   ✅
 <script>
     function comprobar() {
         let edad = parseInt(document.getElementById("edad").value);  // .value = lo escrito (string)
-        document.getElementById("mensaje").innerHTML = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+        let texto = edad >= 18 ? "Mayor de edad" : "Menor de edad";
+        document.getElementById("mensaje").innerHTML = texto;
     }
 </script>
 ```

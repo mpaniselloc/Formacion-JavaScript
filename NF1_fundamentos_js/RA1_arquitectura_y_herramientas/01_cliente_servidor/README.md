@@ -9,7 +9,7 @@ Antes de escribir una sola línea de JavaScript hay que saber **dónde se ejecut
 - **01-E:** Frameworks y bibliotecas.
 - **01-F:** Frontend, Backend y Full stack.
 
-> ✍️ **Cómo trabajar esta lección:** es teoría, así que los **Tu turno** se hacen **en tu cuaderno** o en la consola del navegador (F12). No pases al siguiente apartado sin hacerlo. Las soluciones están al final.
+> ✍️ **Cómo trabajar esta lección:** abre [`practica.md`](practica.md) en tu editor. Es teoría, así que cada **Tu turno** se contesta ahí por escrito (algunos necesitan la consola del navegador, F12). No pases al siguiente apartado sin hacerlo. Las soluciones están al final.
 
 ---
 
@@ -22,17 +22,7 @@ La web funciona con un modelo de **petición y respuesta** (*request / response*
 - El **cliente** es el programa que **pide** algo. En la web, el cliente es el **navegador** (Chrome, Firefox, Edge…).
 - El **servidor** es el ordenador/programa que **recibe** la petición, la **procesa** y **devuelve** una respuesta (Apache, Nginx, Node.js…).
 
-```
-   CLIENTE (navegador)                         SERVIDOR (Apache, Node…)
- ┌───────────────────┐   1. Petición HTTP    ┌──────────────────────┐
- │                   │ ────────────────────▶ │ 2. Procesa:          │
- │  El usuario       │   GET /index.html     │   - ejecuta PHP/Node │
- │  escribe una URL  │                       │   - consulta la BD   │
- │  o pulsa un botón │ ◀──────────────────── │   - genera la página │
- │ 4. Renderiza y    │   3. Respuesta HTTP   │                      │
- │    ejecuta el JS  │   200 OK + HTML/CSS/JS│                      │
- └───────────────────┘                       └──────────────────────┘
-```
+![Esquema cliente/servidor: 1. petición, 2. procesamiento, 3. respuesta, 4. renderizado](esquema_cliente_servidor.svg)
 
 ## 2. Los 4 pasos (apréndetelos con nombre)
 
@@ -48,7 +38,7 @@ La web funciona con un modelo de **petición y respuesta** (*request / response*
 > - El código de **cliente** (JavaScript) se ejecuta **en el navegador del usuario**, cuando la página ya ha llegado.
 > - El servidor puede atender a **muchos clientes** a la vez.
 
-> ✍️ **Tu turno 1** — Cierra los apuntes y **dibuja en tu cuaderno** el esquema cliente/servidor con los 4 pasos numerados y con su nombre. Después abre cualquier web, pulsa **F12 → Red (Network)** y recarga: apunta el **código de estado** de la primera petición y el **tipo** de tres archivos que haya descargado el cliente.
+> ✍️ **Tu turno 1** — Cierra los apuntes y **dibuja en tu cuaderno** el esquema cliente/servidor con los 4 pasos numerados y con su nombre. Después abre cualquier web, pulsa **F12 → Red (Network)** y recarga: apunta el **código de estado** de la primera petición y el **tipo** de tres archivos que haya descargado el cliente. Por último: ¿en qué paso se ejecuta una **consulta SQL**? ¿Y un `alert()` de JavaScript?
 
 ## 3. ¿Y qué gana el entorno cliente?
 
@@ -59,6 +49,8 @@ Si una tarea se puede hacer en el navegador (validar un formulario, mostrar u oc
 - La experiencia del usuario es más **fluida e interactiva**.
 
 Pero ojo: **lo que se ejecuta en el cliente lo puede ver y modificar el usuario** (F12). Por eso las validaciones importantes (precios, permisos, contraseñas) **siempre se repiten en el servidor**.
+
+> 📒 Las validaciones de JavaScript dan **comodidad** al usuario; las del servidor dan **seguridad**.
 
 ---
 
@@ -136,7 +128,11 @@ Pero ojo: **lo que se ejecuta en el cliente lo puede ver y modificar el usuario*
 | **Asíncrono:** puede pedir datos sin recargar la página (AJAX/fetch). | Puede estar **desactivado** en el navegador del usuario. |
 | **Versátil:** front (navegador) y back (Node.js) → *full stack* con un solo lenguaje. | Pequeñas **diferencias entre navegadores** (sobre todo en versiones antiguas). |
 
-> ✍️ **Tu turno 3** — Comprueba la desventaja del **código visible**: en cualquier web, F12 → **Fuentes (Sources)** y abre un archivo `.js`. Luego, en la consola, escribe `document.body.style.background = "pink"`: acabas de **modificar** la página desde el cliente. Por último, reproduce en tu cuaderno la tabla de ventajas y desventajas con **al menos 3 filas**.
+> ✍️ **Tu turno 3** — En cualquier web:
+> 1. F12 → **Fuentes (Sources)** y abre un archivo `.js`. ¿Puedes leer su código?
+> 2. En la consola, escribe `document.body.style.background = "pink"` y después recarga con **F5**. ¿Sigue rosa? ¿Por qué?
+> 3. Una tienda calcula el precio final **solo con JavaScript** y el servidor se lo cree. ¿Qué problema hay y cómo lo arreglarías?
+> 4. Sin mirar, escribe **tres ventajas y tres desventajas** de JavaScript.
 
 ---
 
@@ -176,9 +172,15 @@ Pero ojo: **lo que se ejecuta en el cliente lo puede ver y modificar el usuario*
   Ejemplo: usas jQuery para seleccionar un elemento cuando lo necesitas.
 - **Framework:** una **estructura base** con reglas que **debes seguir**. **El framework tiene el control** y es él quien llama a tu código cuando hace falta. Esto se llama **inversión de control**.
 
+| | Biblioteca | Framework |
+|---|---|---|
+| Quién manda | **Tú llamas** a su código | **Él llama** a tu código |
+| Libertad | Mucha: tú organizas el proyecto | Menos: sigues sus normas |
+| Se parece a… | Una caja de herramientas | Una casa con la estructura ya hecha |
+
 > 📒 Frase para recordar: *"Con una biblioteca, **tú llamas** al código; con un framework, **el framework llama** a tu código (inversión de control)."*
 
-> ✍️ **Tu turno 4** — Sin mirar la tabla de abajo, escribe en tu cuaderno si cada uno es **framework** o **biblioteca**: React, Angular, jQuery, Vue.js, Lodash, Svelte. Luego compruébalo con la tabla.
+> ✍️ **Tu turno 4** — Sin mirar la tabla de abajo, escribe en tu cuaderno si cada uno es **framework** o **biblioteca**: React, Angular, jQuery, Vue.js, Lodash, Svelte. Luego compruébalo con la tabla. Explica también la diferencia **con tus palabras** y cita **tres editores** con **tres características** de uno bueno.
 
 ## 14. Los más conocidos del entorno cliente
 
@@ -281,13 +283,13 @@ Contesta en **un par de párrafos**: *"¿Qué es un framework? Explica la difere
 
 ## 🧭 Soluciones de «Tu turno»
 
-**Tu turno 1.** Petición → Procesamiento → Respuesta → Renderizado. La primera petición (el HTML) suele dar **200** (o 304 si viene de caché). Tipos habituales: `document` (HTML), `stylesheet` (CSS), `script` (JS), `png`/`webp` (imágenes), `fetch`/`xhr` (datos).
+**Tu turno 1.** Petición → Procesamiento → Respuesta → Renderizado. La consulta SQL se ejecuta en el **procesamiento** (servidor) y el `alert()` en el **renderizado** (navegador). La primera petición (el HTML) suele dar **200** (o 304 si viene de caché). Tipos habituales: `document` (HTML), `stylesheet` (CSS), `script` (JS), `png`/`webp` (imágenes), `fetch`/`xhr` (datos).
 
 **Tu turno 2.** `2 + 3` da `5` al instante: el navegador **interpreta** sin compilar. `typeof dato` da `"number"` y luego `"string"`: la misma variable cambia de tipo (**tipado dinámico**). Características: interpretado · tipado dinámico y débil · orientado a eventos · integrado en otra aplicación · fácil de aprender · código visible.
 
-**Tu turno 3.** Has podido leer y modificar la página desde el navegador: por eso el JS del cliente **no es seguro** para lógica crítica (precios, permisos) y hay que validar también en el servidor.
+**Tu turno 3.** (1) Sí: el JS del cliente es visible. (2) No: solo cambiaste la **copia de tu navegador**; con F5 haces una petición nueva y el servidor devuelve la página original. (3) El usuario puede **cambiar el precio que se envía**: JavaScript puede mostrar el total, pero el servidor debe **recalcularlo** con los datos de su base de datos. (4) Ver la tabla del apartado 9.
 
-**Tu turno 4.** Bibliotecas: React, jQuery, Lodash. Frameworks: Angular, Vue.js, Svelte.
+**Tu turno 4.** Bibliotecas: React, jQuery, Lodash. Frameworks: Angular, Vue.js, Svelte. Con una biblioteca tú llamas al código; con un framework, él llama al tuyo. Editores: VS Code, WebStorm y Sublime Text; uno bueno tiene resaltado de sintaxis, autocompletado y extensiones o depurador.
 
 **Tu turno 5 (ejemplo).** Frontend: catálogo con filtros (HTML, CSS, JS/React), carrito que se actualiza sin recargar (JS), validación del formulario de compra (JS). Backend: guardar pedidos (PHP/Node + MySQL), comprobar el pago y el stock (PHP/Java), login seguro de usuarios (PHP/Node con contraseñas cifradas).
 

@@ -67,7 +67,7 @@ Preguntas por NF y RA (resueltas), scripts para comprobar las de código y un re
 Los módulos se dividen en carpetas **por RA**, y cada RA tiene un `README.md` con sus temas y su propio PDF. Cada carpeta de lección contiene un `README.md` con:
 
 1. **Teoría**, explicada paso a paso, con ejemplos cortos.
-   - **✍️ Tu turno**: después de cada concepto, un mini-ejercicio para hacerlo **tú** en el archivo `practica.html` de la lección (que tiene un hueco para cada uno). Las soluciones están al final del README.
+   - **✍️ Tu turno**: después de cada concepto, un mini-ejercicio para hacerlo **tú** en el archivo `practica.html` de la lección, que tiene un hueco para cada uno (en la 01, que es teórica, es `practica.md`). Las soluciones están al final del README.
 2. **📒 Notas clave**: lo esencial, resumido para repasar.
 3. **🎯 Preguntas típicas**: cómo se suele preguntar ese tema.
 4. **📝 Ejercicios**, con el enunciado completo. Los archivos `.html` resueltos están en la misma carpeta.

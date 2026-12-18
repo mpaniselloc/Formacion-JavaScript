@@ -57,17 +57,46 @@ const nf = path.basename(objetivo, ".md");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Colorea comentarios, textos, números, palabras clave y (en HTML) etiquetas
+const PALABRAS = "var|let|const|function|return|if|else|switch|case|default|break|continue|for|while|do|in|of|new|typeof|instanceof|try|catch|finally|throw|class|extends|constructor|this|super|static|async|await|true|false|null|undefined|NaN";
+function colorear(codigo, lenguaje) {
+  if (lenguaje !== "js" && lenguaje !== "html") return esc(codigo);
+  const etiqueta = lenguaje === "html" ? "<\\/?[a-zA-Z][\\w-]*|\\/?>" : "(?!)";
+  const re = new RegExp(
+    "(<!--[\\s\\S]*?-->|\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)" +
+    "|(\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'|`(?:\\\\.|[^`\\\\])*`)" +
+    `|(${etiqueta})|\\b(${PALABRAS})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`, "g");
+  const clases = ["com", "txt", "etq", "pal", "num"];
+  let html = "", ultimo = 0;
+  for (const m of codigo.matchAll(re)) {
+    const tipo = clases[m.slice(1, 6).findIndex((g) => g !== undefined)];
+    html += esc(codigo.slice(ultimo, m.index)) + `<span class="${tipo}">${esc(m[0])}</span>`;
+    ultimo = m.index + m[0].length;
+  }
+  return html + esc(codigo.slice(ultimo));
+}
+
+// Recuadros: 📒 apunta · ✍️ tu turno · ⚠️ ojo · el resto, nota
+function claseRecuadro(texto) {
+  if (texto.startsWith("📒")) return "apuntar";
+  if (texto.startsWith("✍")) return "turno";
+  if (texto.startsWith("⚠")) return "ojo";
+  return "nota";
+}
+
 function inline(text) {
   const guardados = [];
   const guardar = (html) => `\u0000${guardados.push(html) - 1}\u0000`;
   text = text.replace(/\\\|/g, "|");
   text = text.replace(/(`+)(.+?)\1/g, (_, __, code) => guardar(`<code>${esc(code.trim())}</code>`));
   text = esc(text);
+  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
   text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   text = text.replace(/(^|[^*\w])\*([^*\s](?:[^*]*?[^*\s])?)\*(?!\w)/g, "$1<em>$2</em>");
   // El emoji 📒 no se imprime en el PDF: lo cambiamos por una etiqueta
-  text = text.replace(/📒\s*/g, '<span class="apunta">APUNTA</span> ');
+  text = text.replace(/📒\s*/g, '<span class="chip">APUNTA</span> ');
+  text = text.replace(/✍️?\s*<strong>(Tu turno \d+)<\/strong>/g, '<span class="chip">$1</span>');
   return text.replace(/\u0000(\d+)\u0000/g, (_, n) => guardados[n]);
 }
 
@@ -94,15 +123,21 @@ function render(lines) {
       i++;
       while (i < lines.length && !/^\s*```/.test(lines[i])) codigo.push(lines[i++].slice(sangria));
       i++;
-      html += `<pre><code>${esc(codigo.join("\n"))}</code></pre>\n`;
+      html += `<pre${codigo.length > 35 ? ' class="largo"' : ""}><code>${colorear(codigo.join("\n"), fence[2])}</code></pre>\n`;
       continue;
     }
 
     const h = l.match(/^(#{1,6})\s+(.*)$/);
     if (h) {
       const n = h[1].length;
-      const clase = n === 1 && /Parte \d+/.test(h[2]) ? ' class="parte"' : "";
-      html += `<h${n}${clase}>${inline(h[2])}</h${n}>\n`;
+      // "NF1 · RA1 · Parte 01 — Título": lo de antes de la raya va encima, en pequeño
+      const parte = n === 1 && h[2].match(/^(.*Parte \d+) — (.*)$/);
+      if (parte) {
+        html += `<h1 class="parte"><span class="antetitulo">${inline(parte[1])}</span>${inline(parte[2])}</h1>\n`;
+        i++;
+        continue;
+      }
+      html += `<h${n}>${inline(h[2])}</h${n}>\n`;
       i++;
       continue;
     }
@@ -112,7 +147,7 @@ function render(lines) {
     if (/^>/.test(l)) {
       const dentro = [];
       while (i < lines.length && /^>/.test(lines[i])) dentro.push(lines[i++].replace(/^> ?/, ""));
-      html += `<blockquote>${render(dentro)}</blockquote>\n`;
+      html += `<blockquote class="${claseRecuadro(dentro[0])}">${render(dentro)}</blockquote>\n`;
       continue;
     }
 
@@ -120,10 +155,11 @@ function render(lines) {
       const cab = celdas(l);
       i += 2;
       let filas = "";
+      const inicio = i;
       while (i < lines.length && /^\|/.test(lines[i])) {
         filas += "<tr>" + celdas(lines[i++]).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>\n";
       }
-      html += `<table><thead><tr>${cab.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>\n`;
+      html += `<table${i - inicio > 14 ? ' class="largo"' : ""}><thead><tr>${cab.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>\n`;
       continue;
     }
 
@@ -159,7 +195,10 @@ function render(lines) {
     const parrafo = [];
     while (i < lines.length && lines[i].trim() && !esInicioBloque(lines[i])) parrafo.push(lines[i++].trim());
     if (!parrafo.length) parrafo.push(lines[i++].trim());
-    html += `<p>${inline(parrafo.join(" "))}</p>\n`;
+    // Una entradilla ("Ejercicio 2.", "Por ejemplo:") no se separa de lo que presenta
+    const texto = parrafo.join(" ");
+    const entradilla = /:$/.test(texto) || /^\*\*[^*]+\*\*$/.test(texto);
+    html += `<p${entradilla ? ' class="entradilla"' : ""}>${inline(texto)}</p>\n`;
   }
   return html;
 }
@@ -192,10 +231,6 @@ if (esArchivo) {
   }
   bloques.sort((a, b) => a.clave.localeCompare(b.clave));
   partes = bloques.flatMap((b) => b.partes);
-  // Carpeta de un RA: su propio README.md hace de portada antes de las lecciones
-  if (partes.length && tieneReadme(rutaObjetivo)) {
-    partes.unshift({ archivo: path.join(rutaObjetivo, "README.md"), etiqueta: nf + "/", grupo: true });
-  }
   if (!partes.length) {
     partes = fs.readdirSync(rutaObjetivo)
       .filter((f) => f.endsWith(".md") && f !== "README.md")
@@ -209,17 +244,39 @@ if (!partes.length) {
   process.exit(1);
 }
 
+// Enlaces: a otra lección del PDF → salto interno; a un archivo del repo → solo texto
+const ancla = (archivo) => "p-" + path.basename(path.dirname(archivo));
+const anclas = new Set(esArchivo ? [] : partes.filter((p) => p.archivo.endsWith("README.md")).map((p) => ancla(p.archivo)));
+function arreglarEnlaces(html, carpeta) {
+  return html
+    .replace(/<img src="([^":]+)"/g, (_, src) => `<img src="file:///${path.join(carpeta, src).replace(/\\/g, "/")}"`)
+    .replace(/<a href="([^"]+)">([\s\S]*?)<\/a>/g, (todo, href, texto) => {
+      if (/^https?:/.test(href)) return todo;
+      const destino = "p-" + path.basename(href);
+      return anclas.has(destino) ? `<a href="#${destino}">${texto}</a>` : texto;
+    });
+}
+
+// El README de un RA tiene al final la lista de lecciones y cómo generar el PDF: aquí sobran
+const leer = (archivo) => fs.readFileSync(archivo, "utf8").replace(/\r/g, "");
+const introRA = (archivo) => leer(archivo).split(/^## Lecciones/m)[0];
+
 const indice = [];
 const cuerpo = partes
   .map(({ archivo, etiqueta, grupo }) => {
-    const md = fs.readFileSync(archivo, "utf8").replace(/\r/g, "");
+    const md = grupo ? introRA(archivo) : leer(archivo);
+    const id = anclas.has(ancla(archivo)) ? ancla(archivo) : "p-" + path.basename(archivo, ".md");
     const tituloParte = (md.match(/^#\s+(.*)$/m) || [, etiqueta])[1];
-    indice.push(grupo
-      ? `<li class="grupo">${inline(tituloParte)}</li>`
-      : `<li>${inline(tituloParte)} <span class="carpeta">${etiqueta}</span></li>`);
-    return `<section${grupo ? ' class="grupo"' : ""}>${render(md.split("\n"))}</section>`;
+    const [, numero = "", nombre = tituloParte] = tituloParte.match(/Parte (\d+) — (.*)$/) || [];
+    indice.push(`<li${grupo ? ' class="grupo"' : ""}><a href="#${id}">${numero ? `<b>${numero}</b>` : ""}${inline(nombre)}</a></li>`);
+    return `<section id="${id}">${arreglarEnlaces(render(md.split("\n")), path.dirname(archivo))}</section>`;
   })
   .join("\n");
+
+// En el PDF de un RA, la presentación del RA va en la propia portada
+const presentacion = !esArchivo && /^RA\d/.test(nf) && tieneReadme(rutaObjetivo)
+  ? arreglarEnlaces(render(introRA(path.join(rutaObjetivo, "README.md")).replace(/^#\s.*$/m, "").split("\n")), rutaObjetivo)
+  : "";
 
 const titulo = esArchivo
   ? (fs.readFileSync(rutaObjetivo, "utf8").match(/^#\s+(.*)$/m) || [, nf])[1]
@@ -231,42 +288,73 @@ const fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "l
 const pagina = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><title>${esc(titulo)}</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm; }
-  body { margin: 0; font-family: "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1f2328; }
-  .portada { padding-top: 60mm; }
-  .portada h1 { font-size: 30pt; border: none; margin: 0 0 6mm; }
-  .portada p { color: #57606a; margin: 1mm 0; }
-  .portada ol { margin-top: 12mm; line-height: 1.9; }
-  .portada li.grupo { list-style: none; margin: 4mm 0 1mm -6mm; font-weight: 700; color: #0969da; }
-  section.grupo { padding-top: 40mm; }
-  section.grupo h1 { font-size: 26pt; color: #0969da; }
-  .carpeta { color: #8c959f; font-size: 9pt; font-family: Consolas, monospace; }
+  @page {
+    size: A4; margin: 17mm 17mm 19mm;
+    @bottom-left { content: "${titulo.replace(/["\\]/g, "")}"; font: 8pt "Segoe UI", Arial, sans-serif; color: #6b7280; }
+    @bottom-right { content: counter(page); font: 8pt "Segoe UI", Arial, sans-serif; color: #6b7280; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2328; }
+
+  .portada header { background: #1e293b; color: #fff; padding: 30mm 17mm 14mm; border-bottom: 3mm solid #f7df1e; }
+  .portada header h1 { font-size: 27pt; line-height: 1.2; color: #fff; margin: 0 0 5mm; padding: 0; border: none; background: none; }
+  .portada header p { color: #cbd5e1; margin: 0; }
+  .portada main { padding: 8mm 17mm 0; }
+  .portada h2 { margin-top: 7mm; }
+  .portada td { padding-top: 1mm; padding-bottom: 1mm; }
+  .indice { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
+  .indice a { color: inherit; text-decoration: none; }
+  .indice b { display: inline-block; width: 10mm; color: #1d4ed8; }
+  .indice .grupo { margin-top: 3mm; font-weight: 700; color: #1d4ed8; }
+
   section { break-before: page; }
-  h1 { font-size: 20pt; border-bottom: 2px solid #0969da; padding-bottom: 2mm; margin-top: 0; }
-  h1:not(.parte) { margin-top: 10mm; }
-  h2 { font-size: 15pt; margin-top: 8mm; border-bottom: 1px solid #d0d7de; padding-bottom: 1mm; }
-  h3 { font-size: 12.5pt; margin-top: 6mm; }
-  h2, h3, h4 { break-after: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; line-height: 1.3; }
+  h1 { font-size: 16pt; margin: 10mm 0 4mm; padding: 2mm 4mm; background: #eff6ff; border-left: 1.5mm solid #1d4ed8; }
+  section > h1:first-child { font-size: 22pt; margin: 0 0 5mm; padding: 0 0 3mm; background: none; border: none; border-bottom: 1mm solid #f7df1e; }
+  .antetitulo { display: block; font-size: 10pt; font-weight: 600; color: #1d4ed8; margin-bottom: 1mm; }
+  h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; }
+  p { margin: 2.5mm 0; }
   p, li { orphans: 3; widows: 3; }
-  tr, li { break-inside: avoid; }
-  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #eff1f3; padding: 0.5mm 1mm; border-radius: 3px; }
-  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 3mm; white-space: pre-wrap; word-break: break-word; }
-  pre code { background: none; padding: 0; }
-  blockquote { margin: 4mm 0; padding: 2mm 4mm; background: #fff8e1; border-left: 4px solid #f0b400; border-radius: 4px; }
-  blockquote p { margin: 1.5mm 0; }
-  blockquote > p:first-child { break-after: avoid; }
-  table { border-collapse: collapse; margin: 3mm 0; width: 100%; }
-  th, td { border: 1px solid #d0d7de; padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; }
-  th { background: #f0f3f6; }
-  hr { border: none; border-top: 1px solid #d0d7de; margin: 6mm 0; }
-  a { color: #0969da; }
-  .apunta { display: inline-block; background: #f0b400; color: #fff; font-size: 8pt; font-weight: 700; letter-spacing: 0.5px; padding: 0.3mm 2mm; border-radius: 3px; }
+  .entradilla { break-after: avoid; }
+  ul, ol { margin: 2.5mm 0; padding-left: 7mm; }
+  li { margin: 0.8mm 0; break-inside: avoid; }
+  li:first-child:not(:last-child), li:nth-last-child(2) { break-after: avoid; }
+  hr { display: none; }
+  a { color: #1d4ed8; text-decoration: none; }
+  img { display: block; width: 100%; margin: 4mm 0; break-inside: avoid; }
+
+  code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; background: #eef1f5; padding: 0.2mm 1mm; border-radius: 3px; }
+  pre { margin: 3mm 0; background: #f8fafc; border: 1px solid #d5dbe3; border-radius: 5px; padding: 2.5mm 3mm; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+  pre code { font-size: 8.6pt; background: none; padding: 0; }
+  .com { color: #4d7c3a; } .txt { color: #b42318; } .etq { color: #1d4ed8; } .pal { color: #7c3aed; } .num { color: #0f766e; }
+
+  table { border-collapse: collapse; margin: 3mm 0; width: 100%; font-size: 9.8pt; break-inside: avoid; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #d5dbe3; padding: 1.4mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: #1e293b; color: #fff; border-color: #1e293b; }
+  th code { background: none; }
+  pre.largo, table.largo { break-inside: auto; }
+
+  blockquote { --c: #64748b; --f: #f5f7fa; margin: 4mm 0; padding: 2mm 4mm; background: var(--f); border-left: 1.2mm solid var(--c); border-radius: 4px; break-inside: avoid; }
+  blockquote.apuntar { --c: #d99a00; --f: #fff8e1; }
+  blockquote.turno { --c: #15803d; --f: #effaf2; }
+  blockquote.ojo { --c: #c2410c; --f: #fff4ed; }
+  blockquote p, blockquote ul, blockquote ol { margin: 1.5mm 0; }
+  .chip { display: inline-block; background: #8a6100; color: #fff; font-size: 8pt; font-weight: 700; line-height: 1.5; padding: 0.2mm 2mm; border-radius: 3px; text-transform: uppercase; }
+  .turno .chip { background: #15803d; }
 </style></head><body>
 <div class="portada">
-  <h1>${esc(titulo)}</h1>
-  <p>Formación JavaScript · Desarrollo web en entorno cliente</p>
-  <p>Apuntes generados el ${fecha}</p>
-  ${partes.length > 1 ? `<ol>${indice.join("\n")}</ol>` : ""}
+  <header>
+    <h1>${esc(titulo)}</h1>
+    <p>Formación JavaScript · Desarrollo web en entorno cliente</p>
+    <p>Apuntes generados el ${fecha}</p>
+  </header>
+  <main>
+    ${presentacion}
+    ${partes.length > 1 ? `<h2>Contenido</h2><ul class="indice">${indice.join("\n")}</ul>` : ""}
+  </main>
 </div>
 ${cuerpo}
 </body></html>`;
