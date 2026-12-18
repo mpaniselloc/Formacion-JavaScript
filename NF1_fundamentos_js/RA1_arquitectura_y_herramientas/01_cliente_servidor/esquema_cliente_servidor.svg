@@ -1,36 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1f2328">
   <title>Esquema cliente/servidor en 4 pasos</title>
   <defs>
-    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0 L10 5 L0 10 z" fill="#1d4ed8"/>
     </marker>
   </defs>
-  <rect width="760" height="290" rx="8" fill="#ffffff"/>
-  <g stroke-width="2">
-    <rect x="12" y="12" width="236" height="266" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
-    <rect x="512" y="12" width="236" height="266" rx="8" fill="#f0fdf4" stroke="#15803d"/>
-  </g>
+  <rect width="760" height="236" fill="#ffffff"/>
+  <!-- Cajas: cabecera de color y contenido debajo -->
+  <rect x="2" y="2" width="250" height="232" rx="8" fill="#eff6ff"/>
+  <path d="M2 56 V10 a8 8 0 0 1 8 -8 H244 a8 8 0 0 1 8 8 V56 z" fill="#1d4ed8"/>
+  <rect x="2" y="2" width="250" height="232" rx="8" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="508" y="2" width="250" height="232" rx="8" fill="#f0fdf4"/>
+  <path d="M508 56 V10 a8 8 0 0 1 8 -8 H750 a8 8 0 0 1 8 8 V56 z" fill="#15803d"/>
+  <rect x="508" y="2" width="250" height="232" rx="8" fill="none" stroke="#15803d" stroke-width="2"/>
   <g text-anchor="middle">
-    <text x="130" y="42" font-size="17" font-weight="700" fill="#1d4ed8">CLIENTE</text>
-    <text x="130" y="62" fill="#57606a">el navegador</text>
-    <text x="630" y="42" font-size="17" font-weight="700" fill="#15803d">SERVIDOR</text>
-    <text x="630" y="62" fill="#57606a">Apache, Nginx, Node.js…</text>
-    <text x="380" y="92" font-weight="700">1. Petición</text>
-    <text x="380" y="132" fill="#57606a">GET /index.html</text>
-    <text x="380" y="202" font-weight="700">3. Respuesta</text>
-    <text x="380" y="242" fill="#57606a">200 OK + HTML, CSS y JS</text>
+    <g fill="#ffffff">
+      <text x="127" y="26" font-size="17" font-weight="700">CLIENTE</text>
+      <text x="127" y="46" font-size="14">el navegador</text>
+      <text x="633" y="26" font-size="17" font-weight="700">SERVIDOR</text>
+      <text x="633" y="46" font-size="14">Apache, Nginx, Node.js…</text>
+    </g>
+    <text x="380" y="96" font-weight="700">1. Petición</text>
+    <text x="380" y="128" fill="#57606a">GET /index.html</text>
+    <text x="380" y="180" font-weight="700">3. Respuesta</text>
+    <text x="380" y="212" fill="#57606a">200 OK + HTML, CSS y JS</text>
   </g>
   <g stroke="#1d4ed8" stroke-width="2.5">
-    <line x1="256" y1="108" x2="502" y2="108" marker-end="url(#f)"/>
-    <line x1="504" y1="218" x2="258" y2="218" marker-end="url(#f)"/>
+    <line x1="260" y1="106" x2="500" y2="106" marker-end="url(#f)"/>
+    <line x1="500" y1="190" x2="260" y2="190" marker-end="url(#f)"/>
   </g>
-  <text x="30" y="104">El usuario escribe una URL</text>
-  <text x="30" y="124">o pulsa un enlace</text>
-  <text x="30" y="204" font-weight="700">4. Renderizado</text>
-  <text x="30" y="226">Pinta la página y</text>
-  <text x="30" y="246">ejecuta el JavaScript</text>
-  <text x="530" y="124" font-weight="700">2. Procesamiento</text>
-  <text x="530" y="148">Ejecuta PHP, Node…</text>
-  <text x="530" y="170">Consulta la base de datos</text>
-  <text x="530" y="192">Prepara la página</text>
+  <text x="20" y="84" font-weight="700">1. Petición</text>
+  <text x="20" y="106">El usuario escribe una URL</text>
+  <text x="20" y="127">o pulsa un enlace</text>
+  <line x1="20" y1="145" x2="234" y2="145" stroke="#bfdbfe"/>
+  <text x="20" y="172" font-weight="700">4. Renderizado</text>
+  <text x="20" y="194">Pinta la página y ejecuta</text>
+  <text x="20" y="215">el JavaScript</text>
+  <text x="526" y="88" font-weight="700">2. Procesamiento</text>
+  <text x="526" y="120">• Ejecuta PHP, Node…</text>
+  <text x="526" y="150">• Consulta la base de datos</text>
+  <text x="526" y="180">• Prepara la página</text>
+  <text x="526" y="210">• Envía la respuesta</text>
 </svg>

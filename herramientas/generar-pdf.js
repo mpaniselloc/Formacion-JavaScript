@@ -123,7 +123,7 @@ function render(lines) {
       i++;
       while (i < lines.length && !/^\s*```/.test(lines[i])) codigo.push(lines[i++].slice(sangria));
       i++;
-      html += `<pre${codigo.length > 35 ? ' class="largo"' : ""}><code>${colorear(codigo.join("\n"), fence[2])}</code></pre>\n`;
+      html += `<pre${codigo.length > 8 ? "" : ' class="corto"'}><code>${colorear(codigo.join("\n"), fence[2])}</code></pre>\n`;
       continue;
     }
 
@@ -155,11 +155,10 @@ function render(lines) {
       const cab = celdas(l);
       i += 2;
       let filas = "";
-      const inicio = i;
       while (i < lines.length && /^\|/.test(lines[i])) {
         filas += "<tr>" + celdas(lines[i++]).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>\n";
       }
-      html += `<table${i - inicio > 14 ? ' class="largo"' : ""}><thead><tr>${cab.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>\n`;
+      html += `<table><thead><tr>${cab.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>\n`;
       continue;
     }
 
@@ -184,8 +183,8 @@ function render(lines) {
           break;
         }
         let interior = render(contenido);
-        const parrafos = interior.match(/<p>/g) || [];
-        if (parrafos.length === 1 && interior.startsWith("<p>")) interior = interior.replace(/^<p>|<\/p>\n/g, "");
+        const parrafos = interior.match(/<p[ >]/g) || [];
+        if (parrafos.length === 1 && interior.startsWith("<p")) interior = interior.replace(/^<p[^>]*>|<\/p>\n/g, "");
         items += `<li>${interior}</li>\n`;
       }
       html += ordenada ? `<ol>${items}</ol>\n` : `<ul>${items}</ul>\n`;
@@ -198,7 +197,8 @@ function render(lines) {
     // Una entradilla ("Ejercicio 2.", "Por ejemplo:") no se separa de lo que presenta
     const texto = parrafo.join(" ");
     const entradilla = /:$/.test(texto) || /^\*\*[^*]+\*\*$/.test(texto);
-    html += `<p${entradilla ? ' class="entradilla"' : ""}>${inline(texto)}</p>\n`;
+    const clase = entradilla ? "entradilla" : texto.length > 600 ? "largo" : "";
+    html += `<p${clase && ` class="${clase}"`}>${inline(texto)}</p>\n`;
   }
   return html;
 }
@@ -269,7 +269,7 @@ const cuerpo = partes
     const tituloParte = (md.match(/^#\s+(.*)$/m) || [, etiqueta])[1];
     const [, numero = "", nombre = tituloParte] = tituloParte.match(/Parte (\d+) — (.*)$/) || [];
     indice.push(`<li${grupo ? ' class="grupo"' : ""}><a href="#${id}">${numero ? `<b>${numero}</b>` : ""}${inline(nombre)}</a></li>`);
-    return `<section id="${id}">${arreglarEnlaces(render(md.split("\n")), path.dirname(archivo))}</section>`;
+    return `<section id="${id}">${arreglarEnlaces(render((partes.length === 1 ? md.replace(/^#\s.*$/m, "") : md).split("\n")), path.dirname(archivo))}</section>`;
   })
   .join("\n");
 
@@ -278,14 +278,28 @@ const presentacion = !esArchivo && /^RA\d/.test(nf) && tieneReadme(rutaObjetivo)
   ? arreglarEnlaces(render(introRA(path.join(rutaObjetivo, "README.md")).replace(/^#\s.*$/m, "").split("\n")), rutaObjetivo)
   : "";
 
-const titulo = esArchivo
-  ? (fs.readFileSync(rutaObjetivo, "utf8").match(/^#\s+(.*)$/m) || [, nf])[1]
+// Un documento de una sola parte no lleva portada: su título va en una cabecera y el texto sigue debajo
+const compacto = partes.length === 1;
+
+const titulo = compacto
+  ? (leer(partes[0].archivo).match(/^#\s+(.*)$/m) || [, nf])[1]
   : TITULOS[nf] || (tieneReadme(rutaObjetivo)
       ? (fs.readFileSync(path.join(rutaObjetivo, "README.md"), "utf8").match(/^#\s+(.*)$/m) || [, nf])[1]
       : nf);
 const fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
-const pagina = `<!DOCTYPE html>
+// Los emojis a color se incrustan como fuente Type3 y algunos visores (el de Antigravity) no pintan el texto que
+// va detrás (páginas "vacías"). Por eso se cambian por símbolos normales o se quitan.
+function sinEmojis(html) {
+  return html
+    .replace(/(<h[1-6][^>]*>)([\s\S]*?)(?=<\/h[1-6]>)/g, (_, etiqueta, texto) => etiqueta + texto.replace(/\p{Emoji_Presentation}\s*|[⚠✍]\uFE0F?\s*/gu, ""))
+    .replace(/✅/g, '<span class="si">✓</span>')
+    .replace(/❌/g, '<span class="no">✗</span>')
+    .replace(/⚠\uFE0F?/g, '<span class="chip aviso">Ojo</span>')
+    .replace(/(?:\p{Emoji_Presentation}|✍)\uFE0F?\s*|\uFE0F/gu, "");
+}
+
+const pagina = sinEmojis(`<!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><title>${esc(titulo)}</title>
 <style>
   @page {
@@ -293,9 +307,9 @@ const pagina = `<!DOCTYPE html>
     @bottom-left { content: "${titulo.replace(/["\\]/g, "")}"; font: 8pt "Segoe UI", Arial, sans-serif; color: #6b7280; }
     @bottom-right { content: counter(page); font: 8pt "Segoe UI", Arial, sans-serif; color: #6b7280; }
   }
-  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  ${compacto ? "" : "@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }"}
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; font-family: "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2328; }
+  body { margin: 0; font-family: "Segoe UI", "Segoe UI Symbol", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2328; }
 
   .portada header { background: #1e293b; color: #fff; padding: 30mm 17mm 14mm; border-bottom: 3mm solid #f7df1e; }
   .portada header h1 { font-size: 27pt; line-height: 1.2; color: #fff; margin: 0 0 5mm; padding: 0; border: none; background: none; }
@@ -308,7 +322,12 @@ const pagina = `<!DOCTYPE html>
   .indice b { display: inline-block; width: 10mm; color: #1d4ed8; }
   .indice .grupo { margin-top: 3mm; font-weight: 700; color: #1d4ed8; }
 
-  section { break-before: page; }
+  /* Las lecciones van seguidas: solo la primera salta de página (después de la portada) */
+  .portada + section { break-before: page; }
+  .compacta + section { break-before: auto; }
+  .compacta header { padding: 9mm 8mm 7mm; border-radius: 5px 5px 0 0; margin-bottom: 6mm; }
+  .compacta header h1 { font-size: 21pt; margin-bottom: 3mm; }
+  section + section { margin-top: 14mm; }
   h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; line-height: 1.3; }
   h1 { font-size: 16pt; margin: 10mm 0 4mm; padding: 2mm 4mm; background: #eff6ff; border-left: 1.5mm solid #1d4ed8; }
   section > h1:first-child { font-size: 22pt; margin: 0 0 5mm; padding: 0 0 3mm; background: none; border: none; border-bottom: 1mm solid #f7df1e; }
@@ -316,48 +335,56 @@ const pagina = `<!DOCTYPE html>
   h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; }
   h3 { font-size: 11.5pt; margin: 5mm 0 2mm; }
   p { margin: 2.5mm 0; }
-  p, li { orphans: 3; widows: 3; }
+  p, li { orphans: 2; widows: 2; break-inside: avoid; }
+  p.largo, li:has(pre, ul, ol, table, blockquote) { break-inside: auto; }
   .entradilla { break-after: avoid; }
   ul, ol { margin: 2.5mm 0; padding-left: 7mm; }
-  li { margin: 0.8mm 0; break-inside: avoid; }
+  li { margin: 0.8mm 0; }
   li:first-child:not(:last-child), li:nth-last-child(2) { break-after: avoid; }
   hr { display: none; }
   a { color: #1d4ed8; text-decoration: none; }
   img { display: block; width: 100%; margin: 4mm 0; break-inside: avoid; }
 
-  code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; background: #eef1f5; padding: 0.2mm 1mm; border-radius: 3px; }
-  pre { margin: 3mm 0; background: #f8fafc; border: 1px solid #d5dbe3; border-radius: 5px; padding: 2.5mm 3mm; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+  code { font-family: Consolas, "Segoe UI Symbol", "Courier New", monospace; font-size: 0.92em; background: #eef1f5; padding: 0.2mm 1mm; border-radius: 3px; }
+  pre { margin: 3mm 0; background: #f8fafc; border: 1px solid #d5dbe3; border-radius: 5px; padding: 2.5mm 3mm; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; orphans: 3; widows: 3; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  pre.corto { break-inside: avoid; }
   pre code { font-size: 8.6pt; background: none; padding: 0; }
   .com { color: #4d7c3a; } .txt { color: #b42318; } .etq { color: #1d4ed8; } .pal { color: #7c3aed; } .num { color: #0f766e; }
 
-  table { border-collapse: collapse; margin: 3mm 0; width: 100%; font-size: 9.8pt; break-inside: avoid; }
+  table { border-collapse: collapse; margin: 3mm 0; width: 100%; font-size: 9.8pt; }
+  /* Las tablas se parten entre filas (la cabecera se repite) */
   tr { break-inside: avoid; }
+  thead { break-after: avoid; }
   th, td { border: 1px solid #d5dbe3; padding: 1.4mm 2.5mm; text-align: left; vertical-align: top; }
   th { background: #1e293b; color: #fff; border-color: #1e293b; }
   th code { background: none; }
-  pre.largo, table.largo { break-inside: auto; }
 
-  blockquote { --c: #64748b; --f: #f5f7fa; margin: 4mm 0; padding: 2mm 4mm; background: var(--f); border-left: 1.2mm solid var(--c); border-radius: 4px; break-inside: avoid; }
+  blockquote { --c: #64748b; --f: #f5f7fa; margin: 4mm 0; padding: 2mm 4mm; background: var(--f); border-left: 1.2mm solid var(--c); border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  blockquote.apuntar > p:first-child:not(:last-child) { break-after: avoid; }
   blockquote.apuntar { --c: #d99a00; --f: #fff8e1; }
   blockquote.turno { --c: #15803d; --f: #effaf2; }
   blockquote.ojo { --c: #c2410c; --f: #fff4ed; }
+  blockquote li { break-inside: auto; }
   blockquote p, blockquote ul, blockquote ol { margin: 1.5mm 0; }
   .chip { display: inline-block; background: #8a6100; color: #fff; font-size: 8pt; font-weight: 700; line-height: 1.5; padding: 0.2mm 2mm; border-radius: 3px; text-transform: uppercase; }
   .turno .chip { background: #15803d; }
+  .chip.aviso { background: #c2410c; }
+  .si, .no { font-family: "Segoe UI Symbol"; font-weight: 400; color: #15803d; }
+  .no { color: #b91c1c; }
 </style></head><body>
-<div class="portada">
+<div class="portada${compacto ? " compacta" : ""}">
   <header>
     <h1>${esc(titulo)}</h1>
     <p>Formación JavaScript · Desarrollo web en entorno cliente</p>
     <p>Apuntes generados el ${fecha}</p>
   </header>
-  <main>
+  ${compacto ? "" : `<main>
     ${presentacion}
-    ${partes.length > 1 ? `<h2>Contenido</h2><ul class="indice">${indice.join("\n")}</ul>` : ""}
-  </main>
+    <h2>Contenido</h2><ul class="indice">${indice.join("\n")}</ul>
+  </main>`}
 </div>
 ${cuerpo}
-</body></html>`;
+</body></html>`);
 
 // ---------- HTML → PDF con el navegador ----------
 
@@ -375,6 +402,8 @@ if (!navegador) {
 const htmlTemp = path.join(os.tmpdir(), `${nf}_apuntes.html`);
 fs.writeFileSync(htmlTemp, pagina, "utf8");
 const pdf = esArchivo ? rutaObjetivo.replace(/\.md$/, ".pdf") : path.join(rutaObjetivo, `${nf}_apuntes.pdf`);
+const pdfTemp = path.join(os.tmpdir(), `${nf}_apuntes.pdf`);
+fs.rmSync(pdfTemp, { force: true });
 const perfil = fs.mkdtempSync(path.join(os.tmpdir(), "pdf-perfil-"));
 
 execFileSync(navegador, [
@@ -382,8 +411,26 @@ execFileSync(navegador, [
   "--disable-gpu",
   "--no-pdf-header-footer",
   `--user-data-dir=${perfil}`,
-  `--print-to-pdf=${pdf}`,
+  `--print-to-pdf=${pdfTemp}`,
   "file:///" + htmlTemp.replace(/\\/g, "/"),
 ], { stdio: "ignore" });
 
+// Edge devuelve el control antes de acabar: esperamos a que el PDF esté completo (máx. 60 s)
+const completo = () => fs.existsSync(pdfTemp) && fs.readFileSync(pdfTemp).subarray(-16).includes("%%EOF");
+for (let i = 0; i < 300 && !completo(); i++) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
+if (!completo()) {
+  console.error("El navegador no ha generado " + path.basename(pdf));
+  process.exit(1);
+}
+
+// Si el PDF está abierto en un visor, Windows no deja sustituirlo
+try {
+  fs.copyFileSync(pdfTemp, pdf);
+} catch (e) {
+  console.error("NO ACTUALIZADO (" + e.code + "): cierra " + path.basename(pdf) + " y vuelve a generarlo.");
+  process.exit(0);
+}
+if (fs.readFileSync(pdf).includes("/Type3")) {
+  console.error("AVISO: " + path.basename(pdf) + " lleva una fuente Type3 (¿un emoji a color?): algunos visores dejan el texto sin pintar.");
+}
 console.log("PDF creado: " + path.relative(raiz, pdf));

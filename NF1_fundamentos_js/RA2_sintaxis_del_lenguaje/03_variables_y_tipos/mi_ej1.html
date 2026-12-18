@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Ficha de socio</title>
+</head>
+
+<body>
+    <h1>Ejercicio 1 · Ficha de socio</h1>
+
+    <script>
+        // 1. Declara con const o let: nombre del club, nombre del socio, edad, cuota pagada y nivel
+        const nombreClub = "PaniPadel";
+        let nombreSocio = "Marc";
+        let edad = 36;
+        let cuotaPagada = true;
+        let nivel = "Intermedio";
+
+        // 2. Crea el objeto socio con nombre y edad
+        const socio = {
+            nombre: "Marc",
+            edad: 36
+        };
+
+        // 3. Muestra una tabla con document.write: variable, valor y tipo (typeof)
+        document.write(`
+            <table border="1">
+                <tr>
+                    <th>Variable</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                </tr>
+                <tr>
+                    <td>nombreClub</td>
+                    <td>${nombreClub}</td>
+                    <td>${typeof nombreClub}</td>
+                </tr>
+                <tr>
+                    <td>nombreSocio</td>
+                    <td>${nombreSocio}</td>
+                    <td>${typeof nombreSocio}</td>
+                </tr>
+                <tr>
+                    <td>edad</td>
+                    <td>${edad}</td>
+                    <td>${typeof edad}</td>
+                </tr>
+                <tr>
+                    <td>cuotaPagada</td>
+                    <td>${cuotaPagada}</td>
+                    <td>${typeof cuotaPagada}</td>
+                </tr>
+                <tr>
+                    <td>nivel</td>
+                    <td>${nivel}</td>
+                    <td>${typeof nivel}</td>
+                </tr>
+            </table>
+        `);
+
+        // 4. Cumple años: suma 1 a la edad y muéstralo con una plantilla
+        socio.edad++;
+        document.write(`<p>¡Feliz cumpleaños ${socio.nombre}! ahora tienes ${socio.edad} años.</p>`);
+
+    </script>
+</body>
+
+</html>

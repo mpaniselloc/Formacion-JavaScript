@@ -1,26 +1,87 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Variables y tipos (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Variables y tipos</h1>
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
 
     <script>
         // ✍️ Tu turno 1 · var, let, const
+        const nombreClub = "Delta";
+        let pistasLibres = 4;
+        const reservas = ["Ana", "Luis"];
+
+        //Cambiamos las pistas libres a 3
+        pistasLibres = 3;
+        //Añadimos a Marta en las reservas
+        reservas.push("Marta");
+
+        //Mostramos las 3 variables por consola
+        console.log(nombreClub);
+        console.log(pistasLibres);
+        console.log(reservas);
+
+        // nombreClub = "Omega";  → TypeError: Assignment to constant variable.
 
 
         // ✍️ Tu turno 2 · typeof (escribe antes tu predicción en un comentario)
+        console.log(typeof 7);            // creo que: number
+        console.log(typeof "7");          // creo que: String
+        console.log(typeof 7.5);          // creo que: number
+        console.log(typeof false);        // creo que: boolean
+        console.log(typeof undefined);    // creo que: undefined
+        console.log(typeof null);         // creo que: object
+        console.log(typeof [7]);          // creo que: object
+        console.log(typeof { pista: 7 }); // creo que: object
+        console.log(typeof NaN);          // creo que: number
 
 
         // ✍️ Tu turno 3 · objeto socio y template literal
+        const socio = {
+            nombre: "Ana",
+            nivel: 3.5,
+            cuotaPagada: true
+        };
+
+        // Aumentamos el socio ha 4
+        socio.nivel = 4;
+
+        //Añadimos una propiedad pista
+        socio.pista = 2;
+        //Mostramos por consola el valor de socio
+        console.log(socio);
+
+        //Mostramos con una plantilla (Template la informacion, la ultima palabra debera salir de un ternario)
+        console.log(`${socio.nombre} tiene nivel ${socio.nivel} y la cuota está ${socio.cuotaPagada ? "pagada" : "pendiente"}`);
+
 
 
         // ✍️ Tu turno 4 · prompt, conversión e isNaN
 
+        let precio = prompt("Introduce el precio de la raqueta: ");
+        let unidades = prompt("Cuantas unidades quieres: ");
+
+        //Mostramos precio + unidades y precio * unidades
+        console.log(precio + unidades);
+        console.log(precio * unidades);
+
+        //Cambiamos las variables de tipo
+        let precioDecimal = parseFloat(precio);
+        let unidadesEnteras = parseInt(unidades);
+
+        //Si alguno no es un numero mostramos que no es numero, y si lo es, mostramos con 2 decimales el resultado de la multiplication
+        if (isNaN(precioDecimal) || isNaN(unidadesEnteras)) {
+            console.log("No es un numero");
+        } else {
+            console.log((precioDecimal * unidadesEnteras).toFixed(2));
+        }
 
     </script>
 </body>
+
 </html>
