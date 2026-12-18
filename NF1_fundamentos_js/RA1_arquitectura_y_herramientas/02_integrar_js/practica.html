@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <title>Práctica · Integrar JavaScript (Tu turno)</title>
     <!-- ✍️ Tu turno 1 (externo) y 2 (defer): enlaza aquí practica.js -->
+    <script src="practica.js" defer></script>
+
+
 
 </head>
 
@@ -13,7 +16,8 @@
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
 
     <!-- ✍️ Tu turno 1 (inline): añade el onclick a este botón -->
-    <button>Inline</button>
+
+    <button onclick="alert('Hola desde inline')">Inline</button>
 
     <p id="salida"></p>
     <p id="texto1"></p>
@@ -21,12 +25,31 @@
 
     <script>
         // ✍️ Tu turno 1 · script interno
+        console.log("Hola desde el script interno");
+
 
 
         // ✍️ Tu turno 3 · salidas: console.log, innerHTML, textContent, alert
+        console.log("Pistas: ", 6, "Abierto:", true);
+        document.getElementById("texto1").innerHTML = "<i>Club</i> de pádel"; //innerHTML cambia todo el contenido incluyendo las etiquetas de html que pongamos
+        document.getElementById("texto2").textContent = "<i>Club</i> de pádel"; //textContent solo cambia el texto
+        alert("Línea 1\nLínea 2");
+
 
 
         // ✍️ Tu turno 4 · entrada: prompt, parseInt, confirm
+
+        let a = prompt("Introduce un numero: ");
+        let b = prompt("Introduce otro numero: ");
+
+        console.log(a + b) // Aqui esta la clave de por que usar parseInt, si no lo usas, se concatenan los numeros, por ejemplo 1+1 da como resultado 11
+
+        let suma = parseInt(a) + parseInt(b);
+        console.log(suma);
+
+        let socio = confirm("Eres socio?");
+
+        console.log(socio);
 
 
     </script>

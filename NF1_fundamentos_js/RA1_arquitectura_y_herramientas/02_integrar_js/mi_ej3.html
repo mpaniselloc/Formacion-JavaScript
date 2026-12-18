@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · innerHTML frente a textContent</title>
+</head>
+
+<body>
+    <h1>Ejercicio 3 · innerHTML frente a textContent</h1>
+
+    <!-- 1. Un input de texto con id="texto" -->
+    <input type="text" id="texto">
+
+    <!-- 2. Un botón que llama a mostrar() -->
+    <button onclick="mostrar()">Mostrar</button>
+
+    <!-- 3. Dos párrafos vacíos: id="conInner" e id="conText" -->
+    <p id="conInner"></p>
+    <p id="conText"></p>
+
+    <script>
+        // 4. Define la función mostrar():
+        //    - lee lo escrito en el input con .value
+        //    - ponlo en #conInner con innerHTML
+        //    - ponlo en #conText con textContent
+
+        function mostrar() {
+            const texto = document.getElementById("texto").value; // value lee el valor del input con id texto
+            document.getElementById("conInner").innerHTML = texto; // innerHTML inserta el valor HTML
+            document.getElementById("conText").textContent = texto; // textContent inserta el valor como texto plano
+
+
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Las tres formas</title>
+    <script src="js/mi_ej1.js" defer></script>
+
+</head>
+
+<body>
+    <h1>Ejercicio 1 · Las tres formas</h1>
+
+    <!-- 1. Botón "Inline": alert escrito directamente en el onclick -->
+    <button onclick="alert('Hola desde dentro')">Inline</button>
+    <!-- 2. Botón "Interno": llama a saludoInterno() -->
+    <button onclick="saludoInterno()">Interno</button>
+
+    <!-- 3. Botón "Externo": llama a saludoExterno() -->
+    <button onclick="saludoExterno()"> Externo </button>
+
+    <!-- Párrafo vacío con id="mensaje" -->
+    <p id="mensaje"></p>
+    <p id="externo"></p>
+
+    <script>
+        function saludoInterno() {
+            document.getElementById("mensaje").innerHTML = ("Hola desde interno");
+        }
+
+    </script>
+</body>
+
+</html>

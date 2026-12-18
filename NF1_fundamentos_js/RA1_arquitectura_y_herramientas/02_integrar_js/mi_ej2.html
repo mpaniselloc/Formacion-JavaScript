@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Bienvenida al club</title>
+</head>
+
+<body>
+    <h1>Ejercicio 2 · Bienvenida al club</h1>
+
+    <!-- Párrafo vacío con id="bienvenida" -->
+    <p id="bienvenida"></p>
+
+    <script>
+        // 1. Pide el nombre con prompt
+        const nombre = prompt("Introduce tu nombre: ");
+
+        // 2. Pide el año de nacimiento con prompt y conviértelo en número
+        const nacimiento = parseInt(prompt("Introduce tu año de nacimiento: "));
+
+        // 3. Calcula la edad con el año actual
+        const anioActual = new Date().getFullYear();
+        const edad = anioActual - nacimiento;
+
+        // 4. Muestra el mensaje en el párrafo con innerHTML (el nombre, en negrita)
+        document.getElementById("bienvenida").innerHTML = " <h1> Bienvenido a nuestra comunidad <b>" + nombre + "</b>. Tienes " + edad + " años";
+
+        // 5. Muestra los datos en la consola
+        console.log("Nombre: " + nombre);
+        console.log("Año de nacimiento: " + nacimiento);
+        console.log("Edad: " + edad);
+
+    </script>
+</body>
+
+</html>
