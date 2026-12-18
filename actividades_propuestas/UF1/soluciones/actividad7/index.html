@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tiendecilla - MVC (solución)</title>
+</head>
+<body>
+    <h1>Tiendecilla (MVC)</h1>
+    <p>Abre la consola (F12) para ver la salida.</p>
+
+    <!--
+        ORDEN: el controlador usa variables y funciones del modelo y de la vista,
+        así que esos archivos tienen que estar cargados ANTES. Si el controlador
+        fuera primero: ReferenceError: calcularSubtotal is not defined.
+    -->
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+</body>
+</html>

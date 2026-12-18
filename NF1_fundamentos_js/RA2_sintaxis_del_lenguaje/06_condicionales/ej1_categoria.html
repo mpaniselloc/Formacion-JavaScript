@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Categoría del torneo</title>
+</head>
+<body>
+    <h1>Categoría del torneo</h1>
+    <p id="resultado"></p>
+    <script>
+        let edad = parseInt(prompt("Edad del jugador", "14"));
+        let categoria;
+
+        // 1º los datos incorrectos; después de menor a mayor
+        if (isNaN(edad) || edad < 0) {
+            categoria = "Edad incorrecta";
+        } else if (edad < 12) {
+            categoria = "Benjamín";
+        } else if (edad <= 15) {      // ya sabemos que es >= 12
+            categoria = "Infantil";
+        } else if (edad <= 17) {
+            categoria = "Junior";
+        } else if (edad <= 34) {
+            categoria = "Absoluta";
+        } else {
+            categoria = "Veteranos";
+        }
+
+        document.getElementById("resultado").innerHTML = `Edad: ${edad} → <b>${categoria}</b>`;
+    </script>
+</body>
+</html>

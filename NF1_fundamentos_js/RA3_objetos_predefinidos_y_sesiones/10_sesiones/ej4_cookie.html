@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 · Cookie de aviso</title>
+    <style>
+        #aviso { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Club de pádel</h1>
+    <p>Ábrelo con Live Server o XAMPP: con file:// las cookies no se guardan.</p>
+    <p>Cookies actuales: <code id="cookies"></code></p>
+    <button onclick="borrar()">Borrar cookie</button>
+
+    <div id="aviso">
+        Usamos cookies para recordar tus preferencias.
+        <button onclick="aceptar()">Aceptar</button>
+    </div>
+
+    <script>
+        function mostrarCookies() {
+            document.getElementById("cookies").textContent = document.cookie || "(ninguna)";
+        }
+
+        function aceptar() {
+            // max-age en segundos: 30 días
+            document.cookie = "aviso=aceptado; max-age=" + 60 * 60 * 24 * 30 + "; path=/";
+            document.getElementById("aviso").style.display = "none";
+            mostrarCookies();
+        }
+
+        function borrar() {
+            document.cookie = "aviso=; max-age=0; path=/";   // caducidad 0 → se borra
+            location.reload();
+        }
+
+        if (document.cookie.includes("aviso=aceptado")) {
+            document.getElementById("aviso").style.display = "none";
+        }
+        mostrarCookies();
+    </script>
+</body>
+</html>

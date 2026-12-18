@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Validar con do...while</title>
+</head>
+<body>
+    <h1>Nivel de juego</h1>
+    <p id="salida"></p>
+    <script>
+        let nivel;
+        // do...while: la pregunta se hace al menos una vez
+        do {
+            nivel = parseInt(prompt("Nivel de juego (1 a 7)"));
+        } while (isNaN(nivel) || nivel < 1 || nivel > 7);
+
+        document.getElementById("salida").innerHTML = `Nivel <b>${nivel}</b> registrado`;
+    </script>
+</body>
+</html>

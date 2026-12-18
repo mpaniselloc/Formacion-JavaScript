@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Horario de pistas</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 4px 12px; }
+        .punta { background: #ffe0b3; }
+    </style>
+</head>
+<body>
+    <h1>Horario de pistas</h1>
+    <script>
+        let html = "<table><tr><th>Franja</th><th>Tipo</th><th>Precio</th></tr>";
+
+        for (let h = 9; h < 21; h++) {
+            let punta = h >= 18;
+            html += `<tr class="${punta ? "punta" : ""}">`
+                  + `<td>${h}:00 - ${h + 1}:00</td>`
+                  + `<td>${punta ? "Hora punta" : "Normal"}</td>`
+                  + `<td>${punta ? 12 : 8} €</td></tr>`;
+        }
+
+        html += "</table>";
+        document.write(html);
+    </script>
+</body>
+</html>

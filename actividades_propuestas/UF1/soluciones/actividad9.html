@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 9 · Adivina el número (solución)</title>
+</head>
+<body>
+    <h1>Adivina el número</h1>
+    <p id="salida"></p>
+    <script>
+        const secreto = Math.floor(Math.random() * 100) + 1;   // 1..100
+        let intentos = 0;
+        let respuesta, numero;
+
+        do {
+            respuesta = prompt("Adivina un número del 1 al 100");
+            if (respuesta === null) break;                       // Cancelar → salir
+            numero = parseInt(respuesta);
+            if (isNaN(numero)) continue;                         // no cuenta como intento
+            intentos++;
+            if (numero < secreto) alert("Mayor");
+            else if (numero > secreto) alert("Menor");
+        } while (numero !== secreto);
+
+        document.getElementById("salida").innerHTML = respuesta === null
+            ? `Te has rendido. El número era <b>${secreto}</b>.`
+            : `¡Acertaste! Era el <b>${secreto}</b> y lo has conseguido en ${intentos} intentos.`;
+    </script>
+</body>
+</html>

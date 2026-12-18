@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 3 · Impares decrecientes (solución)</title>
+</head>
+<body>
+    <script>
+        let max = parseInt(prompt("Número entero"));
+        let mensaje = "";
+
+        // "inferiores" al número: empezamos en max - 1 y bajamos hasta el primer impar
+        let inicio = max - 1;
+        if (inicio % 2 === 0) inicio--;      // si es par, el impar anterior
+
+        for (let n = inicio; n > 0; n -= 2) {
+            mensaje += n + "\n";             // \n = salto de línea en alert
+        }
+
+        alert(mensaje || "No hay impares positivos inferiores a " + max);
+    </script>
+</body>
+</html>

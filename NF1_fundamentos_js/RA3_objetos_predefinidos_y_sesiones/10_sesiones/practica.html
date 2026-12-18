@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica · Sesiones (Tu turno)</title>
+</head>
+<body>
+    <h1>Práctica · Sesiones y almacenamiento</h1>
+    <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira F12 → Consola y F12 → Aplicación.</p>
+    <p><a href="practica_pagina2.html">Ir a la página 2 →</a></p>
+
+    <script>
+        // Función de la lección para leer una cookie concreta (la usarás en el Tu turno 3)
+        function leerCookie(nombre) {
+            for (let par of document.cookie.split("; ")) {
+                let [clave, valor] = par.split("=");
+                if (clave === nombre) return decodeURIComponent(valor);
+            }
+            return null;
+        }
+
+        // ✍️ Tu turno 1 · sessionStorage "jugador" y localStorage "club"
+
+
+        // ✍️ Tu turno 2 · números y objetos en localStorage (parseInt, JSON)
+
+
+        // ✍️ Tu turno 3 · cookies (con Live Server o XAMPP)
+
+
+    </script>
+</body>
+</html>

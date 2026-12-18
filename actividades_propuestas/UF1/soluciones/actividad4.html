@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 4 · Media de tres números (solución)</title>
+</head>
+<body>
+    <h1>Media aritmética</h1>
+    <p id="salida"></p>
+    <script>
+        let suma = 0;
+        let numeros = "";
+
+        for (let i = 1; i <= 3; i++) {
+            let n;
+            do {
+                n = parseFloat(prompt("Número " + i));
+            } while (isNaN(n));               // repetir si no es un número
+            suma += n;
+            numeros += n + (i < 3 ? ", " : "");
+        }
+
+        let media = suma / 3;
+        document.getElementById("salida").innerHTML =
+            "Números: " + numeros + "<br>Media: <b>" + media.toFixed(2) + "</b>";
+    </script>
+</body>
+</html>

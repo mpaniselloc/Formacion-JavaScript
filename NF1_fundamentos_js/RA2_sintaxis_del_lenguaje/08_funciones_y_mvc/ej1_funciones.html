@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Biblioteca de funciones</title>
+</head>
+<body>
+    <h1>Abre la consola (F12)</h1>
+    <script>
+        function esPar(n) {
+            return n % 2 === 0;
+        }
+
+        function mayor(a, b, c) {
+            let m = a;
+            if (b > m) m = b;
+            if (c > m) m = c;
+            return m;
+        }
+
+        function precioPista(dia, socio) {
+            let precio;
+            switch (dia.toLowerCase()) {
+                case "lunes": case "martes": case "miércoles": case "miercoles": case "jueves":
+                    precio = 8; break;
+                case "viernes":
+                    precio = 10; break;
+                case "sábado": case "sabado": case "domingo":
+                    precio = 12; break;
+                default:
+                    return null;                 // día no válido
+            }
+            return socio ? precio * 0.8 : precio;
+        }
+
+        function repetir(texto, veces) {
+            let resultado = "";
+            for (let i = 0; i < veces; i++) resultado += texto;
+            return resultado;
+        }
+
+        console.log("esPar(4):", esPar(4), "| esPar(7):", esPar(7));
+        console.log("mayor(3, 9, 5):", mayor(3, 9, 5));
+        console.log("precioPista('sábado', true):", precioPista("sábado", true));
+        console.log("precioPista('lunes', false):", precioPista("lunes", false));
+        console.log("repetir('ja', 3):", repetir("ja", 3));
+    </script>
+</body>
+</html>

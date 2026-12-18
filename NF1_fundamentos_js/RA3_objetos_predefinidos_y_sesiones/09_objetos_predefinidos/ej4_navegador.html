@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 · Info del navegador</title>
+</head>
+<body>
+    <h1>Información del navegador (BOM)</h1>
+    <ul id="info"></ul>
+    <button onclick="history.back()">Volver</button>
+    <button onclick="location.reload()">Recargar</button>
+    <script>
+        document.getElementById("info").innerHTML =
+              `<li>Idioma (navigator.language): ${navigator.language}</li>`
+            + `<li>Navegador (navigator.userAgent): ${navigator.userAgent}</li>`
+            + `<li>Ventana (window.innerWidth x innerHeight): ${window.innerWidth} x ${window.innerHeight}</li>`
+            + `<li>Pantalla (screen.width x height): ${screen.width} x ${screen.height}</li>`
+            + `<li>URL (location.href): ${location.href}</li>`
+            + `<li>Entradas del historial (history.length): ${history.length}</li>`;
+    </script>
+</body>
+</html>

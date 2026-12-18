@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso NF1 · Scripts de las preguntas de código</title>
+</head>
+<body>
+    <h1>Repaso NF1 · Preguntas de código</h1>
+    <p>Abre la consola (F12). Cada pregunta sale en su propio grupo. <b>Responde primero en papel</b> y luego compara.</p>
+    <p>Cada script va dentro de una función para que las variables de una pregunta no choquen con las de otra
+       (el comportamiento de var/let/const y del hoisting es el mismo dentro de una función).</p>
+
+    <script>
+        function pregunta(titulo, codigo) {
+            console.group(titulo);
+            try { codigo(); } catch (e) { console.log("❌ ERROR:", e.name + ": " + e.message); }
+            console.groupEnd();
+        }
+
+        pregunta("2.3 · resultado", function () {
+            let resultado = "";
+            let a = false;
+            let b = true;
+            if (a || (b && !a)) { resultado = "Verdadero"; } else { resultado = "Falso"; }
+            console.log(resultado);
+        });
+
+        pregunta("2.4 · total", function () {
+            let total = 0;
+            let limite = 3;
+            for (let i = 1; i <= limite; i++) {
+                if (i % 2 !== 0) { total += i; }
+            }
+            console.log(total);
+        });
+
+        pregunta("2.5 · mensaje (switch sin break) para cada día", function () {
+            const dias = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+            for (let dia of dias) {
+                let mensaje = "";
+                switch (dia) {
+                    case "lunes":
+                        mensaje = "Inicio de semana";
+                        break;
+                    case "martes":
+                    case "miercoles":
+                        mensaje = "Mediados de semana";
+                    case "jueves":
+                        mensaje = "Casi fin de semana";
+                        break;
+                    default:
+                        mensaje = "Fin de semana";
+                }
+                console.log(dia, "→", mensaje);
+            }
+        });
+
+        pregunta("2.6 · suma (do...while)", function () {
+            let contador = 0;
+            let suma = 0;
+            do {
+                suma += contador;
+                contador++;
+            } while (contador <= 3);
+            console.log(suma);
+        });
+
+        pregunta("2.7 · var frente a let", function () {
+            var globalVar = "A";
+            let bloqueVar = "B";
+            if (true) {
+                var globalVar = "C";
+                let bloqueVar = "D";
+                console.log("Dentro del bloque - bloqueVar:", bloqueVar);
+            }
+            console.log("Fuera del bloque - globalVar:", globalVar);
+            console.log("Fuera del bloque - bloqueVar:", bloqueVar);
+        });
+
+        pregunta("2.8 · hoisting", function () {
+            console.log("Resultado 1:", numero);
+            var numero = 10;
+            console.log("Resultado 2:", numero);
+            funcionDeclarada();
+            function funcionDeclarada() {
+                console.log("Resultado 3: Función declarada ejecutada");
+            }
+            var funcionExpresion = function () {
+                console.log("Resultado 4: Función expresión ejecutada");
+            };
+            funcionExpresion();
+        });
+
+        pregunta("2.8 bis · llamar a la función expresión ANTES de definirla", function () {
+            funcionExpresion();
+            var funcionExpresion = function () { console.log("no llega"); };
+        });
+
+        pregunta("2.11 · tipos y conversiones", function () {
+            console.log(typeof "15");
+            console.log(typeof 15.5);
+            console.log(typeof [1, 2]);
+            console.log(typeof null);
+            console.log("15" + 5);
+            console.log("15" - 5);
+            console.log(parseInt("15.9 kg"));
+            console.log(Number("15.9 kg"));
+        });
+
+        pregunta("2.13 · continue (y var i fuera del bucle)", function () {
+            let texto = "";
+            for (var i = 10; i > 0; i -= 3) {
+                if (i === 4) continue;
+                texto += i + " ";
+            }
+            console.log(JSON.stringify(texto), "| i fuera del bucle:", i);
+        });
+
+        pregunta("2.14 · saldo y partidos", function () {
+            let saldo = 50;
+            let partidos = 0;
+            while (saldo >= 12) {
+                saldo -= 12;
+                partidos++;
+            }
+            console.log(partidos, saldo);
+        });
+
+        pregunta("2.16 · x++ y ++x", function () {
+            let x = 5;
+            let y = x++;
+            let z = ++x + y;
+            x += 2;
+            console.log("x =", x, "y =", y, "z =", z);
+        });
+
+        pregunta("2.19 · funciones y return", function () {
+            function calcularPrecio(precio, socio) {
+                if (socio) { return precio * 0.8; }
+                return precio;
+                console.log("Fin");
+            }
+            const conIVA = p => p * 1.21;
+            console.log(calcularPrecio(10, true));
+            console.log(calcularPrecio(10, false));
+            console.log(conIVA(calcularPrecio(100, true)));
+        });
+
+        pregunta("3.5 · Date (domingo 20/12/2026)", function () {
+            let hoy = new Date(2026, 11, 20);
+            console.log(hoy.getDate(), hoy.getMonth(), hoy.getDay(), hoy.getFullYear());
+        });
+
+        pregunta("3.6 · sessionStorage y localStorage", function () {
+            sessionStorage.setItem("Nombre", "Toni");
+            localStorage.setItem("Club", "Delta");
+            console.log("página 2 muestra:", sessionStorage.getItem("Nombre"));
+            sessionStorage.removeItem("Nombre");
+            console.log(sessionStorage.getItem("Nombre"));
+            console.log(localStorage.getItem("Club"));
+        });
+
+        pregunta("3.8 · métodos de String", function () {
+            let s = "  Club de Pádel  ";
+            console.log(s.trim().length);
+            console.log(s.trim().toUpperCase());
+            console.log(s.indexOf("Pádel"));
+            console.log(s.trim().split(" "));
+            console.log(s.includes("club"));
+            console.log("7".padStart(3, "0"));
+        });
+    </script>
+</body>
+</html>

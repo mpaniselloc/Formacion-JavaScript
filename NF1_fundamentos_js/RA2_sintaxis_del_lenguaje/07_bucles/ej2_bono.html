@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Bono de partidos</title>
+</head>
+<body>
+    <h1>Bono de partidos</h1>
+    <div id="salida"></div>
+    <script>
+        const PRECIO = 12;
+        let saldo = parseFloat(prompt("Saldo inicial (€)", "50"));
+        let partidos = 0;
+        let html = "";
+
+        // No sabemos cuántas vueltas habrá → while
+        while (saldo >= PRECIO) {
+            saldo -= PRECIO;        // ¡sin esto, bucle infinito!
+            partidos++;
+            html += `<p>Partido ${partidos}: quedan ${saldo} €</p>`;
+        }
+
+        html += `<p><b>Total: ${partidos} partidos. Saldo sobrante: ${saldo} €</b></p>`;
+        document.getElementById("salida").innerHTML = html;
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Analizar un nombre</title>
+</head>
+<body>
+    <h1>Analizar un nombre</h1>
+    <ul id="salida"></ul>
+    <script>
+        let nombre = prompt("Nombre completo del jugador", "marta lópez garcía").trim();
+
+        let palabras = nombre.split(" ");   // ["marta", "lópez", "garcía"]
+        let iniciales = "";
+        let capitalizado = "";
+        for (let p of palabras) {
+            iniciales += p.charAt(0).toUpperCase();
+            capitalizado += p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() + " ";
+        }
+
+        let html = "";
+        html += `<li>Letras (sin espacios): ${nombre.replaceAll(" ", "").length}</li>`;
+        html += `<li>Mayúsculas: ${nombre.toUpperCase()}</li>`;
+        html += `<li>Iniciales: ${iniciales}</li>`;
+        html += `<li>¿Contiene "a"?: ${nombre.toLowerCase().includes("a") ? "sí" : "no"}</li>`;
+        html += `<li>Capitalizado: ${capitalizado.trim()}</li>`;
+        document.getElementById("salida").innerHTML = html;
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Área privada</title>
+</head>
+<body>
+    <h1>Área privada</h1>
+    <div id="contenido"></div>
+    <script>
+        let usuario = sessionStorage.getItem("usuario");   // null si no hay sesión
+        let contenido = document.getElementById("contenido");
+
+        if (usuario) {
+            contenido.innerHTML = `<p>Bienvenido/a, <b>${usuario}</b></p>
+                                   <button onclick="salir()">Cerrar sesión</button>`;
+        } else {
+            contenido.innerHTML = `<p>No has iniciado sesión.</p>
+                                   <a href="ej1_login.html">Ir al login</a>`;
+        }
+
+        function salir() {
+            sessionStorage.removeItem("usuario");
+            location.href = "ej1_login.html";
+        }
+    </script>
+</body>
+</html>

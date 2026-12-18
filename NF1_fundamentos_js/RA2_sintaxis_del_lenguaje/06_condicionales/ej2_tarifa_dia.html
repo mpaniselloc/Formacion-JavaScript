@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Tarifa por día</title>
+</head>
+<body>
+    <h1>Tarifa por día</h1>
+    <p id="resultado"></p>
+    <script>
+        // toLowerCase: así "LUNES", "Lunes" y "lunes" valen igual
+        let dia = prompt("Día de la semana", "sábado").toLowerCase();
+        let precio = 0;
+
+        switch (dia) {
+            case "lunes":
+            case "martes":
+            case "miercoles":
+            case "miércoles":
+            case "jueves":
+                precio = 8;
+                break;
+            case "viernes":
+                precio = 10;
+                break;
+            case "sabado":
+            case "sábado":
+            case "domingo":
+                precio = 12;
+                break;
+            default:
+                precio = 0;
+        }
+
+        let salida = document.getElementById("resultado");
+        if (precio === 0) {
+            salida.innerHTML = "Día no válido";
+        } else {
+            let horas = parseFloat(prompt("¿Cuántas horas?", "1.5"));
+            salida.innerHTML = `${dia}: ${precio} €/h × ${horas} h = <b>${(precio * horas).toFixed(2)} €</b>`;
+        }
+    </script>
+</body>
+</html>

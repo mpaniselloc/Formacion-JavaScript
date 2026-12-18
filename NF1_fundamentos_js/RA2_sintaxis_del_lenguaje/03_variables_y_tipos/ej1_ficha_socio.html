@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Ficha de socio</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 4px 10px; }
+    </style>
+</head>
+<body>
+    <h1>Ficha de socio</h1>
+    <script>
+        const CLUB = "Club de Pádel Delta";   // no cambia nunca → const
+        let nombre = "Ana";                    // puede cambiar → let
+        let edad = 29;
+        let cuotaPagada = true;
+        let nivel = 3.5;
+        const socio = { nombre: "Ana", edad: 29 }; // objeto: la variable no se reasigna
+
+        document.write("<table>");
+        document.write("<tr><th>Variable</th><th>Valor</th><th>Tipo</th></tr>");
+        document.write("<tr><td>CLUB</td><td>" + CLUB + "</td><td>" + typeof CLUB + "</td></tr>");
+        document.write("<tr><td>nombre</td><td>" + nombre + "</td><td>" + typeof nombre + "</td></tr>");
+        document.write("<tr><td>edad</td><td>" + edad + "</td><td>" + typeof edad + "</td></tr>");
+        document.write("<tr><td>cuotaPagada</td><td>" + cuotaPagada + "</td><td>" + typeof cuotaPagada + "</td></tr>");
+        document.write("<tr><td>nivel</td><td>" + nivel + "</td><td>" + typeof nivel + "</td></tr>");
+        document.write("<tr><td>socio</td><td>" + socio.nombre + ", " + socio.edad + "</td><td>" + typeof socio + "</td></tr>");
+        document.write("</table>");
+
+        // Cumple años: let permite reasignar; en el objeto const cambiamos una propiedad
+        edad++;
+        socio.edad = socio.edad + 1;
+        document.write(`<p>¡Felicidades, ${nombre}! Ahora tienes ${edad} años (en el objeto: ${socio.edad}).</p>`);
+    </script>
+</body>
+</html>

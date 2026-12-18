@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · innerHTML frente a textContent</title>
+</head>
+<body>
+    <h1>innerHTML frente a textContent</h1>
+    <input type="text" id="texto" value="<b>Hola</b>">
+    <button onclick="mostrar()">Mostrar</button>
+
+    <h3>Con innerHTML (interpreta las etiquetas)</h3>
+    <p id="conInner"></p>
+
+    <h3>Con textContent (texto plano)</h3>
+    <p id="conText"></p>
+
+    <script>
+        function mostrar() {
+            let valor = document.getElementById("texto").value;
+            document.getElementById("conInner").innerHTML = valor;
+            document.getElementById("conText").textContent = valor;
+        }
+    </script>
+</body>
+</html>

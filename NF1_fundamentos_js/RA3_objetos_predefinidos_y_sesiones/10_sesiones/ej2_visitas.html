@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Contador de visitas</title>
+</head>
+<body>
+    <h1>Contador de visitas</h1>
+    <p id="local"></p>
+    <p id="session"></p>
+    <button onclick="reiniciar()">Reiniciar</button>
+    <script>
+        // getItem devuelve texto o null → parseInt(null) = NaN (falsy) → || 0
+        let total = parseInt(localStorage.getItem("visitas")) || 0;
+        let pestana = parseInt(sessionStorage.getItem("visitas")) || 0;
+
+        total++;
+        pestana++;
+
+        localStorage.setItem("visitas", total);
+        sessionStorage.setItem("visitas", pestana);
+
+        document.getElementById("local").innerHTML = `localStorage (total histórico): <b>${total}</b>`;
+        document.getElementById("session").innerHTML = `sessionStorage (esta pestaña): <b>${pestana}</b>`;
+
+        function reiniciar() {
+            localStorage.removeItem("visitas");
+            sessionStorage.removeItem("visitas");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

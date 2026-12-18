@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 · Recorrer objetos y arrays</title>
+</head>
+<body>
+    <h1>Recorrer</h1>
+    <div id="salida"></div>
+    <script>
+        const reserva = { socio: "Ana", pista: 3, hora: "18:00", pagada: true };
+        const jugadores = ["Ana", "Luis", "Marta", "Pau"];
+        let html = "";
+
+        // for...in → CLAVES del objeto; el valor se saca con objeto[clave]
+        html += "<h3>Reserva (for...in)</h3><ul>";
+        for (let clave in reserva) {
+            html += `<li>${clave}: ${reserva[clave]}</li>`;
+        }
+        html += "</ul>";
+
+        // for...of → VALORES del array
+        html += "<h3>Jugadores (for...of)</h3><ol>";
+        for (let jugador of jugadores) {
+            html += `<li>${jugador}</li>`;
+        }
+        html += "</ol>";
+
+        // forEach → valor e índice
+        html += "<h3>Jugadores (forEach)</h3>";
+        jugadores.forEach(function (jugador, i) {
+            html += `<p>${i + 1}. ${jugador}</p>`;
+        });
+
+        document.getElementById("salida").innerHTML = html;
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 6 · Descuento por importe (solución)</title>
+</head>
+<body>
+    <h1>Descuento por importe</h1>
+    <p id="salida"></p>
+    <script>
+        let importe = parseFloat(prompt("Importe (€)"));
+        let salida = document.getElementById("salida");
+
+        if (isNaN(importe) || importe <= 0) {
+            salida.innerHTML = "Importe no válido";
+        } else {
+            let porcentaje;
+            if (importe < 1000) porcentaje = 5;
+            else if (importe <= 2000) porcentaje = 10;
+            else porcentaje = 15;
+
+            let descuento = importe * porcentaje / 100;
+            let total = importe - descuento;
+
+            salida.innerHTML =
+                `Importe: ${importe.toFixed(2)} €<br>` +
+                `Descuento (${porcentaje} %): ${descuento.toFixed(2)} €<br>` +
+                `<b>Total: ${total.toFixed(2)} €</b>`;
+        }
+    </script>
+</body>
+</html>

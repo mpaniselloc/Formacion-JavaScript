@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Tres formas de integrar JavaScript</title>
+    <!-- 3. EXTERNO: el código está en otro archivo. defer = se ejecuta cuando el HTML ya está cargado -->
+    <script src="js/ej1.js" defer></script>
+</head>
+<body>
+    <h1>Tres formas de integrar JavaScript</h1>
+
+    <!-- 1. INLINE: el código va dentro del atributo onclick -->
+    <button onclick="alert('Hola desde código inline')">Inline</button>
+
+    <!-- 2 y 3 llaman a funciones definidas en otro sitio -->
+    <button onclick="saludoInterno()">Interno</button>
+    <button onclick="saludoExterno()">Externo</button>
+
+    <p id="salida"></p>
+
+    <!-- 2. INTERNO: bloque <script> dentro de la propia página -->
+    <script>
+        function saludoInterno() {
+            document.getElementById("salida").innerHTML = "Hola desde un <b>script interno</b>";
+        }
+    </script>
+</body>
+</html>

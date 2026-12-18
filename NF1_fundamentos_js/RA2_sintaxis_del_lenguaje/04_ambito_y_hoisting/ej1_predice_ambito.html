@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Predice el ámbito</title>
+</head>
+<body>
+    <h1>Abre la consola (F12)</h1>
+    <script>
+        let socio = "Ana";      // global
+        var pistas = 4;         // global
+
+        function abrirClub() {
+            let socio = "Luis"; // local: tapa a la global dentro de la función
+            pistas = 6;         // sin let/var → modifica la GLOBAL
+            if (true) {
+                var turno = "tarde";   // var: ámbito de función (se escapa del if)
+                const precio = 10;     // const: ámbito de bloque (muere al cerrar el if)
+                console.log("1:", socio, pistas, turno, precio);
+            }
+            console.log("2:", socio, turno);
+            console.log("3:", typeof precio);  // typeof no da error con variables inexistentes
+        }
+
+        abrirClub();
+        console.log("4:", socio, pistas);
+        console.log("5:", typeof turno);
+    </script>
+</body>
+</html>

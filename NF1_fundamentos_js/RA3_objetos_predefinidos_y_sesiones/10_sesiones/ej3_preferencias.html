@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Preferencias</title>
+</head>
+<body>
+    <h1>Mis preferencias</h1>
+    <p>Nombre: <input type="text" id="nombre"></p>
+    <p>Tema:
+        <select id="tema">
+            <option value="claro">Claro</option>
+            <option value="oscuro">Oscuro</option>
+        </select>
+    </p>
+    <p>Pista favorita: <input type="number" id="pista" min="1" max="6" value="1"></p>
+    <button onclick="guardar()">Guardar</button>
+    <p id="estado"></p>
+
+    <script>
+        function aplicarTema(tema) {
+            document.body.style.background = tema === "oscuro" ? "#222" : "#fff";
+            document.body.style.color = tema === "oscuro" ? "#eee" : "#000";
+        }
+
+        function guardar() {
+            const prefs = {
+                nombre: document.getElementById("nombre").value,
+                tema: document.getElementById("tema").value,
+                pista: parseInt(document.getElementById("pista").value)
+            };
+            // objeto → texto JSON
+            localStorage.setItem("prefs", JSON.stringify(prefs));
+            aplicarTema(prefs.tema);
+            document.getElementById("estado").innerHTML = "Guardado: " + JSON.stringify(prefs);
+        }
+
+        // Al cargar: texto JSON → objeto
+        const guardadas = JSON.parse(localStorage.getItem("prefs"));   // JSON.parse(null) → null
+        if (guardadas) {
+            document.getElementById("nombre").value = guardadas.nombre;
+            document.getElementById("tema").value = guardadas.tema;
+            document.getElementById("pista").value = guardadas.pista;
+            aplicarTema(guardadas.tema);
+            document.getElementById("estado").innerHTML = `Hola de nuevo, ${guardadas.nombre}`;
+        }
+    </script>
+</body>
+</html>

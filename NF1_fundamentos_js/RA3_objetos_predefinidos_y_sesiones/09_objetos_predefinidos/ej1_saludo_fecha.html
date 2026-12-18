@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Saludo con fecha</title>
+</head>
+<body>
+    <h1 id="saludo"></h1>
+    <p id="fecha"></p>
+    <p id="anyoNuevo"></p>
+    <script>
+        const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+        let hoy = new Date();
+        let hora = hoy.getHours();
+
+        let saludo;
+        if (hora >= 6 && hora <= 12) saludo = "Buenos días";
+        else if (hora >= 13 && hora <= 20) saludo = "Buenas tardes";
+        else saludo = "Buenas noches";
+
+        // getMonth() empieza en 0 → +1. padStart(2, "0") → "07"
+        let dd = String(hoy.getDate()).padStart(2, "0");
+        let mm = String(hoy.getMonth() + 1).padStart(2, "0");
+        let aaaa = hoy.getFullYear();
+
+        let anyoNuevo = new Date(aaaa + 1, 0, 1);   // 1 de enero del año que viene (mes 0)
+        let msPorDia = 1000 * 60 * 60 * 24;
+        let faltan = Math.ceil((anyoNuevo.getTime() - hoy.getTime()) / msPorDia);
+
+        document.getElementById("saludo").innerHTML = `${saludo}, son las ${hora}:${String(hoy.getMinutes()).padStart(2, "0")}`;
+        document.getElementById("fecha").innerHTML = `Hoy es ${DIAS[hoy.getDay()]}, ${dd}/${mm}/${aaaa}`;
+        document.getElementById("anyoNuevo").innerHTML = `Faltan <b>${faltan}</b> días para Año Nuevo`;
+    </script>
+</body>
+</html>

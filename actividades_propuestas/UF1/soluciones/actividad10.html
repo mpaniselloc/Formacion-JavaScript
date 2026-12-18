@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 10 · Calendario (solución)</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #aaa; width: 40px; height: 30px; text-align: center; }
+        .hoy { background: #0b6e4f; color: #fff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <script>
+        const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio",
+                       "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        let hoy = new Date();
+        let anio = hoy.getFullYear();
+        let mes = hoy.getMonth();                                // 0-11
+
+        let primerDia = new Date(anio, mes, 1).getDay();         // 0 = domingo
+        let huecos = (primerDia + 6) % 7;                        // convertir a lunes = 0
+        let diasMes = new Date(anio, mes + 1, 0).getDate();      // día 0 del mes siguiente = último de este
+
+        let html = `<h1>${MESES[mes]} ${anio}</h1><table>
+                    <tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr>`;
+
+        for (let i = 0; i < huecos; i++) html += "<td></td>";
+
+        for (let d = 1; d <= diasMes; d++) {
+            html += `<td class="${d === hoy.getDate() ? "hoy" : ""}">${d}</td>`;
+            if ((huecos + d) % 7 === 0) html += "</tr><tr>";    // fin de semana → nueva fila
+        }
+
+        html += "</tr></table>";
+        document.write(html);
+    </script>
+</body>
+</html>

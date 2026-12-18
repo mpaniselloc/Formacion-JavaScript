@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 5 · Repetir letra (solución)</title>
+</head>
+<body>
+    <h1>Repetir letra</h1>
+    <p id="salida"></p>
+    <script>
+        let veces = parseInt(prompt("Número entero positivo"));
+        let letra = prompt("Escribe una letra") || "";
+        let salida = document.getElementById("salida");
+
+        if (isNaN(veces) || veces <= 0) {
+            salida.innerHTML = "El número no es correcto";
+        } else if (letra.length !== 1) {
+            salida.innerHTML = "Escribe solo una letra";
+        } else {
+            letra = letra.toLowerCase();
+            let resultado = "";
+            for (let i = 0; i < veces; i++) {
+                resultado += letra;          // acumulador de texto
+            }
+            salida.innerHTML = resultado;
+        }
+    </script>
+</body>
+</html>

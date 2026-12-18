@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>UF1 · Actividad 2 · Temperatura (solución)</title>
+    <!-- El enunciado pide el JS en el HEAD: usamos document.write, que no necesita elementos del body -->
+    <script>
+        let temperatura = parseInt(prompt("Introduce una temperatura entre -30 y 60"));
+        let texto;
+
+        if (isNaN(temperatura) || temperatura < -30 || temperatura > 60) {
+            texto = "La cifra no es correcta.";
+        } else {
+            let tipo;
+            if (temperatura <= -1) tipo = "muy baja";        // ya sabemos que es >= -30
+            else if (temperatura <= 12) tipo = "baja";
+            else if (temperatura <= 25) tipo = "templada";
+            else if (temperatura <= 40) tipo = "alta";
+            else tipo = "muy alta";
+            texto = temperatura + "º es una temperatura " + tipo + ".";
+        }
+
+        document.write("<h1>" + texto + "</h1>");
+    </script>
+</head>
+<body>
+</body>
+</html>

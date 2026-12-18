@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · ¿Puede reservar?</title>
+</head>
+<body>
+    <h1>¿Puede reservar pista?</h1>
+    <p id="resultado"></p>
+    <script>
+        let edad = parseInt(prompt("Edad", "30"));
+        let socio = confirm("¿Es socio? (Aceptar = sí)");
+        let pagada = confirm("¿Tiene la cuota pagada? (Aceptar = sí)");
+
+        let parte1 = edad > 16 && socio && pagada;
+        let parte2 = edad > 65;
+        let puede = parte1 || parte2;
+
+        console.log("edad > 16 && socio && pagada →", parte1);
+        console.log("edad > 65 →", parte2);
+        console.log("Resultado (parte1 || parte2) →", puede);
+
+        document.getElementById("resultado").innerHTML = puede ? "✅ Puede reservar" : "❌ No puede reservar";
+    </script>
+</body>
+</html>

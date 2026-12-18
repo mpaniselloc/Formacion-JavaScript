@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Bienvenida al club</title>
+</head>
+<body>
+    <h1>Club de pádel</h1>
+    <p id="mensaje"></p>
+
+    <script>
+        // prompt devuelve SIEMPRE un string
+        let nombre = prompt("¿Cómo te llamas?", "Ana");
+        // parseInt convierte el texto en número entero
+        let anio = parseInt(prompt("¿En qué año naciste?", "1996"));
+
+        let anioActual = new Date().getFullYear();
+        let edad = anioActual - anio;
+
+        document.getElementById("mensaje").innerHTML =
+            "Bienvenido/a, <b>" + nombre + "</b>. Este año cumples " + edad + " años.";
+
+        // console.log acepta varios valores separados por comas
+        console.log("Nombre:", nombre, "| Año:", anio, "| Edad:", edad);
+        console.log("Tipo de anio:", typeof anio); // number gracias a parseInt
+    </script>
+</body>
+</html>

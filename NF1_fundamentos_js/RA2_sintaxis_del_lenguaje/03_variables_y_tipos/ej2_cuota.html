@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Calculadora de cuota</title>
+</head>
+<body>
+    <h1>Calculadora de cuota</h1>
+    <p id="resultado"></p>
+    <script>
+        // prompt devuelve texto → parseFloat lo convierte a número decimal
+        let cuota = parseFloat(prompt("Cuota mensual (€)", "35.50"));
+        let meses = parseInt(prompt("Número de meses", "3"));
+
+        let salida = document.getElementById("resultado");
+
+        if (isNaN(cuota) || isNaN(meses)) {
+            salida.innerHTML = "Datos incorrectos";
+        } else {
+            let total = cuota * meses;
+            // toFixed(2) → string con 2 decimales
+            salida.innerHTML = `${meses} meses × ${cuota} € = <b>${total.toFixed(2)} €</b>`;
+        }
+    </script>
+</body>
+</html>
