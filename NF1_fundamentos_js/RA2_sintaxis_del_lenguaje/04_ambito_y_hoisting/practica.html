@@ -1,33 +1,89 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Ámbito y hoisting (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Ámbito y hoisting</h1>
-    <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Escribe SIEMPRE tu predicción antes de recargar.</p>
+    <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Escribe SIEMPRE tu predicción antes de recargar.
+    </p>
 
     <!-- Cada Tu turno va en su propio <script>: así un error en uno no impide que se ejecuten los demás -->
     <script>
         // ✍️ Tu turno 1 · función pagar(): var frente a const dentro de un if
-        // Predicción:
+        // Predicción:Imprime total 14.52 y un error iva is not defined.
+        function pagar() {
+            let importe = 12;
+            if (true) {
+                const iva = 0.21;
+                var total = importe * (1 + iva);
+            }
+            console.log(total);
+            try { console.log(iva); } catch (e) { console.log(e.message); }
+        }
+
+        pagar();
 
     </script>
 
     <script>
         // ✍️ Tu turno 2 · var y let con el mismo nombre dentro y fuera de un bloque
-        // Predicción:
+        // Predicción: Pista valdra 5 porque la variable no tieme ambito de bloque y la machaca, el primer turno sera tarde ya que ese turno solo existe dentro del if, y el segundo turno sera mañana
+        // porque es otra variable distinta, no la machaca.
+
+        var pista = 1;
+        let turno = "mañana";
+
+        if (true) {
+            var pista = 5;
+            let turno = "tarde";
+            document.write("<p>" + turno + "</p>");
+        }
+        document.write("<p>" + pista + "</p>")
+        document.write("<p>" + turno + "</p>");
 
     </script>
 
     <script>
         // ✍️ Tu turno 3 · hoisting (cada caso dentro de su try...catch)
-        // Predicción 1:
-        // Predicción 2:
-        // Predicción 3:
-        // Predicción 4:
+        // Predicción 1: undefined. Con var se sube la declaración, pero no el valor.
+        // Predicción 2: ReferenceError. Con let la variable está bloqueada hasta su línea (zona muerta temporal).
+        // Predicción 3: hola. Una función declarada con function se sube entera.
+        // Predicción 4: TypeError. Solo se sube la variable: vale undefined y no se puede llamar como función.
+
+        // Caso 1 · var
+        try {
+            console.log(a);
+            var a = 1;
+        } catch (e) { console.log(e.name + ": " + e.message); }
+
+        // Caso 2 · let
+        try {
+            console.log(b);
+            let b = 2;
+        } catch (e) { console.log(e.name + ": " + e.message); }
+
+        // Caso 3 · función declarada
+        try {
+            saludo();
+            function saludo() {
+                console.log("hola");
+            }
+        } catch (e) { console.log(e.name + ": " + e.message); }
+
+        // Caso 4 · función guardada en una variable
+        try {
+            despedida();
+            var despedida = function () {
+                console.log("adiós");
+            };
+        } catch (e) { console.log(e.name + ": " + e.message); }
+
 
     </script>
 </body>
+
 </html>

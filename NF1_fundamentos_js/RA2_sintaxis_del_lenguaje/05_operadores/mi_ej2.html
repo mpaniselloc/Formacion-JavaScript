@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · ¿Puede reservar?</title>
+</head>
+
+<body>
+    <h1>¿Puede reservar?</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // 1. Pide la edad con prompt y conviértela a número
+        let edad = parseInt(prompt("Introduce tu edad: "));
+
+
+        // 2. Pregunta con confirm si es socio y si tiene la cuota pagada
+        let socio = confirm("Es socio? Aceptar = si");
+        let cuotaPagada = confirm("Tiene la cuota pagada? Aceptar = si");
+
+
+        // 3. Guarda en una variable si puede reservar (true o false):
+        //    - mayor de 16 Y socio Y con la cuota pagada
+        //    - O mayor de 65
+
+        let mayor16SocioYCuotaPagada = edad > 16 && socio && cuotaPagada; // cumple las tres condiciones
+        let mayor65 = edad > 65; // cumple esta o la anterior
+        let puedeReservar = mayor16SocioYCuotaPagada || mayor65; // muestra si puede reservar
+
+
+
+        // 4. Muestra por consola el valor de cada parte de la condición
+        console.log("mayor16SocioYCuotaPagada →", mayor16SocioYCuotaPagada);
+        console.log("mayor65 →", mayor65);
+        console.log("Resultado (mayor16SocioYCuotaPagada || mayor65) →", puedeReservar);
+
+
+        // 5. Muestra en la página "Puede reservar" o "No puede reservar"
+        document.getElementById("resultado").innerHTML = puedeReservar ? "Puede reservar" : "No puede reservar";
+
+    </script>
+</body>
+
+</html>

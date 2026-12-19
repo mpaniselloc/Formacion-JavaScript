@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Calculadora</title>
+</head>
+
+<body>
+    <h1>Calculadora</h1>
+
+    A: <input type="number" id="a" value="7">
+    B: <input type="number" id="b" value="2">
+    <button onclick="calcular()">Calcular</button>
+
+    <ul id="resultado"></ul>
+
+    <script>
+        function calcular() {
+            // 1. Lee los dos inputs (.value) y conviértelos a número con decimales
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+
+
+            // 2. Crea la variable html como texto vacío
+            let html = "";
+
+
+            // 3. Añade con += un <li> por cada operación:
+            //    suma, resta, multiplicación, división (2 decimales), resto y potencia
+            html += "<li>Suma: " + (a + b) + "</li>";   // paréntesis: si no, concatenaría
+            html += "<li>Resta: " + (a - b) + "</li>";
+            html += "<li>Multiplicación: " + (a * b) + "</li>";
+            html += "<li>División: " + (a / b).toFixed(2) + "</li>";
+            html += "<li>Resto (a % b): " + (a % b) + "</li>";
+            html += "<li>Potencia (a ** b): " + (a ** b) + "</li>";
+            html += "<li>A es " + (a % 2 === 0 ? "par" : "impar") + "</li>";
+
+
+
+            // 5. Muestra html dentro de la lista #resultado
+            document.getElementById("resultado").innerHTML = html;
+
+        }
+    </script>
+</body>
+
+</html>

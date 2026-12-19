@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Operadores (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Operadores</h1>
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
@@ -12,17 +14,84 @@
         // ✍️ Tu turno 1 · aritméticos, %, asignación, ++
         // Predicciones:
 
+        let minutos = 135;
+        let horas = Math.floor(minutos / 60); // Math.floor() devuelve el mayor número entero menor o igual a un número dado, al dividir entre 60 obtenemos las horas.
+        console.log(horas);
+
+        let sobrantes = minutos % 60;   // minutos sigue valiendo 135// el operador % operador módulo devuelve el resto de una división. En este caso nos quedamos con los minutos restantes.
+        console.log(`${horas} h y ${sobrantes} min`);   // 2 h y 15 min
+
+        //Mostramos si minutos es par o impar
+        if (minutos % 2 === 0) {
+            console.log("minutos es par");
+        } else {
+            console.log("minutos es impar");
+        }
+
+        let puntos = 10;
+        puntos += 5; // es lo mismo que puntos = puntos + 5, resultado 15
+        puntos *= 2 // Es lo mismo que puntos = puntos * 2, resultado 30
+        puntos -= 4 // Es lo mismo que puntos = puntos -4, resultado 26
+        puntos %= 7 // Es lo mismo que puntos = puntos % 7, el resultado es 5 porque 26 entre 7 da 3 con resto 5.
+
+        console.log(puntos);
+
+        let a = 3;
+        console.log(a++);   // 3
+        console.log(a);     // 4
+        console.log(++a);   // 5
+
+
 
         // ✍️ Tu turno 2 · == frente a ===
         // Predicciones:
+        console.log(7 == "7");             // true: == convierte "7" a número y compara 7 con 7
+        console.log(7 === "7");            // false: mismo valor, pero distinto tipo (number y string)
+        console.log(7 != "7");             // false: es lo contrario de ==; al convertir, son iguales
+        console.log(7 !== "7");            // true: es lo contrario de ===; los tipos son distintos
+        console.log(0 == "");              // true: == convierte el texto vacío a 0 y compara 0 con 0
+        console.log(null == undefined);    // true: con ==, null y undefined se consideran iguales
+        console.log(null === undefined);   // false: son tipos distintos
+        console.log("10" < "9");           // true: son dos textos, se comparan carácter a carácter y "1" va antes que "9"
+        console.log(10 < 9);               // false: son dos números y 10 es mayor que 9
 
 
         // ✍️ Tu turno 3 · tabla de verdad de !a && (b || a)
+        for (let a of [true, false]) {
+            for (let b of [true, false]) {
+                console.log(a, b, "→", !a && (b || a));
+            }
+        }
+        /*
+        Tablas de verdad
+        a | b | !a | b || a | !a && (b || a)
+        t | t | f  | t       | f
+        t | f | f  | t       | f
+        f | t | t  | t       | t
+        f | f | t  | f       | f
+        */
 
 
         // ✍️ Tu turno 4 · lógicos con prompt/confirm y || para valor por defecto
+        let edad = parseInt(prompt("Introduce tu edad: "));
+        let socio = confirm("Eres socio? ");
+        let usuario = prompt("Como se llama: ") || "Invitado";
+
+        if (edad < 12 || edad > 65) {
+            document.write("<p>Entrada Gratis</p>");
+        } else if (socio) {
+            document.write("<p>Entrada a 5 euros</p>");
+        } else {
+            document.write("<p>Entrada general a 8 euros</p>");
+        }
+
+        document.write("<p>" + usuario + "</p>");
+
+
+
 
 
     </script>
 </body>
+
 </html>

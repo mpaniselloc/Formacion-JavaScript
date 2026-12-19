@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Ejercicio 1 · Predice el ámbito</title>
 </head>
+
 <body>
     <h1>Abre la consola (F12)</h1>
     <script>
@@ -16,10 +18,10 @@
             if (true) {
                 var turno = "tarde";   // var: ámbito de función (se escapa del if)
                 const precio = 10;     // const: ámbito de bloque (muere al cerrar el if)
-                console.log("1:", socio, pistas, turno, precio);
+                console.log("1:", socio, pistas, turno, precio); // Luis, 6, tarde, 10
             }
-            console.log("2:", socio, turno);
-            console.log("3:", typeof precio);  // typeof no da error con variables inexistentes
+            console.log("2:", socio, turno); // Luis, tarde
+            console.log("3:", typeof precio);  // typeof no da error con variables inexistentes undefined
         }
 
         abrirClub();
@@ -27,4 +29,5 @@
         console.log("5:", typeof turno);
     </script>
 </body>
+
 </html>
