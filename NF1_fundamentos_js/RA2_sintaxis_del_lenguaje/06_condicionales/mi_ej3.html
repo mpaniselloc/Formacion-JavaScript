@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Ternario</title>
+</head>
+
+<body>
+    <h1>Partidos jugados</h1>
+    <input type="number" id="partidos" value="1" min="0">
+    <button onclick="comprobar()">Comprobar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function comprobar() {
+            // 1. Lee el número de partidos del input y conviértelo a número
+            let partidos = parseInt(document.getElementById("partidos").value);
+
+
+            // 2. Ternario: "Jugador activo" si ha jugado 5 o más; si no, "Jugador inactivo"
+            let estadoJugador = partidos >= 5 ? "Jugador activo" : "Jugador inactivo";
+
+
+            // 3. Ternario: "partido" si es 1; si no, "partidos"
+            let partidosJugados = partidos == 1 ? "partido" : "partidos";
+
+            // 4. Muestra en #resultado: Has jugado 3 partidos. Jugador inactivo
+            document.getElementById("resultado").innerHTML = `Has jugado ${partidos} ${partidosJugados}. Estado: ${estadoJugador}`;
+
+        }
+    </script>
+</body>
+
+</html>

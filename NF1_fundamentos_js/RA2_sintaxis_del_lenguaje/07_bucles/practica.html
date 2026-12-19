@@ -1,20 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Bucles (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Bucles</h1>
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
-    <p>⚠️ Si la pestaña se queda colgada, has hecho un bucle infinito: ciérrala, corrige la condición y vuelve a abrir.</p>
+    <p>⚠️ Si la pestaña se queda colgada, has hecho un bucle infinito: ciérrala, corrige la condición y vuelve a abrir.
+    </p>
 
     <script>
         // ✍️ Tu turno 1 · for: tabla del 7, suma 1..100, cuenta atrás
+        // tabla del 7 con for
+        for (let i = 1; i <= 10; i++) {
+            console.log("7 x " + i + " = " + i * 7);
+        }
+        //sumar de 1 a 100
+
+        let suma = 0;
+        for (let i = 1; i <= 100; i++) {
+            suma = suma + i;
+            console.log(suma);
+        }
+
+        // Cuenta atras de 10 a 0 de 2 en 2
+
+        for (let i = 10; i >= 0; i = i - 2) {
+            console.log("Cuenta atras: " + i);
+        }
 
 
         // ✍️ Tu turno 2 · while (ranking) y do...while (contraseña)
 
+        // while (ranking)
+        let puntos = 1000;
+        let contadorMes = 0;
+
+        while (puntos >= 500) {
+            puntos = puntos * 0.9
+            contadorMes++;
+            console.log(`Mes ${contadorMes}. Puntos: ${puntos}`);
+        }
+
+        // do while contraseña
+
+        let password;
+
+        do {
+            password = prompt("Introduce una contraseña (mínimo 6 caracteres)");
+        } while (password.length < 6);
+
+        console.log("Contraseña aceptada");
 
         // ✍️ Tu turno 3 · for...in, for...of, forEach
         const pista = { numero: 4, tipo: "cristal", cubierta: true, precio: 12 };
@@ -26,4 +65,5 @@
 
     </script>
 </body>
+
 </html>

@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Condicionales (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Condicionales</h1>
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>.
-       Consejo: comenta con // los Tu turno que ya hayas hecho para no tener que responder a todos los prompt cada vez.</p>
+        Consejo: comenta con // los Tu turno que ya hayas hecho para no tener que responder a todos los prompt cada vez.
+    </p>
 
     <h3>Tu turno 1</h3>
     <p id="salida1"></p>
@@ -22,17 +25,88 @@
 
     <script>
         // ✍️ Tu turno 1 · if / else if / else con rangos
+        /* let horas = Number(prompt("Introduce las horas de juego: "));
+        let nivel = "";
+
+        if (isNaN(horas) || horas < 0) {
+            nivel = "Horas incorrectas";
+        } else if (horas === 0) {
+            nivel = ("Inactivo");
+        } else if (horas >= 1 && horas <= 4) {
+            nivel = ("Ocasional");
+        } else if (horas >= 5 && horas <= 12) {
+            nivel = ("Regular");
+        } else {
+            nivel = ("Intensivo");
+        }
+
+
+        document.getElementById("salida1").innerHTML = nivel; */
 
 
         // ✍️ Tu turno 2 · switch agrupando case
+        /* let mes = Number(prompt("Introduce un mes (en numero del 1 al 12): "));
+         let estacion = ""; //Variable para la estacion del año
+ 
+         switch (mes) {
+             case 12:
+             case 1:
+             case 2:
+                 estacion = "Invierno";
+                 break;
+             case 3:
+             case 4:
+             case 5:
+                 estacion = "Primavera";
+                 break;
+             case 6:
+             case 7:
+             case 8:
+                 estacion = "Verano";
+                 break;
+             case 9:
+             case 10:
+             case 11:
+                 estacion = "Otoño";
+                 break;
+             default:
+                 estacion = "Mes no valido";
+         }
+         document.getElementById("salida2").innerHTML = estacion; */
 
 
         // ✍️ Tu turno 3 · ternarios
 
+        let socio = true;
+        let precio = socio ? 6 : 9;
+
+        console.log(precio);
+
+        let libres = 1;
+        let mensaje = libres === 1 ? "1 pista libre" : libres + " pistas libres";
+        console.log(mensaje);   // 1 pista libre
 
         // ✍️ Tu turno 4 · function calificar() con try...catch y throw
 
 
+        function calificar() {
+            let nota = (document.getElementById("nota").value);
+            let salida = document.getElementById("salida4");
+            try {
+                if (nota.trim() === "") throw "esta vacia"; // Lanza error si la nota esta vacia. Trim elimina los espacios en blanco. Throw recoge el error y lo envia al catch
+                if (isNaN(nota)) throw "No es un numero";  // Comprobamos si la nota es un numero, si no lo es, salta error.
+                if (nota < 0 || nota > 10) throw "La nota esta fuera de rango (0-10)"; // Comprobamos si la nota esta entre 0 y 10, si no lo es, salta error.
+                salida.innerHTML = nota >= 5 ? "Aprobado" : "Suspendido";
+            } catch (error) {
+                document.getElementById("salida4").innerHTML = "Error: " + error;
+            }
+            finally {
+                document.getElementById("nota").value = "";
+            }
+        }
+
+
     </script>
 </body>
+
 </html>

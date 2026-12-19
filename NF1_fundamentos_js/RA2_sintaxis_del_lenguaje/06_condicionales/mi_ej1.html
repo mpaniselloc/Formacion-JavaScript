@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Categoría del torneo</title>
+</head>
+
+<body>
+    <h1>Categoría del torneo</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // 1. Pide la edad con prompt y conviértela a número
+        let edad = parseInt(prompt("Introduce tu edad: "));
+
+        // 2. Crea la variable categoria, vacía
+        let categoria;
+
+        // 3. Con if / else if / else, decide la categoría:
+        //    - no es un número o es negativa → "Edad incorrecta"
+        //    - menos de 12 → "Benjamín"
+        //    - de 12 a 15  → "Infantil"
+        //    - de 16 a 17  → "Junior"
+        //    - de 18 a 34  → "Absoluta"
+        //    - 35 o más    → "Veteranos"
+
+        if (isNaN(edad) || edad < 0) {
+            categoria = "Edad incorrecta";
+        } else if (edad < 12) {
+            categoria = "Benjamin";
+        } else if (edad <= 15) {
+            categoria = "Infantil";
+        } else if (edad <= 17) {
+            categoria = "Junior";
+        } else if (edad <= 34) {
+            categoria = "Absoluta";
+        } else {
+            categoria = "Veteranos";
+        }
+
+
+        // 4. Muestra la categoría en el párrafo #resultado
+        document.getElementById("resultado").innerHTML = " Tu categoria es : " + categoria;
+
+
+    </script>
+</body>
+
+</html>

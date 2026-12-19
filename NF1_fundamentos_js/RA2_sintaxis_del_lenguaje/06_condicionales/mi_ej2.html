@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Tarifa por día</title>
+</head>
+
+<body>
+    <h1>Tarifa por día</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // 1. Pide el día de la semana y pásalo a minúsculas con .toLowerCase()
+        let diaSemana = prompt("Introduce un dia de la semana (Lunes-Domingo)").toLowerCase();
+
+
+
+        // 2. Crea la variable precio con valor 0
+        let precio = 0;
+
+
+        // 3. Con un switch, guarda el precio por hora:
+        //    - lunes, martes, miércoles y jueves (agrupados) → 8
+        //    - viernes → 10
+        //    - sábado y domingo (agrupados) → 12
+
+        switch (diaSemana) {
+            case "lunes":
+            case "martes":
+            case "miercoles":
+            case "jueves":
+                precio = 8;
+                break;
+            case "viernes":
+                precio = 10;
+                break;
+            case "sabado":
+            case "domingo":
+                precio = 12;
+                break;
+        }
+
+        if (precio === 0) {
+            document.getElementById("resultado").innerHTML = "Dia no valido";
+        } else {
+            let horas = Number(prompt("Cuantas horas desea realizar? "));
+            let resultado = precio * horas;
+            document.getElementById("resultado").innerHTML = "Precio del servicio: " + resultado + " euros";
+        }
+
+
+
+        // 4. Si el precio sigue siendo 0, muestra "Día no válido" en #resultado.
+        //    Si no, pide las horas y muestra el total (precio * horas)
+
+
+    </script>
+</body>
+
+</html>
