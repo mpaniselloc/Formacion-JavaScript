@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Lista de espera</title>
+</head>
+
+<body>
+    <h1>Lista de espera</h1>
+    <input type="text" id="nombre" placeholder="Nombre">
+    <button onclick="anadir()">Añadir</button>
+    <button onclick="atender()">Atender</button>
+    <button onclick="ordenar()">Ordenar A-Z</button>
+    <p id="mensaje"></p>
+    <ol id="lista"></ol>
+
+    <script>
+        const espera = ["Eva", "Toni"];
+
+        // Vuelve a dibujar la lista completa: se llama después de cada cambio
+        function pintar(mensaje) {
+            let html = "";
+            for (let persona of espera) {
+                // El nombre lo escribe el usuario: se cambia < para que no se interprete como HTML
+                html += "<li>" + persona.replaceAll("<", "&lt;") + "</li>";
+            }
+            document.getElementById("lista").innerHTML = html;
+            document.getElementById("mensaje").textContent = mensaje;
+        }
+
+        function anadir() {
+            const campo = document.getElementById("nombre");
+            const nombre = campo.value.trim();
+
+            if (nombre === "") {
+                pintar("Escribe un nombre");
+            } else if (espera.includes(nombre)) {
+                pintar(nombre + " ya está en la lista");
+            } else {
+                espera.push(nombre);      // al final de la cola
+                campo.value = "";
+                pintar(nombre + " añadido");
+            }
+        }
+
+        function atender() {
+            if (espera.length === 0) {
+                pintar("No hay nadie esperando");
+            } else {
+                const primero = espera.shift();   // quita y devuelve el primero
+                pintar("Pasa, " + primero);
+            }
+        }
+
+        function ordenar() {
+            espera.sort((a, b) => a.localeCompare(b));
+            pintar("Lista ordenada");
+        }
+
+        pintar("");
+    </script>
+</body>
+
+</html>

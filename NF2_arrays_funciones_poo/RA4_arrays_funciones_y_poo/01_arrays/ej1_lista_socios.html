@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Lista de socios</title>
+</head>
+
+<body>
+    <h1>Socios del club</h1>
+    <ul id="socios"></ul>
+    <p id="total"></p>
+
+    <script>
+        const socios = ["Eva", "Toni", "Antonio", "Cristina"];
+
+        let html = "";
+        for (let socio of socios) {
+            html += "<li>" + socio + "</li>";
+        }
+
+        // Se escribe en la página una sola vez, con la lista ya completa
+        document.getElementById("socios").innerHTML = html;
+        document.getElementById("total").innerHTML = "Total: " + socios.length + " socios";
+    </script>
+</body>
+
+</html>

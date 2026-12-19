@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 6 · Boletín de notas</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 6</h1>
+    <div id="tabla"></div>
+
+    <script>
+        const alumnos = ["Eva", "Toni", "Ana"];
+        const asignaturas = ["HTML", "CSS", "JS"];
+        const notas = [
+            [8, 7, 9],
+            [6, 4, 5],
+            [3, 5, 4]
+        ];
+
+        const media = lista => lista.reduce((acc, n) => acc + n, 0) / lista.length;
+
+        // Una celda: en rojo si está suspendida
+        const celda = (nota, decimales) =>
+            `<td style="color: ${nota < 5 ? "red" : "black"}">${nota.toFixed(decimales)}</td>`;
+
+        let html = "<table border='1' cellpadding='6'><tr><th></th>";
+        for (let asignatura of asignaturas) { html += "<th>" + asignatura + "</th>"; }
+        html += "<th>Media</th></tr>";
+
+        for (let i = 0; i < notas.length; i++) {
+            html += "<tr><th>" + alumnos[i] + "</th>";
+            for (let j = 0; j < notas[i].length; j++) {
+                html += celda(notas[i][j], 0);
+            }
+            html += celda(media(notas[i]), 2) + "</tr>";       // media de la FILA
+        }
+
+        html += "<tr><th>Media</th>";
+        for (let j = 0; j < asignaturas.length; j++) {
+            const columna = notas.map(fila => fila[j]);         // la nota j de cada alumno
+            html += celda(media(columna), 2);
+        }
+        html += "<td></td></tr></table>";
+
+        document.getElementById("tabla").innerHTML = html;
+    </script>
+</body>
+
+</html>

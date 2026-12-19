@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Listado de socios</title>
+</head>
+
+<body>
+    <h1>Socios</h1>
+    <table border="1" cellpadding="6">
+        <thead><tr><th>Nombre</th><th>Edad</th><th>Cuota</th></tr></thead>
+        <tbody id="filas"></tbody>
+    </table>
+    <p id="totales"></p>
+
+    <script>
+        const socios = [
+            { nombre: "Ana", edad: 17, cuota: 20 },
+            { nombre: "Toni", edad: 35, cuota: 35 },
+            { nombre: "Eva", edad: 24, cuota: 35 },
+            { nombre: "Olga", edad: 37, cuota: 35 },
+            { nombre: "María", edad: 45, cuota: 35 },
+            { nombre: "Paco", edad: 15, cuota: 20 },
+            { nombre: "Juan", edad: 37, cuota: 35 },
+            { nombre: "Sara", edad: 22, cuota: 35 }
+        ];
+
+        // Copia ordenada: sort cambiaría el array original
+        const ordenados = [...socios].sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+        // map convierte cada socio en una fila; join("") las une sin comas
+        document.getElementById("filas").innerHTML = ordenados
+            .map(s => `<tr><td>${s.nombre}</td><td>${s.edad}</td><td>${s.cuota} €</td></tr>`)
+            .join("");
+
+        const mayores = socios.filter(s => s.edad >= 18).length;
+        const media = socios.reduce((acc, s) => acc + s.edad, 0) / socios.length;
+        const total = socios.reduce((acc, s) => acc + s.cuota, 0);
+
+        document.getElementById("totales").innerHTML =
+            `Mayores de edad: ${mayores}<br>Edad media: ${media.toFixed(1)}<br>Cuota total: ${total} €`;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Mayúsculas en MVC</title>
+</head>
+
+<body>
+    <h1>Convertir en mayúsculas</h1>
+    <input type="text" id="nombre" placeholder="Escribe un nombre">
+    <button onclick="app.convertir()">Convertir</button>
+    <p id="mensaje"></p>
+
+    <!-- El orden importa: el arranque usa las tres clases -->
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new ControladorNombre(new ModeloNombre(), new VistaNombre());
+    </script>
+</body>
+
+</html>

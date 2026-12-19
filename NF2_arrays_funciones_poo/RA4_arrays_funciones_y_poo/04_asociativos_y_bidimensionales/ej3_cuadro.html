@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Cuadro de partidos</title>
+</head>
+
+<body>
+    <h1>Ocupación de las pistas</h1>
+    <div id="cuadro"></div>
+
+    <script>
+        const horas = ["17:00", "18:00", "19:00", "20:00"];
+        const pistas = ["Central", "Norte", "Sur"];
+
+        // Una fila por pista, una columna por hora. "" significa libre
+        const reservas = [
+            ["Eva", "", "Toni", "Ana"],
+            ["", "", "Leo", ""],
+            ["Sara", "Juan", "", ""]
+        ];
+
+        let html = "<table border='1' cellpadding='8'><tr><th></th>";
+        for (let hora of horas) { html += "<th>" + hora + "</th>"; }
+        html += "</tr>";
+
+        for (let i = 0; i < reservas.length; i++) {                // filas: pistas
+            html += "<tr><th>" + pistas[i] + "</th>";
+            for (let j = 0; j < reservas[i].length; j++) {         // columnas: horas
+                const nombre = reservas[i][j];
+                const color = nombre === "" ? "#c9f2d0" : "#f7c9c9";
+                html += "<td style='background:" + color + "'>" + (nombre || "Libre") + "</td>";
+            }
+            html += "</tr>";
+        }
+        html += "</table>";
+
+        document.getElementById("cuadro").innerHTML = html;
+    </script>
+</body>
+
+</html>

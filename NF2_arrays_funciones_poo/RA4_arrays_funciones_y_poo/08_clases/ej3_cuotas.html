@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Tipos de cuota</title>
+</head>
+
+<body>
+    <h1>Cuotas anuales</h1>
+    <ul id="lista"></ul>
+
+    <script>
+        class Cuota {
+            constructor(nombre, precioMes) {
+                this.nombre = nombre;
+                this.precioMes = precioMes;
+            }
+            precioAnual() { return this.precioMes * 12; }
+        }
+
+        class CuotaJoven extends Cuota {
+            // Sin constructor propio: se usa el de Cuota
+            precioAnual() { return super.precioAnual() * 0.75; }
+        }
+
+        class CuotaFamiliar extends Cuota {
+            constructor(nombre, precioMes, familiares) {
+                super(nombre, precioMes);          // primero, la parte de Cuota
+                this.familiares = familiares;
+            }
+            precioAnual() { return super.precioAnual() + this.familiares * 10 * 12; }
+        }
+
+        const cuotas = [
+            new Cuota("Normal", 35),
+            new CuotaJoven("Joven", 35),
+            new CuotaFamiliar("Familiar", 35, 2)
+        ];
+
+        // Misma llamada para todas: cada objeto usa su propia versión del método
+        document.getElementById("lista").innerHTML = cuotas
+            .map(c => `<li>${c.nombre}: ${c.precioAnual().toFixed(2)} €</li>`)
+            .join("");
+    </script>
+</body>
+
+</html>

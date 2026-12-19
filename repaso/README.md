@@ -9,7 +9,7 @@ Carpeta para **comprobar lo aprendido** al terminar cada módulo: preguntas de t
 | NF1 | RA1 | Cliente/servidor, lenguajes de script, tecnologías, frameworks y bibliotecas, integrar JS, front/back/full stack |
 | NF1 | RA2 | Sintaxis, variables, tipos, ámbito, operadores, condicionales, bucles, funciones básicas y MVC |
 | NF1 | RA3 | Objetos predefinidos (nativos y asociados al navegador), sesiones |
-| NF2 | RA4 | Arrays y sus métodos, recorrer, asociativos, bidimensionales, funciones (predefinidas, declarar, llamar, flecha) |
+| NF2 | RA4 | Arrays y sus métodos, recorrer, asociativos, bidimensionales, funciones (predefinidas, declarar, llamar, flecha), objetos y clases |
 | NF3 | RA5 | Manejadores de eventos (XHTML, externos, semánticos), expresiones regulares, validación HTML5, eventos |
 | NF3 | RA6 | DOM, acceso a elementos, propiedades y métodos, programación de eventos |
 | NF4 | RA7 | Comunicación asíncrona, AJAX, XMLHttpRequest (4 fases), GET y POST, Promise, async/await, fetch |
@@ -38,4 +38,5 @@ Carpeta para **comprobar lo aprendido** al terminar cada módulo: preguntas de t
 ```bash
 node herramientas/generar-pdf.js repaso/preguntas
 node herramientas/generar-pdf.js repaso/resumenes/resumen_NF1.md
+node herramientas/generar-pdf.js repaso/resumenes/resumen_NF2.md
 ```

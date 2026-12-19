@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Lista de tareas en MVC</title>
+</head>
+
+<body>
+    <h1>Tareas</h1>
+    <input type="text" id="texto" placeholder="Nueva tarea">
+    <button onclick="app.anadir()">Añadir</button>
+    <p id="resumen"></p>
+    <ul id="lista"></ul>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new ControladorTareas(new ModeloTareas(), new VistaTareas());
+        app.actualizar();
+    </script>
+</body>
+
+</html>

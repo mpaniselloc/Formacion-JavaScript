@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Hucha</title>
+</head>
+
+<body>
+    <h1>Hucha</h1>
+    <input type="number" id="cantidad" placeholder="Cantidad">
+    <button onclick="operar('meter')">Meter</button>
+    <button onclick="operar('sacar')">Sacar</button>
+    <p id="saldo"></p>
+    <ul id="historial"></ul>
+
+    <script>
+        class Hucha {
+            #ahorro = 0;
+            #movimientos = [];
+
+            get ahorro() { return this.#ahorro; }
+
+            // Devuelve una copia: desde fuera no se puede modificar el array interno
+            get movimientos() { return [...this.#movimientos]; }
+
+            meter(cantidad) {
+                if (isNaN(cantidad) || cantidad <= 0) { return false; }
+                this.#ahorro += cantidad;
+                this.#movimientos.push("+" + cantidad.toFixed(2) + " €");
+                return true;
+            }
+
+            sacar(cantidad) {
+                if (isNaN(cantidad) || cantidad <= 0 || cantidad > this.#ahorro) { return false; }
+                this.#ahorro -= cantidad;
+                this.#movimientos.push("-" + cantidad.toFixed(2) + " €");
+                return true;
+            }
+        }
+
+        const hucha = new Hucha();
+
+        function operar(accion) {
+            const cantidad = parseFloat(document.getElementById("cantidad").value);
+            const correcto = accion === "meter" ? hucha.meter(cantidad) : hucha.sacar(cantidad);
+            pintar(correcto ? "" : " · Operación no válida");
+        }
+
+        function pintar(aviso = "") {
+            document.getElementById("saldo").innerHTML = "Saldo: " + hucha.ahorro.toFixed(2) + " €" + aviso;
+            document.getElementById("historial").innerHTML =
+                hucha.movimientos.map(m => "<li>" + m + "</li>").join("");
+        }
+
+        pintar();
+    </script>
+</body>
+
+</html>

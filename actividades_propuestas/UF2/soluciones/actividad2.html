@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 2 · La semana</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 2</h1>
+    <p id="salida"></p>
+
+    <script>
+        const semana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+        const jueves = semana[3];                           // el primero es el 0
+        const finde = semana.slice(5, 7);                   // del 5 al 7, sin incluir el 7
+        const largos = semana.filter(dia => dia.length > 6);
+
+        document.getElementById("salida").innerHTML =
+            "Jueves: " + jueves + "<br>" +
+            "Elementos 5 y 6: " + finde.join(" y ") + "<br>" +
+            "Más de 6 letras: " + largos.join(", ");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Lanzar el dado</title>
+</head>
+
+<body>
+    <h1>Dado</h1>
+    <button onclick="lanzar()">Lanzar</button>
+    <p id="cara" style="font-size: 80px; margin: 10px 0;"></p>
+    <p id="numero"></p>
+
+    <script>
+        const caras = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+        function lanzar() {
+            // Math.random() * 6 → de 0 a 5.99…  ·  Math.floor → índice entero de 0 a 5
+            const indice = Math.floor(Math.random() * caras.length);
+
+            document.getElementById("cara").innerHTML = caras[indice];
+            document.getElementById("numero").innerHTML = "Ha salido un " + (indice + 1);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 7 · Notas musicales</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 7</h1>
+    <p id="lista"></p>
+    <input type="text" id="melodia" value="C C G G A A G">
+    <button onclick="traducir()">Traducir</button>
+    <p id="salida"></p>
+
+    <script>
+        const notasMusicales = { A: "la", B: "si", C: "do", D: "re", E: "mi", F: "fa", G: "sol" };
+
+        let html = "";
+        for (let nota in notasMusicales) {                       // nota es la clave
+            html += nota + " es " + notasMusicales[nota] + "<br>";
+        }
+        document.getElementById("lista").innerHTML = html;
+
+        function traducir() {
+            const letras = document.getElementById("melodia").value.trim().toUpperCase().split(" ");
+            const traducida = letras.map(letra => notasMusicales[letra] || "?");   // si no existe, "?"
+            document.getElementById("salida").innerHTML = traducida.join(" ");
+        }
+    </script>
+</body>
+
+</html>

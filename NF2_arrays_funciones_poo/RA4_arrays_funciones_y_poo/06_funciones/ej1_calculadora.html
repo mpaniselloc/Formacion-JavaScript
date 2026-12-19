@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Calculadora con funciones</title>
+</head>
+
+<body>
+    <h1>Calculadora</h1>
+    <input type="text" id="a" value="8">
+    <input type="text" id="b" value="2">
+    <button onclick="calcular('+')">+</button>
+    <button onclick="calcular('-')">−</button>
+    <button onclick="calcular('*')">×</button>
+    <button onclick="calcular('/')">÷</button>
+    <p id="resultado"></p>
+
+    <script>
+        // Cada clave guarda una función flecha
+        const operaciones = {
+            "+": (a, b) => a + b,
+            "-": (a, b) => a - b,
+            "*": (a, b) => a * b,
+            "/": (a, b) => a / b
+        };
+
+        const esNumero = dato => dato.trim() !== "" && !isNaN(dato);
+
+        function calcular(op) {
+            const textoA = document.getElementById("a").value;
+            const textoB = document.getElementById("b").value;
+            const salida = document.getElementById("resultado");
+
+            if (!esNumero(textoA) || !esNumero(textoB)) {
+                salida.innerHTML = "Escribe dos números";
+                return;                       // termina aquí: no sigue con el cálculo
+            }
+
+            const a = Number(textoA);
+            const b = Number(textoB);
+
+            if (op === "/" && b === 0) {
+                salida.innerHTML = "No se puede dividir entre 0";
+                return;
+            }
+
+            // operaciones[op] elige la función y (a, b) la ejecuta
+            salida.innerHTML = "Resultado: " + operaciones[op](a, b);
+        }
+    </script>
+</body>
+
+</html>

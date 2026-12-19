@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Facturas</title>
+</head>
+
+<body>
+    <h1>Facturas</h1>
+    <h3>Todas</h3>
+    <p id="todas"></p>
+    <h3>Menos de 1000 €</h3>
+    <p id="menores"></p>
+    <p id="total"></p>
+
+    <script>
+        // Cada fila es [cliente, importe]
+        const facturas = [
+            ["Olga", 1200],
+            ["Paco", 100],
+            ["Sara", 900],
+            ["Juan", 2500],
+            ["Leo", 450]
+        ];
+
+        let todas = "";
+        let menores = "";
+        let total = 0;
+
+        for (let i = 0; i < facturas.length; i++) {
+            const cliente = facturas[i][0];    // columna 0
+            const importe = facturas[i][1];    // columna 1
+
+            todas += (i + 1) + ". " + cliente + " - " + importe + " €<br>";
+            if (importe < 1000) {
+                menores += cliente + " - " + importe + " €<br>";
+            }
+            total += importe;
+        }
+
+        document.getElementById("todas").innerHTML = todas;
+        document.getElementById("menores").innerHTML = menores;
+        document.getElementById("total").innerHTML = "<b>Total facturado: " + total + " €</b>";
+    </script>
+</body>
+
+</html>

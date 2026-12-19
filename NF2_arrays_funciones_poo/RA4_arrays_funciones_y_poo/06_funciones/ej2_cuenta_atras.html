@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Cuenta atrás</title>
+</head>
+
+<body>
+    <h1>Cuenta atrás</h1>
+    <button onclick="empezar()">Empezar</button>
+    <p id="marcador" style="font-size: 40px;"></p>
+
+    <script>
+        let id;   // fuera de la función, para recordar el intervalo entre clics
+
+        function empezar() {
+            clearInterval(id);       // si había una cuenta en marcha, la para
+
+            let segundos = 5;
+            const marcador = document.getElementById("marcador");
+            marcador.innerHTML = segundos;
+
+            id = setInterval(() => {
+                segundos--;
+                if (segundos === 0) {
+                    clearInterval(id);
+                    marcador.innerHTML = "¡A jugar!";
+                } else {
+                    marcador.innerHTML = segundos;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

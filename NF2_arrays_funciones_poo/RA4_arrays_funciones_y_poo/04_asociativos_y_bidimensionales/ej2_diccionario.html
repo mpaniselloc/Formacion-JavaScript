@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Diccionario</title>
+</head>
+
+<body>
+    <h1>Diccionario</h1>
+    <input type="text" id="palabra" placeholder="Palabra en español">
+    <button onclick="traducir()">Traducir</button>
+    <p id="resultado"></p>
+    <ul id="lista"></ul>
+
+    <script>
+        const diccionario = {
+            pista: "court",
+            pelota: "ball",
+            red: "net",
+            pala: "racket",
+            saque: "serve",
+            partido: "match"
+        };
+
+        function traducir() {
+            const palabra = document.getElementById("palabra").value.trim().toLowerCase();
+
+            // La clave está en una variable: hay que usar corchetes, no punto
+            const texto = Object.hasOwn(diccionario, palabra)
+                ? palabra + " → " + diccionario[palabra]
+                : "No está en el diccionario";
+
+            document.getElementById("resultado").textContent = texto;
+        }
+
+        let html = "";
+        for (let clave in diccionario) {
+            html += "<li>" + clave + ": " + diccionario[clave] + "</li>";
+        }
+        document.getElementById("lista").innerHTML = html;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 4 · ¿Es un número?</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 4</h1>
+    <input type="text" id="dato" placeholder="Escribe un dato">
+    <button onclick="evaluar()">Comprobar</button>
+    <p id="salida"></p>
+
+    <script>
+        function evaluar() {
+            const dato = document.getElementById("dato").value;
+            let mensaje;
+
+            // isNaN("") es false, porque "" se convierte en 0: por eso se comprueba aparte
+            if (dato.trim() === "") {
+                mensaje = "No has escrito nada";
+            } else if (isNaN(dato)) {
+                mensaje = dato + " no es un número";
+            } else {
+                mensaje = dato + " es un número " + (Number.isInteger(Number(dato)) ? "entero" : "decimal");
+            }
+
+            // textContent: lo que escribe el usuario se muestra como texto, nunca como HTML
+            document.getElementById("salida").textContent = mensaje;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Podio</title>
+</head>
+
+<body>
+    <h1>Podio</h1>
+    <p id="podio"></p>
+    <p id="original"></p>
+
+    <script>
+        const puntos = [85, 120, 9, 47, 101];
+
+        // 1. [...puntos] hace una copia, para que sort no cambie el original
+        // 2. sort((a, b) => b - a) ordena de mayor a menor
+        // 3. slice(0, 3) se queda con los tres primeros
+        const mejores = [...puntos].sort((a, b) => b - a).slice(0, 3);
+
+        document.getElementById("podio").innerHTML = "Podio: " + mejores.join(" > ");
+        document.getElementById("original").innerHTML = "Original: " + puntos.join(", ");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 9 · Contador de palabras</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 9</h1>
+    <textarea id="texto" rows="5" cols="50">La pista, la pala y la pelota. ¡La pista está libre! Y la pala también.</textarea><br>
+    <button onclick="contar()">Contar</button>
+    <p id="salida"></p>
+
+    <script>
+        function contar() {
+            let texto = document.getElementById("texto").value.toLowerCase();
+
+            // Cada signo se cambia por un espacio
+            for (let signo of [".", ",", ";", ":", "!", "¡", "?", "¿", "\n"]) {
+                texto = texto.replaceAll(signo, " ");
+            }
+
+            // filter quita los textos vacíos que deja split cuando hay varios espacios seguidos
+            const palabras = texto.split(" ").filter(p => p !== "");
+            const distintas = new Set(palabras);
+
+            const veces = new Map();
+            for (let palabra of palabras) {
+                veces.set(palabra, (veces.get(palabra) || 0) + 1);
+            }
+
+            const top = [...veces].sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+            document.getElementById("salida").textContent =
+                "Palabras: " + palabras.length +
+                " · Distintas: " + distintas.size +
+                " · Más repetidas: " + top.map(([palabra, n]) => palabra + " (" + n + ")").join(", ");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 5 · Artículos y precios</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 5</h1>
+    <input type="text" id="articulo" placeholder="pala, pelotas o grip">
+    <button onclick="consultar()">Consultar</button>
+    <p id="salida"></p>
+
+    <script>
+        const articulos = [["Pala", 90], ["Pelotas", 6], ["Grip", 4]];
+
+        // Solo busca y devuelve: no toca la página
+        function precioDe(articulo) {
+            for (let i = 0; i < articulos.length; i++) {
+                if (articulos[i][0].toLowerCase() === articulo.toLowerCase()) {
+                    return articulos[i][1];     // return termina la función: no sigue buscando
+                }
+            }
+            return null;                        // ha recorrido todo sin encontrarlo
+        }
+
+        function consultar() {
+            const articulo = document.getElementById("articulo").value.trim();
+            const precio = precioDe(articulo);
+
+            document.getElementById("salida").textContent =
+                precio === null ? "No vendemos eso" : articulo + ": " + precio + " €";
+        }
+    </script>
+</body>
+
+</html>

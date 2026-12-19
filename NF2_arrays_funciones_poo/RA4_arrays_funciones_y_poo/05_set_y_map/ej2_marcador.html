@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Marcador</title>
+</head>
+
+<body>
+    <h1>Liguilla</h1>
+    <button onclick="ganar('Halcones')">+3 Halcones</button>
+    <button onclick="ganar('Tigres')">+3 Tigres</button>
+    <button onclick="ganar('Delfines')">+3 Delfines</button>
+    <ol id="clasificacion"></ol>
+
+    <script>
+        const puntos = new Map([["Halcones", 0], ["Tigres", 0], ["Delfines", 0]]);
+
+        function ganar(equipo) {
+            puntos.set(equipo, puntos.get(equipo) + 3);   // lee el valor, suma y lo guarda
+            pintar();
+        }
+
+        function pintar() {
+            // [...puntos] → [["Halcones", 0], …]: se ordena por la posición 1, los puntos
+            const orden = [...puntos].sort((a, b) => b[1] - a[1]);
+
+            document.getElementById("clasificacion").innerHTML = orden
+                .map(([equipo, total]) => "<li>" + equipo + ": " + total + " puntos</li>")
+                .join("");
+        }
+
+        pintar();
+    </script>
+</body>
+
+</html>

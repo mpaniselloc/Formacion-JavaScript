@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso NF2 · Scripts de las preguntas de código</title>
+</head>
+<body>
+    <h1>Repaso NF2 · Preguntas de código</h1>
+    <p>Abre la consola (F12). Cada pregunta sale en su propio grupo. <b>Responde primero en papel</b> y luego compara.</p>
+    <p>El mensaje del <code>setTimeout</code> de la 4.23 aparece al final de todo, fuera de su grupo: es justo lo que pregunta.</p>
+
+    <script>
+        function pregunta(titulo, codigo) {
+            console.group(titulo);
+            try { codigo(); } catch (e) { console.log("❌ ERROR:", e.name + ": " + e.message); }
+            console.groupEnd();
+        }
+
+        pregunta("4.4", function () {
+            let arrayOriginal = [10, 20, 30, 40, 50];
+            let resultado = arrayOriginal.splice(1, 2, 99);
+            console.log("Resultado de splice:", resultado);
+            console.log("Array original después de splice:", arrayOriginal);
+        });
+
+        pregunta("4.5", function () {
+            let arrayBase = [1, 2];
+            let arrayA = arrayBase.concat([3, 4]);
+            let arrayB = arrayBase;
+            arrayB.push(5);
+            console.log("Array base:", arrayBase);
+            console.log("Array A (concat):", arrayA);
+            console.log("Array B (push):", arrayB);
+        });
+
+        pregunta("4.6", function () {
+            const preciosSinIVA = [100, 250, 500];
+            const preciosConIVA = preciosSinIVA.map(precio => precio * 1.21);
+            console.log("Precios originales:", preciosSinIVA);
+            console.log("Precios con IVA:", preciosConIVA);
+        });
+
+        pregunta("4.7", function () {
+            let n = [40, 100, 1, 5, 25];
+            n.sort();
+            console.log(n.join(", "));
+            n.sort((a, b) => a - b);
+            console.log(n.join(", "));
+        });
+
+        pregunta("4.8", function () {
+            const total = [5, 10, 20].reduce((acc, n) => acc + n, 100);
+            console.log(total);
+        });
+
+        pregunta("4.9", function () {
+            const notas = [4, 7, 9, 5];
+            console.log("notas.find(n => n > 6) →", notas.find(n => n > 6));
+            console.log("notas.filter(n => n > 6) →", notas.filter(n => n > 6));
+            console.log("notas.some(n => n < 5) →", notas.some(n => n < 5));
+            console.log("notas.every(n => n >= 5) →", notas.every(n => n >= 5));
+            console.log("notas.indexOf(9) →", notas.indexOf(9));
+            console.log("notas.includes(10) →", notas.includes(10));
+        });
+
+        pregunta("4.13", function () {
+            let matriz = [
+                ["A", "B", "C"],
+                ["D", "E", "F"],
+                ["G", "H", "I"]
+            ];
+            let valorA = matriz[1][2];
+            let arrayFila = matriz.pop();
+            let valorB = matriz[1];
+            console.log("Valor A:", valorA);
+            console.log("Valor B:", valorB);
+        });
+
+        pregunta("4.20", function () {
+            let valor1 = parseInt("100px");
+            let valor2 = parseInt("   34.56");
+            let valor3 = parseInt("x100");
+            console.log("Valor 1:", valor1);
+            console.log("Valor 2:", valor2);
+            console.log("Valor 3:", valor3);
+        });
+
+        pregunta("4.23", function () {
+            console.log("1. Inicio");
+            setTimeout(function () {
+                console.log("3. Mensaje de callback");
+            }, 0);
+            console.log("2. Fin");
+        });
+
+        pregunta("4.24", function () {
+            const doble = n => { n * 2 };
+            const triple = (n = 1) => n * 3;
+            console.log(doble(4), triple(4), triple());
+        });
+
+        pregunta("4.27", function () {
+            function Persona(nombre, pais) {
+                this.nombre = nombre;
+                this.pais = pais;
+            }
+            Persona.prototype.saludar = function () {
+                return `Hola, mi nombre es ${this.nombre}.`;
+            };
+            const p1 = new Persona("Ana", "España");
+            const p2 = new Persona("Leo", "México");
+            console.log("p1.pais:", p1.pais);
+            console.log("p2.saludar():", p2.saludar());
+        });
+
+        pregunta("4.28", function () {
+            class PistaPadel {
+                static totalPistas = 0;
+                constructor(nombre) {
+                    this.nombre = nombre;
+                    PistaPadel.totalPistas++;
+                }
+            }
+            const pista1 = new PistaPadel("Central");
+            const pista2 = new PistaPadel("Norte");
+            console.log(PistaPadel.totalPistas);
+            console.log(pista1.totalPistas);
+            console.log(pista2.nombre);
+        });
+
+        pregunta("4.29", function () {
+            class Cuenta {
+                #saldo = 100;
+                get saldo() { return this.#saldo + " €"; }
+                set ingreso(cantidad) {
+                    if (cantidad > 0) { this.#saldo += cantidad; }
+                }
+            }
+            const c = new Cuenta();
+            c.ingreso = 50;
+            c.ingreso = -20;
+            console.log(c.saldo);
+        });
+    </script>
+</body>
+</html>

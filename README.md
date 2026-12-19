@@ -45,8 +45,24 @@ Cada lección combina **teoría explicada paso a paso**, **ejercicios resueltos*
 | 🏁 | **Proyecto final:** reservas de un club de pádel en MVC con sesiones e historial — [`11_proyecto_final_nf1`](NF1_fundamentos_js/11_proyecto_final_nf1) |
 |---|---|
 
-### Módulo 2 · Arrays, funciones y POO (RA4) — `NF2_arrays_funciones_poo` *(en preparación)*
-Arrays y sus métodos, recorrer y ordenar, spread, arrays asociativos y bidimensionales, Set y Map, funciones (predefinidas, declaradas, flecha), objetos y `this`, clases, MVC con clases.
+### Módulo 2 · Arrays, funciones y POO — [`NF2_arrays_funciones_poo`](NF2_arrays_funciones_poo)
+
+**[RA4 · Arrays, funciones y objetos definidos por el programador](NF2_arrays_funciones_poo/RA4_arrays_funciones_y_poo)**
+
+| # | Lección |
+|---|---|
+| 01 | Arrays: crear, acceder y recorrer |
+| 02 | Métodos de los arrays · copias y spread |
+| 03 | `forEach`, `map`, `filter`, `reduce`, `find`… |
+| 04 | Arrays asociativos y bidimensionales |
+| 05 | Colecciones: `Set` y `Map` |
+| 06 | Funciones: predefinidas, declaradas, flecha y callbacks |
+| 07 | Objetos, `this`, constructores y `prototype` |
+| 08 | Clases: `static`, privadas, `get`/`set` y herencia |
+| 09 | MVC con clases |
+
+| 🏁 | **Proyecto final:** tienda del club con catálogo y carrito, en MVC con clases — [`10_proyecto_final_nf2`](NF2_arrays_funciones_poo/10_proyecto_final_nf2) |
+|---|---|
 
 ### Módulo 3 · Eventos, DOM y expresiones regulares (RA5, RA6) — `NF3_eventos_dom_regex` *(en preparación)*
 Manejadores de eventos (XHTML, externos, semánticos), `addEventListener`, propagación, acceso al DOM, crear y eliminar nodos, formularios y validación HTML5, expresiones regulares.
@@ -104,9 +120,12 @@ node herramientas/generar-pdf.js todo                        # todos los PDF del
 | NF1 · RA1 | [`RA1_arquitectura_y_herramientas_apuntes.pdf`](NF1_fundamentos_js/RA1_arquitectura_y_herramientas/RA1_arquitectura_y_herramientas_apuntes.pdf) |
 | NF1 · RA2 | [`RA2_sintaxis_del_lenguaje_apuntes.pdf`](NF1_fundamentos_js/RA2_sintaxis_del_lenguaje/RA2_sintaxis_del_lenguaje_apuntes.pdf) |
 | NF1 · RA3 | [`RA3_objetos_predefinidos_y_sesiones_apuntes.pdf`](NF1_fundamentos_js/RA3_objetos_predefinidos_y_sesiones/RA3_objetos_predefinidos_y_sesiones_apuntes.pdf) |
+| Módulo 2 (completo) | [`NF2_arrays_funciones_poo_apuntes.pdf`](NF2_arrays_funciones_poo/NF2_arrays_funciones_poo_apuntes.pdf) |
+| NF2 · RA4 | [`RA4_arrays_funciones_y_poo_apuntes.pdf`](NF2_arrays_funciones_poo/RA4_arrays_funciones_y_poo/RA4_arrays_funciones_y_poo_apuntes.pdf) |
 | Actividades | [`actividades_propuestas_apuntes.pdf`](actividades_propuestas/actividades_propuestas_apuntes.pdf) |
 | Preguntas de repaso | [`preguntas_apuntes.pdf`](repaso/preguntas/preguntas_apuntes.pdf) |
 | Resumen NF1 | [`resumen_NF1.pdf`](repaso/resumenes/resumen_NF1.pdf) |
+| Resumen NF2 | [`resumen_NF2.pdf`](repaso/resumenes/resumen_NF2.pdf) |
 
 ---
 
@@ -115,7 +134,7 @@ node herramientas/generar-pdf.js todo                        # todos los PDF del
 ```
 Formacion-JavaScript/
 ├── NF1_fundamentos_js/        Módulo 1 · RA1 (01–02), RA2 (03–08), RA3 (09–10) + proyecto final
-├── NF2_arrays_funciones_poo/  Módulo 2 (en preparación)
+├── NF2_arrays_funciones_poo/  Módulo 2 · RA4 (01–09) + proyecto final
 ├── NF3_eventos_dom_regex/     Módulo 3 (en preparación)
 ├── NF4_asincronia_ajax/       Módulo 4 (en preparación)
 ├── actividades_propuestas/    Ejercicios por UF con soluciones

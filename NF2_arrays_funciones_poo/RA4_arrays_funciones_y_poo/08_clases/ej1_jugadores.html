@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Liga de jugadores</title>
+</head>
+
+<body>
+    <h1>Liga</h1>
+    <table border="1" cellpadding="6">
+        <thead><tr><th>Jugador</th><th>Ganados</th><th>Perdidos</th><th>%</th><th></th></tr></thead>
+        <tbody id="filas"></tbody>
+    </table>
+
+    <script>
+        class Jugador {
+            constructor(nombre, ganados, perdidos) {
+                this.nombre = nombre;
+                this.ganados = ganados;
+                this.perdidos = perdidos;
+            }
+
+            // Se calcula al leerlo: siempre está al día
+            get porcentaje() {
+                const jugados = this.ganados + this.perdidos;
+                return jugados === 0 ? 0 : this.ganados / jugados * 100;
+            }
+
+            ganar() { this.ganados++; }
+            perder() { this.perdidos++; }
+        }
+
+        const jugadores = [
+            new Jugador("Eva", 6, 2),
+            new Jugador("Toni", 3, 5),
+            new Jugador("Ana", 9, 1),
+            new Jugador("Leo", 0, 0)
+        ];
+
+        function pintar() {
+            jugadores.sort((a, b) => b.porcentaje - a.porcentaje);   // sin paréntesis: es un getter
+            document.getElementById("filas").innerHTML = jugadores
+                .map((j, i) => `<tr><td>${j.nombre}</td><td>${j.ganados}</td><td>${j.perdidos}</td>
+                                <td>${j.porcentaje.toFixed(0)} %</td>
+                                <td><button onclick="sumar(${i}, true)">Gana</button>
+                                    <button onclick="sumar(${i}, false)">Pierde</button></td></tr>`)
+                .join("");
+        }
+
+        function sumar(indice, victoria) {
+            if (victoria) { jugadores[indice].ganar(); } else { jugadores[indice].perder(); }
+            pintar();
+        }
+
+        pintar();
+    </script>
+</body>
+
+</html>

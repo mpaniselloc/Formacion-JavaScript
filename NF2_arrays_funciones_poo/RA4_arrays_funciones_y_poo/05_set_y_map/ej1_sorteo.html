@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Sorteo sin repetidos</title>
+</head>
+
+<body>
+    <h1>Sorteo: 6 números del 1 al 49</h1>
+    <button onclick="sortear()">Sortear</button>
+    <p id="numeros" style="font-size: 24px;"></p>
+
+    <script>
+        function sortear() {
+            const numeros = new Set();
+
+            // Si sale un repetido, el Set lo ignora: size no crece y se da otra vuelta
+            while (numeros.size < 6) {
+                numeros.add(Math.floor(Math.random() * 49) + 1);
+            }
+
+            // Un Set no tiene sort: primero se convierte en array
+            const ordenados = [...numeros].sort((a, b) => a - b);
+            document.getElementById("numeros").innerHTML = ordenados.join(" - ");
+        }
+    </script>
+</body>
+
+</html>

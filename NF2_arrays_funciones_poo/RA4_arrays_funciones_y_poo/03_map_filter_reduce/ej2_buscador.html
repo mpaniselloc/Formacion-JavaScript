@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Buscador</title>
+</head>
+
+<body>
+    <h1>Buscador de socios</h1>
+    <input type="text" id="texto" placeholder="Parte del nombre">
+    <button onclick="buscar()">Buscar</button>
+    <ul id="resultado"></ul>
+
+    <script>
+        const socios = ["Ana", "Mariana", "Toni", "Antonio", "Eva", "Cristina"];
+
+        function buscar() {
+            // Los dos textos en minúsculas: así "ANA" encuentra a "Mariana"
+            const texto = document.getElementById("texto").value.trim().toLowerCase();
+            const encontrados = socios.filter(s => s.toLowerCase().includes(texto));
+
+            document.getElementById("resultado").innerHTML = encontrados.length === 0
+                ? "<li>Sin resultados</li>"
+                : encontrados.map(s => "<li>" + s + "</li>").join("");
+        }
+    </script>
+</body>
+
+</html>

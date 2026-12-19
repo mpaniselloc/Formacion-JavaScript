@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda del club</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <h1>Tienda del club</h1>
+
+    <div class="columnas">
+        <main>
+            <label>Categoría
+                <select id="categoria" onchange="app.mostrarCatalogo()"></select>
+            </label>
+            <label>Ordenar por
+                <select id="orden" onchange="app.mostrarCatalogo()">
+                    <option value="nombre">Nombre</option>
+                    <option value="barato">Precio: de menor a mayor</option>
+                    <option value="caro">Precio: de mayor a menor</option>
+                </select>
+            </label>
+            <div id="catalogo" class="catalogo"></div>
+        </main>
+
+        <aside>
+            <h2>Carrito</h2>
+            <div id="carrito"></div>
+        </aside>
+    </div>
+
+    <!-- El orden importa: cada archivo usa clases de los anteriores -->
+    <script src="js/producto.js"></script>
+    <script src="js/modelo.js"></script>
+    <script src="js/vista.js"></script>
+    <script src="js/controlador.js"></script>
+    <script>
+        const app = new ControladorTienda(new ModeloTienda(), new VistaTienda());
+        app.iniciar();
+    </script>
+</body>
+
+</html>

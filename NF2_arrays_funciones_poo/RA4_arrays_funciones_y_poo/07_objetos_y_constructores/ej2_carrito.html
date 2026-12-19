@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Carrito con constructora</title>
+</head>
+
+<body>
+    <h1>Carrito</h1>
+    <table border="1" cellpadding="6">
+        <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+        <tbody id="filas"></tbody>
+    </table>
+    <p id="total"></p>
+
+    <script>
+        function Producto(nombre, precio, cantidad) {
+            this.nombre = nombre;
+            this.precio = precio;
+            this.cantidad = cantidad;
+        }
+
+        // En el prototipo: una sola función para todos los productos
+        Producto.prototype.subtotal = function () {
+            return this.precio * this.cantidad;
+        };
+
+        const carrito = [
+            new Producto("Pala", 89.90, 1),
+            new Producto("Pelotas", 5.50, 3),
+            new Producto("Grip", 3.95, 2),
+            new Producto("Muñequera", 6, 2)
+        ];
+
+        document.getElementById("filas").innerHTML = carrito
+            .map(p => `<tr><td>${p.nombre}</td><td>${p.precio.toFixed(2)} €</td>
+                       <td>${p.cantidad}</td><td>${p.subtotal().toFixed(2)} €</td></tr>`)
+            .join("");
+
+        const total = carrito.reduce((acc, p) => acc + p.subtotal(), 0);
+        document.getElementById("total").innerHTML = "<b>Total: " + total.toFixed(2) + " €</b>";
+    </script>
+</body>
+
+</html>

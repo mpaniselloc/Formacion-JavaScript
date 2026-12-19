@@ -318,6 +318,7 @@ const pagina = sinEmojis(`<!DOCTYPE html>
   .portada h2 { margin-top: 7mm; }
   .portada td { padding-top: 1mm; padding-bottom: 1mm; }
   .indice { list-style: none; margin: 0; padding: 0; line-height: 1.9; }
+  .indice.dos { columns: 2; column-gap: 8mm; line-height: 1.6; }
   .indice a { color: inherit; text-decoration: none; }
   .indice b { display: inline-block; width: 10mm; color: #1d4ed8; }
   .indice .grupo { margin-top: 3mm; font-weight: 700; color: #1d4ed8; }
@@ -380,7 +381,7 @@ const pagina = sinEmojis(`<!DOCTYPE html>
   </header>
   ${compacto ? "" : `<main>
     ${presentacion}
-    <h2>Contenido</h2><ul class="indice">${indice.join("\n")}</ul>
+    <h2>Contenido</h2><ul class="indice${presentacion && indice.length > 6 ? " dos" : ""}">${indice.join("\n")}</ul>
   </main>`}
 </div>
 ${cuerpo}

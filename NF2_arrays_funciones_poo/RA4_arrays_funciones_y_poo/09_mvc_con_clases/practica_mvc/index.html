@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tu turno 2 · Contador de puntos</title>
+</head>
+
+<body>
+    <h1>Partido a 10 puntos</h1>
+    <p id="marcador" style="font-size: 32px;">0 - 0</p>
+    <button onclick="app.punto(0)">Punto equipo 1</button>
+    <button onclick="app.punto(1)">Punto equipo 2</button>
+    <button onclick="app.reiniciar()">Reiniciar</button>
+    <p id="ganador"></p>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        // Arranque: quita los comentarios cuando tengas las tres clases
+        // const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

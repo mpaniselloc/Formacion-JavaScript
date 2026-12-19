@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Ficha de alumno</title>
+</head>
+
+<body>
+    <h1>Ficha de alumno</h1>
+    <input type="text" id="nota" placeholder="Nota de 0 a 10">
+    <button onclick="anadir()">Añadir nota</button>
+    <p id="ficha"></p>
+
+    <script>
+        const alumno = {
+            nombre: "Paco",
+            notas: [7, 5],
+
+            media() {
+                return this.notas.reduce((acc, n) => acc + n, 0) / this.notas.length;
+            },
+
+            calificacion() {
+                const m = this.media();        // un método puede usar otro con this
+                if (m >= 9) { return "Sobresaliente"; }
+                if (m >= 7) { return "Notable"; }
+                if (m >= 5) { return "Aprobado"; }
+                return "Suspenso";
+            },
+
+            // Devuelve true si la ha guardado y false si no era válida
+            anadirNota(n) {
+                if (isNaN(n) || n < 0 || n > 10) { return false; }
+                this.notas.push(n);
+                return true;
+            }
+        };
+
+        function pintar(aviso = "") {
+            document.getElementById("ficha").innerHTML =
+                `<b>${alumno.nombre}</b><br>
+                 Notas: ${alumno.notas.join(", ")}<br>
+                 Media: ${alumno.media().toFixed(2)} (${alumno.calificacion()})<br>
+                 ${aviso}`;
+        }
+
+        function anadir() {
+            const campo = document.getElementById("nota");
+            const guardada = alumno.anadirNota(parseFloat(campo.value));
+            campo.value = "";
+            pintar(guardada ? "" : "La nota debe estar entre 0 y 10");
+        }
+
+        pintar();
+    </script>
+</body>
+
+</html>

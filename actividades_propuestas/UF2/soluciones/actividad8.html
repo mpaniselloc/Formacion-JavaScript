@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 8 · Cara o cruz</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 8</h1>
+    <input type="number" id="veces" value="100" min="1">
+    <button onclick="jugar()">Lanzar</button>
+    <p id="salida"></p>
+
+    <script>
+        // Math.random() da un decimal de 0 a 1: la mitad de las veces es menor que 0.5
+        const lanzar = () => Math.random() < 0.5 ? "Cara" : "Cruz";
+
+        function jugar() {
+            const veces = parseInt(document.getElementById("veces").value);
+            const salida = document.getElementById("salida");
+
+            if (isNaN(veces) || veces < 1) {
+                salida.innerHTML = "Escribe un número mayor que 0";
+                return;
+            }
+
+            const recuento = { Cara: 0, Cruz: 0 };
+            for (let i = 0; i < veces; i++) {
+                recuento[lanzar()]++;            // el resultado es la clave que se incrementa
+            }
+
+            let html = "";
+            for (let lado in recuento) {
+                const porcentaje = recuento[lado] / veces * 100;
+                html += lado + ": " + recuento[lado] + " (" + porcentaje.toFixed(1) + " %)<br>";
+            }
+            salida.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

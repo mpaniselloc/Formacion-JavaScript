@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 10 · Galería de destinos</title>
+</head>
+
+<body>
+    <h1>Destinos</h1>
+    <p id="icono" style="font-size: 80px; margin: 0;"></p>
+    <h2 id="nombre"></h2>
+    <p id="precio"></p>
+    <button onclick="app.anterior()">Anterior</button>
+    <button onclick="app.siguiente()">Siguiente</button>
+    <p id="posicion"></p>
+
+    <button onclick="app.sortear()">Sorteo</button>
+    <p id="sorteo"></p>
+    <p id="visitas"></p>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new ControladorDestinos(new ModeloDestinos(), new VistaDestinos());
+        app.iniciar();
+    </script>
+</body>
+
+</html>

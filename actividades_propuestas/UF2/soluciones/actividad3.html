@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF2 · Solución 3 · Socios del club</title>
+</head>
+
+<body>
+    <h1>UF2 · Actividad 3</h1>
+    <h3>Socios</h3>
+    <p id="antes"></p>
+    <h3>Con los nuevos, de la A a la Z</h3>
+    <p id="despues"></p>
+
+    <script>
+        // Sirve para cualquier lista y cualquier elemento de la página
+        function listar(socios, id) {
+            let html = "";
+            for (let i = 0; i < socios.length; i++) {
+                html += socios[i] + "<br>";
+            }
+            document.getElementById(id).innerHTML = html;
+        }
+
+        const socios = ["Eva", "Toni", "Antonio", "Cristina"];
+        listar(socios, "antes");
+
+        socios.push("Sonia", "Juan");   // push admite varios a la vez
+        socios.sort();                  // alfabético; modifica el array
+        listar(socios, "despues");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica · MVC con clases (Tu turno 1)</title>
+</head>
+
+<body>
+    <h1>Práctica · MVC con clases</h1>
+    <p>Amplía este código cuando el README te diga <b>✍️ Tu turno 1</b>. El Tu turno 2 está en la carpeta <code>practica_mvc/</code>.</p>
+
+    <ul id="socios"></ul>
+    <p id="total"></p>
+
+    <script>
+        // 1. MODELO
+        class ModeloSocios {
+            constructor() {
+                this.socios = ["Eva", "Toni", "Antonio", "Cristina"];
+            }
+            obtenerSocios() {
+                return this.socios;
+            }
+            // ✍️ contar()
+
+        }
+
+        // 2. VISTA
+        class VistaSocios {
+            mostrarSocios(lista) {
+                document.getElementById("socios").innerHTML =
+                    lista.map(socio => "<li>" + socio + "</li>").join("");
+            }
+            // ✍️ mostrarTotal(n)
+
+        }
+
+        // 3. CONTROLADOR
+        class ControladorSocios {
+            constructor(modelo, vista) {
+                this.modelo = modelo;
+                this.vista = vista;
+            }
+            iniciar() {
+                const lista = this.modelo.obtenerSocios();
+                this.vista.mostrarSocios(lista);
+                // ✍️ pide el total al modelo y pásaselo a la vista
+
+            }
+        }
+
+        // 4. ARRANQUE
+        const app = new ControladorSocios(new ModeloSocios(), new VistaSocios());
+        app.iniciar();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Estadísticas</title>
+</head>
+
+<body>
+    <h1>Horas jugadas esta semana</h1>
+    <p id="salida"></p>
+
+    <script>
+        const horas = [1, 0, 2, 1.5, 0, 3, 2];
+
+        let total = 0;
+        let maximo = horas[0];   // se empieza por el primero, no por 0
+        let sinJugar = 0;
+
+        for (let h of horas) {
+            total += h;
+            if (h > maximo) { maximo = h; }
+            if (h === 0) { sinJugar++; }
+        }
+
+        const media = total / horas.length;   // la media se calcula después del bucle
+
+        document.getElementById("salida").innerHTML =
+            "Total: " + total + " h<br>" +
+            "Media: " + media.toFixed(2) + " h<br>" +
+            "Máximo: " + maximo + " h<br>" +
+            "Días sin jugar: " + sinJugar;
+    </script>
+</body>
+
+</html>
