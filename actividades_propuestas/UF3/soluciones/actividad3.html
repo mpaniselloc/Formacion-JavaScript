@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 3 · Formulario con foco</title>
+</head>
+
+<body>
+    <h1>UF3 · Actividad 3</h1>
+    <form id="formulario">
+        <p><label>Nombre <input id="nombre"></label></p>
+        <p><label>Apellidos <input id="apellidos"></label></p>
+        <p><label>Ciudad <input id="ciudad"></label></p>
+    </form>
+    <p id="editando"></p>
+
+    <script>
+        const editando = document.getElementById("editando");
+
+        document.querySelectorAll("#formulario input").forEach(campo => {
+            campo.addEventListener("focus", () => {
+                campo.style.backgroundColor = "yellow";
+                editando.textContent = "Editando: " + campo.id;
+            });
+
+            campo.addEventListener("blur", () => {
+                campo.style.backgroundColor = "white";
+                campo.value = campo.value.toUpperCase();
+                editando.textContent = "";
+            });
+        });
+    </script>
+</body>
+
+</html>

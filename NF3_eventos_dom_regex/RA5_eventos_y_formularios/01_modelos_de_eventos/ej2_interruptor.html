@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Interruptor</title>
+</head>
+
+<body>
+    <h1>Interruptor</h1>
+    <div id="luz" style="width: 160px; padding: 30px; text-align: center; border-radius: 8px; background: #555; color: #fff;">Apagada</div>
+    <p>
+        <button id="interruptor">Encender / apagar</button>
+        <button id="bloquear">Bloquear</button>
+    </p>
+    <p id="aviso"></p>
+
+    <script>
+        const luz = document.getElementById("luz");
+        const interruptor = document.getElementById("interruptor");
+        let encendida = false;
+
+        // Función CON NOMBRE: hace falta para poder quitarla después
+        function cambiar() {
+            encendida = !encendida;
+            luz.textContent = encendida ? "Encendida" : "Apagada";
+            luz.style.background = encendida ? "#f7df1e" : "#555";
+            luz.style.color = encendida ? "#000" : "#fff";
+        }
+
+        interruptor.addEventListener("click", cambiar);
+
+        document.getElementById("bloquear").addEventListener("click", () => {
+            interruptor.removeEventListener("click", cambiar);   // la misma función que se añadió
+            document.getElementById("aviso").textContent = "Interruptor bloqueado";
+        });
+    </script>
+</body>
+
+</html>

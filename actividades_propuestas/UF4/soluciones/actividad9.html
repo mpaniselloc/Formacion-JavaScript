@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 9 · Cuenta atrás hasta una fecha</title>
+</head>
+
+<body>
+    <h1>UF4 · Actividad 9</h1>
+    <input id="fecha" type="datetime-local"> <button id="empezar">Empezar</button>
+    <p id="falta" style="font: bold 2rem monospace;"></p>
+
+    <script>
+        let id = null;
+        const falta = document.getElementById("falta");
+        const dos = n => String(n).padStart(2, "0");
+
+        function pintar(destino) {
+            let s = Math.round((destino - Date.now()) / 1000);
+            if (s <= 0) {
+                clearInterval(id);
+                id = null;
+                falta.textContent = "¡Ya es la hora!";
+                return;
+            }
+            const d = Math.floor(s / 86400); s %= 86400;
+            const h = Math.floor(s / 3600); s %= 3600;
+            const m = Math.floor(s / 60); s %= 60;
+            falta.textContent = `${dos(d)} d ${dos(h)}:${dos(m)}:${dos(s)}`;
+        }
+
+        document.getElementById("empezar").addEventListener("click", () => {
+            const valor = document.getElementById("fecha").value;
+            if (!valor) { falta.textContent = "Elige una fecha"; return; }
+            const destino = new Date(valor);
+            if (destino <= new Date()) { falta.textContent = "Esa fecha ya ha pasado"; return; }
+            clearInterval(id);                            // por si ya había una en marcha
+            pintar(destino);
+            id = setInterval(() => pintar(destino), 1000);
+        });
+    </script>
+</body>
+
+</html>

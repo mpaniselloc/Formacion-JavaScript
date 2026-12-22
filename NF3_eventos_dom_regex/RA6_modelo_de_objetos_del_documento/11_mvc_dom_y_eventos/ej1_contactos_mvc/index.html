@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de contactos · MVC</title>
+    <style>
+        .error { color: #dc2626; }
+        li button { margin-left: 6px; }
+    </style>
+</head>
+
+<body>
+    <h1>Agenda del club</h1>
+    <form id="formulario">
+        <input id="nombre" placeholder="Nombre">
+        <input id="telefono" placeholder="600123456" maxlength="9">
+        <button>Añadir</button>
+        <span class="error" id="error"></span>
+    </form>
+    <p><input id="buscar" placeholder="Buscar…"> <span id="total"></span></p>
+    <ul id="lista"></ul>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

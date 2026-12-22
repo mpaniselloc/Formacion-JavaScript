@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Limpiar datos</title>
+</head>
+
+<body>
+    <h1>Limpiar los datos de los socios</h1>
+    <p>Una línea por socio: <i>nombre ; teléfono</i></p>
+    <textarea id="datos" rows="5" cols="60">   eva    martínez ;  600123456
+    leo   del   río;600  123 456
+      ana belén   ruiz ; 600 12 3456   </textarea>
+    <p><button id="limpiar">Limpiar</button></p>
+    <pre id="resultado"></pre>
+
+    <script>
+        function limpiarLinea(linea) {
+            let [nombre, telefono = ""] = linea.split(";");
+            nombre = nombre.trim()                              // espacios del principio y del final
+                .replace(/\s+/g, " ")                           // varios espacios → uno
+                .replace(/(^|\s)(\p{L})/gu, (_, espacio, letra) => espacio + letra.toUpperCase());   // primera letra de cada palabra
+            telefono = telefono.replace(/\s/g, "")              // quita todos los espacios
+                .replace(/^(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3");   // y los agrupa de tres en tres
+            return nombre + " ; " + telefono;
+        }
+
+        document.getElementById("limpiar").addEventListener("click", () => {
+            const lineas = document.getElementById("datos").value.split("\n").filter(l => l.trim() !== "");
+            document.getElementById("resultado").textContent = lineas.map(limpiarLinea).join("\n");
+        });
+    </script>
+</body>
+
+</html>

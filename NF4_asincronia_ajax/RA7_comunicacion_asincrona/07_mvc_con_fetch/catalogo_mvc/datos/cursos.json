@@ -1,0 +1,8 @@
+[
+    { "id": 1, "nombre": "Primeros golpes", "nivel": "Iniciación", "horas": 8, "precio": 40 },
+    { "id": 2, "nombre": "La volea", "nivel": "Intermedio", "horas": 6, "precio": 55 },
+    { "id": 3, "nombre": "Bandeja y víbora", "nivel": "Avanzado", "horas": 6, "precio": 70 },
+    { "id": 4, "nombre": "Juego de pared", "nivel": "Intermedio", "horas": 8, "precio": 50 },
+    { "id": 5, "nombre": "Para peques", "nivel": "Iniciación", "horas": 10, "precio": 30 },
+    { "id": 6, "nombre": "Táctica de dobles", "nivel": "Avanzado", "horas": 4, "precio": 45 }
+]

@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+header { display: flex; justify-content: space-between; align-items: center; background: #0f766e; color: #fff; padding: 16px 24px; }
+header h1 { margin: 0; }
+header p { margin: 4px 0 0; color: #ccfbf1; }
+.tiempo { font-size: 1.4rem; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.filtros input { flex: 1; min-width: 200px; }
+input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+button { background: #0f766e; color: #fff; border: none; cursor: pointer; }
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+.estado { color: #475569; min-height: 1.2em; }
+.error { color: #dc2626; }
+
+.columnas { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .columnas { grid-template-columns: 1fr; } }
+.actividades { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.actividad { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border-left: 5px solid #0f766e; }
+.actividad.apuntada { border-left-color: #f59e0b; background: #fffbeb; }
+.actividad h3 { margin: 0 0 6px; }
+.actividad p { margin: 3px 0; color: #334155; }
+.barra { height: 8px; background: #e2e8f0; border-radius: 4px; margin: 8px 0; overflow: hidden; }
+.barra div { height: 100%; background: #14b8a6; }
+.etiqueta { display: inline-block; background: #fde68a; padding: 1px 8px; border-radius: 10px; font-size: 0.85em; }
+aside { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+aside h2 { margin-top: 0; font-size: 1.2rem; }
+.vacio { color: #64748b; font-style: italic; }

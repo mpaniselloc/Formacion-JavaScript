@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Registro en la web del club</title>
+</head>
+
+<body>
+    <style>
+        label { display: block; margin-top: 10px; }
+        .incorrecto { border: 2px solid #dc2626; }
+        .error { color: #dc2626; font-size: 0.9em; display: block; }
+        #requisitos li { color: gray; }
+    </style>
+
+    <h1>Registro</h1>
+    <form id="formulario" novalidate>
+        <label>Usuario <input id="usuario" placeholder="eva_ruiz" title="Letras, cifras y _, de 4 a 15"></label>
+        <span class="error" id="error-usuario"></span>
+        <label>Correo <input id="correo" placeholder="eva@club.es"></label>
+        <span class="error" id="error-correo"></span>
+        <label>Móvil <input id="movil" placeholder="600123456" maxlength="9"></label>
+        <span class="error" id="error-movil"></span>
+        <label>Contraseña <input id="clave" type="password"></label>
+        <ul id="requisitos">
+            <li id="r-largo">Al menos 8 caracteres</li>
+            <li id="r-minus">Una minúscula</li>
+            <li id="r-mayus">Una mayúscula</li>
+            <li id="r-cifra">Una cifra</li>
+        </ul>
+        <span class="error" id="error-clave"></span>
+        <label>Repetir contraseña <input id="repetir" type="password"></label>
+        <span class="error" id="error-repetir"></span>
+        <p><button>Registrarme</button></p>
+    </form>
+    <h2 id="bienvenida"></h2>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        const reglas = {
+            usuario: { patron: /^\w{4,15}$/, mensaje: "Letras, cifras y _, de 4 a 15 caracteres" },
+            correo: { patron: /^[\w.-]+@[\w-]+\.[a-z]{2,}$/i, mensaje: "Correo no válido (ej. eva@club.es)" },
+            movil: { patron: /^[67]\d{8}$/, mensaje: "9 cifras, empezando por 6 o 7" },
+            clave: { patron: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/, mensaje: "No cumple los requisitos" }
+        };
+
+        // Marca el campo y escribe (o borra) su mensaje
+        function marcar(campo, correcto, mensaje) {
+            $("error-" + campo.id).textContent = correcto ? "" : mensaje;
+            campo.classList.toggle("incorrecto", !correcto);
+            return correcto;
+        }
+
+        const validar = id => marcar($(id), reglas[id].patron.test($(id).value.trim()), reglas[id].mensaje);
+        const validarRepetir = () => marcar($("repetir"), $("repetir").value !== "" && $("repetir").value === $("clave").value, "Las contraseñas no coinciden");
+
+        // Al salir de cada campo
+        for (const id in reglas) $(id).addEventListener("blur", () => validar(id));
+        $("repetir").addEventListener("blur", validarRepetir);
+
+        // Requisitos de la contraseña en vivo
+        const requisitos = { "r-largo": /.{8,}/, "r-minus": /[a-z]/, "r-mayus": /[A-Z]/, "r-cifra": /\d/ };
+        $("clave").addEventListener("input", () => {
+            for (const id in requisitos) $(id).style.color = requisitos[id].test($("clave").value) ? "green" : "gray";
+        });
+
+        // Al enviar: se validan todos, para marcar todos los errores
+        $("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            let todoBien = true;
+            for (const id in reglas) if (!validar(id)) todoBien = false;
+            if (!validarRepetir()) todoBien = false;
+            $("bienvenida").textContent = todoBien ? "Bienvenido/a, " + $("usuario").value : "";
+        });
+    </script>
+</body>
+
+</html>

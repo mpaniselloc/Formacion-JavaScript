@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 8 · Post y comentarios con async/await</title>
+</head>
+
+<body>
+    <h1>UF4 · Actividad 8</h1>
+    <input id="numero" type="number" min="1" max="100" value="1"> <button id="cargar">Cargar</button>
+    <p id="estado"></p>
+    <div id="post"></div>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com";
+
+        async function pedir(ruta) {
+            const r = await fetch(API + ruta);
+            if (!r.ok) throw new Error(`Error ${r.status} en ${ruta}`);
+            return r.json();
+        }
+
+        async function cargar(n) {
+            const boton = document.getElementById("cargar");
+            const estado = document.getElementById("estado");
+            const zona = document.getElementById("post");
+            boton.disabled = true;
+            estado.textContent = "Cargando…";
+            zona.innerHTML = "";
+            try {
+                // Los dos a la vez: no dependen el uno del otro
+                const [post, comentarios] = await Promise.all([pedir(`/posts/${n}`), pedir(`/posts/${n}/comments`)]);
+                zona.innerHTML = `<h2>${post.title}</h2><p>${post.body}</p><h3>${comentarios.length} comentarios</h3>` +
+                    comentarios.map(c => `<p><b>${c.email}</b>: ${c.body}</p>`).join("");
+                estado.textContent = "";
+            } catch (error) {
+                estado.textContent = error.message;
+            } finally {
+                boton.disabled = false;
+            }
+        }
+
+        document.getElementById("cargar").addEventListener("click", () => cargar(document.getElementById("numero").value));
+    </script>
+</body>
+
+</html>

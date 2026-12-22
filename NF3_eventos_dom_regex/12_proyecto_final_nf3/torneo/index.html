@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo de invierno</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <h1>Torneo de invierno</h1>
+        <p>Inscripción de parejas</p>
+    </header>
+
+    <main>
+        <!-- 1. Formulario de inscripción -->
+        <form id="formulario" novalidate>
+            <div class="campo">
+                <label for="licencia">Licencia</label>
+                <input id="licencia" maxlength="7" placeholder="PA-1234" title="Dos letras, un guion y cuatro cifras">
+                <small>Dos letras, un guion y cuatro cifras</small>
+                <span class="error" data-error="licencia"></span>
+            </div>
+            <div class="campo">
+                <label for="jugador1">Jugador 1</label>
+                <input id="jugador1" placeholder="Eva Ruiz">
+                <small>Solo letras y espacios, de 3 a 40</small>
+                <span class="error" data-error="jugador1"></span>
+            </div>
+            <div class="campo">
+                <label for="jugador2">Jugador 2</label>
+                <input id="jugador2" placeholder="Leo Martín">
+                <small>Solo letras y espacios, de 3 a 40</small>
+                <span class="error" data-error="jugador2"></span>
+            </div>
+            <div class="campo">
+                <label for="categoria">Categoría</label>
+                <select id="categoria">
+                    <option value="">-- Elige --</option>
+                    <option>Iniciación</option>
+                    <option>Intermedia</option>
+                    <option>Avanzada</option>
+                </select>
+                <span class="error" data-error="categoria"></span>
+            </div>
+            <button>Inscribir pareja</button>
+        </form>
+
+        <!-- 2. Barra del listado -->
+        <section class="barra">
+            <button id="mostrarTodas">Mostrar todas</button>
+            <button id="ocultarTodas">Ocultar todas</button>
+            <input id="licenciaBuscada" maxlength="7" placeholder="PA-1234">
+            <button id="mostrarLicencia">Mostrar por licencia</button>
+            <select id="filtro">
+                <option value="">Todas las categorías</option>
+                <option>Iniciación</option>
+                <option>Intermedia</option>
+                <option>Avanzada</option>
+            </select>
+            <strong id="contador"></strong>
+        </section>
+        <p id="aviso"></p>
+
+        <!-- 3. Tarjetas de las parejas -->
+        <section id="parejas" class="parejas"></section>
+    </main>
+
+    <script src="js/modelo.js"></script>
+    <script src="js/vista.js"></script>
+    <script src="js/controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

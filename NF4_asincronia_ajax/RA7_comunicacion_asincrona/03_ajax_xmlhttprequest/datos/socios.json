@@ -1,0 +1,8 @@
+[
+    { "id": 1, "nombre": "Eva Ruiz", "nivel": 4, "alta": "2019-03-12" },
+    { "id": 2, "nombre": "Leo Martín", "nivel": 3, "alta": "2020-09-01" },
+    { "id": 3, "nombre": "Ana Gómez", "nivel": 5, "alta": "2018-01-20" },
+    { "id": 4, "nombre": "Toni Vidal", "nivel": 2, "alta": "2023-05-15" },
+    { "id": 5, "nombre": "Sara López", "nivel": 3, "alta": "2021-11-30" },
+    { "id": 6, "nombre": "Juan Pérez", "nivel": 1, "alta": "2025-02-08" }
+]

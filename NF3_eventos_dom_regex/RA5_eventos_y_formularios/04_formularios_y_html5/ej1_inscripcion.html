@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Inscripción al torneo</title>
+</head>
+
+<body>
+    <style>
+        input:invalid { border-color: #dc2626; }
+        label { display: block; margin: 8px 0; }
+    </style>
+
+    <h1>Inscripción al torneo de invierno</h1>
+    <form id="formulario">
+        <label>Nombre: <input id="nombre" required minlength="3" maxlength="40"></label>
+        <label>Correo: <input id="correo" type="email" required placeholder="nombre@correo.com"></label>
+        <label>Categoría:
+            <select id="categoria" required>
+                <option value="">-- Elige --</option>
+                <option>Iniciación</option>
+                <option>Intermedia</option>
+                <option>Avanzada</option>
+            </select>
+        </label>
+        <label>Fecha de nacimiento: <input id="nacimiento" type="date" required max="2010-12-31"></label>
+        <label><input id="normas" type="checkbox" required> Acepto las normas del torneo</label>
+        <button>Inscribirme</button>
+    </form>
+    <div id="resumen"></div>
+
+    <script>
+        // HTML5 ya ha validado todo cuando llega el submit
+        document.getElementById("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const valor = id => document.getElementById(id).value;
+            document.getElementById("resumen").innerHTML = `
+                <h2>Inscripción recibida</h2>
+                <p>${valor("nombre")} (${valor("correo")})</p>
+                <p>Categoría ${valor("categoria")} · nacido/a el ${valor("nacimiento")}</p>`;
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

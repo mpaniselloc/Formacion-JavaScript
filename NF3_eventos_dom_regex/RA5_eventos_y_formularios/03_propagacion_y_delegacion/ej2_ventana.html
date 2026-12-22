@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Ventana emergente</title>
+</head>
+
+<body>
+    <style>
+        #fondo { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); }
+        #ventana { width: 320px; margin: 120px auto; padding: 20px; background: #fff; border-radius: 8px; }
+    </style>
+
+    <h1>Normas del club</h1>
+    <button id="abrir">Ver las normas</button>
+
+    <div id="fondo">
+        <div id="ventana">
+            <h2>Normas</h2>
+            <p>Calzado de pádel obligatorio. Reserva máxima: 90 minutos.</p>
+            <p><small>Pulsa fuera o Esc para cerrar.</small></p>
+        </div>
+    </div>
+
+    <script>
+        const fondo = document.getElementById("fondo");
+
+        const abrir = () => fondo.style.display = "block";
+        const cerrar = () => fondo.style.display = "none";
+
+        document.getElementById("abrir").addEventListener("click", abrir);
+
+        fondo.addEventListener("click", cerrar);                     // clic en el fondo → cierra
+
+        document.getElementById("ventana").addEventListener("click", (e) => {
+            e.stopPropagation();                                     // clic dentro → no llega al fondo
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") cerrar();
+        });
+    </script>
+</body>
+
+</html>

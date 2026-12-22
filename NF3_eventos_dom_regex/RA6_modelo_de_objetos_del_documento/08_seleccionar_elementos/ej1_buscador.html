@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Buscador de normas</title>
+</head>
+
+<body>
+    <style>
+        mark { background: #fde047; }
+    </style>
+
+    <h1>Normas del club</h1>
+    <input id="buscar" placeholder="Buscar en las normas…" size="40">
+    <p id="resultado"></p>
+
+    <div id="normas">
+        <p>La reserva de pista dura 90 minutos como máximo.</p>
+        <p>Es obligatorio el calzado específico de pádel.</p>
+        <p>Las pistas se pueden reservar con siete días de antelación.</p>
+        <p>Si llueve, las pistas exteriores se cierran y la reserva se devuelve.</p>
+        <p>Los socios tienen un 20 % de descuento en el alquiler de palas.</p>
+    </div>
+
+    <script>
+        const parrafos = document.querySelectorAll("#normas p");
+        // Guardamos el texto original para poder quitar el resaltado
+        parrafos.forEach(p => p.dataset.original = p.textContent);
+
+        document.getElementById("buscar").addEventListener("input", (e) => {
+            const palabra = e.target.value.trim();
+            let encontradas = 0;
+
+            parrafos.forEach(p => {
+                const original = p.dataset.original;
+                if (palabra === "") {                       // campo vacío: todo como al principio
+                    p.textContent = original;
+                    p.style.display = "";
+                } else if (original.toLowerCase().includes(palabra.toLowerCase())) {
+                    // Se escapan los caracteres especiales para que la palabra se busque tal cual
+                    const regex = new RegExp(palabra.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+                    p.innerHTML = original.replace(regex, "<mark>$&</mark>");
+                    p.style.display = "";
+                    encontradas++;
+                } else {
+                    p.style.display = "none";
+                }
+            });
+
+            document.getElementById("resultado").textContent = palabra ? encontradas + " normas encontradas" : "";
+        });
+    </script>
+</body>
+
+</html>

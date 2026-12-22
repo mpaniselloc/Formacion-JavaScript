@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Mensaje con límite</title>
+</head>
+
+<body>
+    <h1>Mensaje para el club</h1>
+    <textarea id="mensaje" rows="4" cols="50" maxlength="120" placeholder="Escribe tu mensaje (Ctrl + Intro para enviar)"></textarea>
+    <p id="contador"></p>
+    <p id="enviado"></p>
+
+    <script>
+        const MAXIMO = 120;
+        const campo = document.getElementById("mensaje");
+        const contador = document.getElementById("contador");
+
+        function actualizar() {
+            const restantes = MAXIMO - campo.value.length;
+            contador.textContent = restantes + " caracteres restantes";
+            contador.style.color = restantes < 20 ? "red" : "";
+        }
+
+        campo.addEventListener("input", actualizar);           // en cada cambio
+
+        campo.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && e.ctrlKey) {               // Ctrl + Intro
+                e.preventDefault();                             // que no añada un salto de línea
+                document.getElementById("enviado").textContent = "Enviado: " + campo.value;
+                campo.value = "";
+                actualizar();
+            }
+        });
+
+        actualizar();
+    </script>
+</body>
+
+</html>

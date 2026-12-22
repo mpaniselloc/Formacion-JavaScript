@@ -64,17 +64,54 @@ Cada lección combina **teoría explicada paso a paso**, **ejercicios resueltos*
 | 🏁 | **Proyecto final:** tienda del club con catálogo y carrito, en MVC con clases — [`10_proyecto_final_nf2`](NF2_arrays_funciones_poo/10_proyecto_final_nf2) |
 |---|---|
 
-### Módulo 3 · Eventos, DOM y expresiones regulares (RA5, RA6) — `NF3_eventos_dom_regex` *(en preparación)*
-Manejadores de eventos (XHTML, externos, semánticos), `addEventListener`, propagación, acceso al DOM, crear y eliminar nodos, formularios y validación HTML5, expresiones regulares.
+### Módulo 3 · Eventos, DOM y expresiones regulares — [`NF3_eventos_dom_regex`](NF3_eventos_dom_regex)
 
-### Módulo 4 · Asincronía, AJAX y Fetch (RA7) — `NF4_asincronia_ajax` *(en preparación)*
-JSON, callbacks y temporizadores, AJAX con XMLHttpRequest (4 fases, GET y POST), Promise, async/await, fetch.
+**[RA5 · Eventos y formularios](NF3_eventos_dom_regex/RA5_eventos_y_formularios)**
+
+| # | Lección |
+|---|---|
+| 01 | Modelos de eventos: en el HTML, como propiedad y `addEventListener` |
+| 02 | Tipos de eventos: ratón, teclado, formulario y ventana |
+| 03 | Propagación (captura y burbujeo) y delegación |
+| 04 | Formularios y validación HTML5 |
+| 05 | Expresiones regulares |
+| 06 | Validar formularios con expresiones regulares |
+
+**[RA6 · El modelo de objetos del documento (DOM)](NF3_eventos_dom_regex/RA6_modelo_de_objetos_del_documento)**
+
+| # | Lección |
+|---|---|
+| 07 | El árbol DOM: nodos, tipos y navegación |
+| 08 | Seleccionar elementos: `getElementById`, `querySelector` y colecciones |
+| 09 | Modificar elementos: contenido, atributos, estilos y clases |
+| 10 | Crear, insertar, reemplazar y eliminar nodos |
+| 11 | MVC con DOM y eventos |
+
+| 🏁 | **Proyecto final:** inscripción de parejas en el torneo del club, en MVC con validación por expresiones regulares — [`12_proyecto_final_nf3`](NF3_eventos_dom_regex/12_proyecto_final_nf3) |
+|---|---|
+
+### Módulo 4 · Asincronía, AJAX y Fetch — [`NF4_asincronia_ajax`](NF4_asincronia_ajax)
+
+**[RA7 · Comunicación asíncrona entre cliente y servidor](NF4_asincronia_ajax/RA7_comunicacion_asincrona)**
+
+| # | Lección |
+|---|---|
+| 01 | Síncrono y asíncrono: callbacks, `setTimeout` y `setInterval` |
+| 02 | JSON: `stringify` y `parse` |
+| 03 | AJAX con `XMLHttpRequest`: `readyState`, GET y POST |
+| 04 | Promesas: `then`, `catch`, `finally` y `Promise.all` |
+| 05 | La API `fetch` |
+| 06 | `async` / `await` |
+| 07 | MVC con fetch |
+
+| 🏁 | **Proyecto final:** agenda de actividades del club con datos JSON, inscripciones por POST y `localStorage` — [`08_proyecto_final_nf4`](NF4_asincronia_ajax/08_proyecto_final_nf4) |
+|---|---|
 
 ### Actividades propuestas — [`actividades_propuestas`](actividades_propuestas)
 Ejercicios por módulo, con archivo de partida y **solución comentada**.
 
 ### Repaso — [`repaso`](repaso)
-Preguntas por NF y RA (resueltas), scripts para comprobar las de código y un resumen por NF.
+Preguntas por RA (resueltas), con un PDF por RA; **más preguntas** por RA de todos los tipos (test, verdadero o falso, rellenar huecos, teoría, «¿qué muestra?», completar, buscar el error y escribir el código); scripts para comprobar las de código y un resumen por NF.
 
 ---
 
@@ -122,10 +159,23 @@ node herramientas/generar-pdf.js todo                        # todos los PDF del
 | NF1 · RA3 | [`RA3_objetos_predefinidos_y_sesiones_apuntes.pdf`](NF1_fundamentos_js/RA3_objetos_predefinidos_y_sesiones/RA3_objetos_predefinidos_y_sesiones_apuntes.pdf) |
 | Módulo 2 (completo) | [`NF2_arrays_funciones_poo_apuntes.pdf`](NF2_arrays_funciones_poo/NF2_arrays_funciones_poo_apuntes.pdf) |
 | NF2 · RA4 | [`RA4_arrays_funciones_y_poo_apuntes.pdf`](NF2_arrays_funciones_poo/RA4_arrays_funciones_y_poo/RA4_arrays_funciones_y_poo_apuntes.pdf) |
+| Módulo 3 (completo) | [`NF3_eventos_dom_regex_apuntes.pdf`](NF3_eventos_dom_regex/NF3_eventos_dom_regex_apuntes.pdf) |
+| NF3 · RA5 | [`RA5_eventos_y_formularios_apuntes.pdf`](NF3_eventos_dom_regex/RA5_eventos_y_formularios/RA5_eventos_y_formularios_apuntes.pdf) |
+| NF3 · RA6 | [`RA6_modelo_de_objetos_del_documento_apuntes.pdf`](NF3_eventos_dom_regex/RA6_modelo_de_objetos_del_documento/RA6_modelo_de_objetos_del_documento_apuntes.pdf) |
+| Módulo 4 (completo) | [`NF4_asincronia_ajax_apuntes.pdf`](NF4_asincronia_ajax/NF4_asincronia_ajax_apuntes.pdf) |
+| NF4 · RA7 | [`RA7_comunicacion_asincrona_apuntes.pdf`](NF4_asincronia_ajax/RA7_comunicacion_asincrona/RA7_comunicacion_asincrona_apuntes.pdf) |
 | Actividades | [`actividades_propuestas_apuntes.pdf`](actividades_propuestas/actividades_propuestas_apuntes.pdf) |
-| Preguntas de repaso | [`preguntas_apuntes.pdf`](repaso/preguntas/preguntas_apuntes.pdf) |
+| Preguntas RA1 | [`RA1_preguntas.pdf`](repaso/preguntas/NF1/RA1_preguntas.pdf) · más preguntas: [`RA1_mas_preguntas.pdf`](repaso/mas_preguntas/NF1/RA1_mas_preguntas.pdf) |
+| Preguntas RA2 | [`RA2_preguntas.pdf`](repaso/preguntas/NF1/RA2_preguntas.pdf) · más preguntas: [`RA2_mas_preguntas.pdf`](repaso/mas_preguntas/NF1/RA2_mas_preguntas.pdf) |
+| Preguntas RA3 | [`RA3_preguntas.pdf`](repaso/preguntas/NF1/RA3_preguntas.pdf) · más preguntas: [`RA3_mas_preguntas.pdf`](repaso/mas_preguntas/NF1/RA3_mas_preguntas.pdf) |
+| Preguntas RA4 | [`RA4_preguntas.pdf`](repaso/preguntas/NF2/RA4_preguntas.pdf) · más preguntas: [`RA4_mas_preguntas.pdf`](repaso/mas_preguntas/NF2/RA4_mas_preguntas.pdf) |
+| Preguntas RA5 | [`RA5_preguntas.pdf`](repaso/preguntas/NF3/RA5_preguntas.pdf) · más preguntas: [`RA5_mas_preguntas.pdf`](repaso/mas_preguntas/NF3/RA5_mas_preguntas.pdf) |
+| Preguntas RA6 | [`RA6_preguntas.pdf`](repaso/preguntas/NF3/RA6_preguntas.pdf) · más preguntas: [`RA6_mas_preguntas.pdf`](repaso/mas_preguntas/NF3/RA6_mas_preguntas.pdf) |
+| Preguntas RA7 | [`RA7_preguntas.pdf`](repaso/preguntas/NF4/RA7_preguntas.pdf) · más preguntas: [`RA7_mas_preguntas.pdf`](repaso/mas_preguntas/NF4/RA7_mas_preguntas.pdf) |
 | Resumen NF1 | [`resumen_NF1.pdf`](repaso/resumenes/resumen_NF1.pdf) |
 | Resumen NF2 | [`resumen_NF2.pdf`](repaso/resumenes/resumen_NF2.pdf) |
+| Resumen NF3 | [`resumen_NF3.pdf`](repaso/resumenes/resumen_NF3.pdf) |
+| Resumen NF4 | [`resumen_NF4.pdf`](repaso/resumenes/resumen_NF4.pdf) |
 
 ---
 
@@ -135,9 +185,9 @@ node herramientas/generar-pdf.js todo                        # todos los PDF del
 Formacion-JavaScript/
 ├── NF1_fundamentos_js/        Módulo 1 · RA1 (01–02), RA2 (03–08), RA3 (09–10) + proyecto final
 ├── NF2_arrays_funciones_poo/  Módulo 2 · RA4 (01–09) + proyecto final
-├── NF3_eventos_dom_regex/     Módulo 3 (en preparación)
-├── NF4_asincronia_ajax/       Módulo 4 (en preparación)
+├── NF3_eventos_dom_regex/     Módulo 3 · RA5 (01–06), RA6 (07–11) + proyecto final
+├── NF4_asincronia_ajax/       Módulo 4 · RA7 (01–07) + proyecto final
 ├── actividades_propuestas/    Ejercicios por UF con soluciones
-├── repaso/                   Preguntas, scripts y resúmenes
+├── repaso/                    Preguntas y más preguntas por RA, scripts y resúmenes
 └── herramientas/              Script de generación de los PDF
 ```

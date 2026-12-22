@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Galería con descripciones</title>
+</head>
+
+<body>
+    <style>
+        .fotos { display: flex; gap: 16px; }
+        .foto { width: 150px; height: 110px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+                color: #fff; font: bold 1.2em sans-serif; cursor: pointer; }
+        #descripcion { margin-top: 20px; min-height: 2em; padding: 10px; border: 1px dashed #999; }
+    </style>
+
+    <h1>Nuestras pistas</h1>
+    <div class="fotos">
+        <div class="foto" style="background: #2563eb" data-descripcion="Pista central: cristal, cubierta y con grada para 200 personas.">Central</div>
+        <div class="foto" style="background: #16a34a" data-descripcion="Pista norte: al aire libre, ideal para las mañanas de verano.">Norte</div>
+        <div class="foto" style="background: #dc2626" data-descripcion="Pista sur: muro, iluminación LED y alquiler de palas.">Sur</div>
+    </div>
+    <p id="descripcion"></p>
+
+    <script>
+        const zona = document.getElementById("descripcion");
+
+        // Un mismo par de manejadores para las tres fotos
+        document.querySelectorAll(".foto").forEach(foto => {
+            foto.addEventListener("mouseover", (e) => {
+                zona.textContent = e.currentTarget.dataset.descripcion;   // data-descripcion → dataset.descripcion
+            });
+            foto.addEventListener("mouseout", () => {
+                zona.textContent = "";
+            });
+        });
+    </script>
+</body>
+
+</html>

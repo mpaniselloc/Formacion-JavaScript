@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Perfil de un usuario</title>
+</head>
+
+<body>
+    <style>
+        .fotos img { width: 100px; height: 100px; margin: 3px; background: #e2e8f0; }
+        .error { color: #dc2626; }
+    </style>
+
+    <h1>Perfil de usuario</h1>
+    <select id="usuarios"><option>Cargando…</option></select>
+    <p id="estado"></p>
+    <div id="perfil"></div>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com";
+        const estado = document.getElementById("estado");
+        const perfil = document.getElementById("perfil");
+
+        // Pide una ruta y devuelve los datos ya convertidos
+        async function pedir(ruta) {
+            const r = await fetch(API + ruta);
+            if (!r.ok) throw new Error(`Error ${r.status} en ${ruta}`);
+            return r.json();
+        }
+
+        async function iniciar() {
+            try {
+                const usuarios = await pedir("/users");
+                document.getElementById("usuarios").innerHTML = `<option value="">-- Elige --</option>` +
+                    usuarios.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+            } catch (error) {
+                estado.className = "error";
+                estado.textContent = error.message;
+            }
+        }
+
+        async function mostrar(id) {
+            perfil.innerHTML = "";
+            if (!id) return;
+            estado.className = "";
+            estado.textContent = "Cargando…";
+            try {
+                // Estas tres no dependen entre sí: a la vez
+                const [usuario, posts, albumes] = await Promise.all([
+                    pedir(`/users/${id}`),
+                    pedir(`/posts?userId=${id}`),
+                    pedir(`/albums?userId=${id}`)
+                ]);
+                // Esta necesita el primer álbum: después
+                const fotos = await pedir(`/photos?albumId=${albumes[0].id}&_limit=6`);
+
+                perfil.innerHTML = `
+                    <h2>${usuario.name}</h2>
+                    <p>${usuario.email} · ${usuario.address.city} · ${usuario.company.name}</p>
+                    <h3>Últimos posts</h3>
+                    <ul>${posts.slice(-5).reverse().map(p => `<li>${p.title}</li>`).join("")}</ul>
+                    <h3>Álbum «${albumes[0].title}»</h3>
+                    <div class="fotos">${fotos.map(f => `<img src="${f.thumbnailUrl}" alt="${f.title}" title="${f.title}">`).join("")}</div>`;
+                estado.textContent = "";
+            } catch (error) {
+                estado.className = "error";
+                estado.textContent = "No se pudo cargar el perfil: " + error.message;
+            }
+        }
+
+        document.getElementById("usuarios").addEventListener("change", e => mostrar(e.target.value));
+        iniciar();
+    </script>
+</body>
+
+</html>

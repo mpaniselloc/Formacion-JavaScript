@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica · Formularios y HTML5 (Tu turno)</title>
+    <style>
+        #socio input:invalid { border: 2px solid #dc2626; }
+        #socio input:valid { border: 2px solid #16a34a; }
+    </style>
+</head>
+
+<body>
+    <h1>Práctica · Formularios y HTML5</h1>
+    <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
+
+    <h3>Tu turnos 1 y 2</h3>
+    <form id="inscripcion">
+        <p>Nombre: <input name="nombre" required></p>
+        <p>Nivel:
+            <select name="nivel">
+                <option value="ini">Iniciación</option>
+                <option value="med">Medio</option>
+            </select>
+        </p>
+        <p>Pista preferida:
+            <label><input type="radio" name="pista" value="central"> Central</label>
+            <label><input type="radio" name="pista" value="norte"> Norte</label>
+        </p>
+        <p><label><input type="checkbox" name="socio"> Soy socio/a</label></p>
+        <button type="button" id="ver">Ver datos</button>
+        <button>Inscribirme</button>
+    </form>
+    <p id="salida1"></p>
+    <p id="precio"></p>
+    <ul id="inscritos"></ul>
+
+    <h3>Tu turno 3 (solo atributos HTML5)</h3>
+    <form id="socio">
+        <p>Nombre: <input name="nombre"></p>
+        <p>Correo: <input name="correo"></p>
+        <p>Edad: <input name="edad"></p>
+        <p>Teléfono: <input name="telefono"></p>
+        <button>Enviar</button>
+    </form>
+
+    <script>
+        // ✍️ Tu turno 1 · leer los campos al pulsar "Ver datos"
+
+
+        // ✍️ Tu turno 2 · submit sin recargar y precio en vivo con change
+
+
+    </script>
+</body>
+
+</html>

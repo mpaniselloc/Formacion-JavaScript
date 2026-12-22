@@ -41,4 +41,4 @@ Para regenerarlo, desde la raíz del repositorio:
 node herramientas/generar-pdf.js NF2_arrays_funciones_poo/RA4_arrays_funciones_y_poo
 ```
 
-Preguntas de repaso de este RA: [`repaso/preguntas/NF2_preguntas.md`](../../repaso/preguntas/NF2_preguntas.md).
+Preguntas de repaso de este RA: [`RA4_preguntas.md`](../../repaso/preguntas/NF2/RA4_preguntas.md) ([PDF](../../repaso/preguntas/NF2/RA4_preguntas.pdf)) y, para seguir practicando, [`RA4_mas_preguntas.md`](../../repaso/mas_preguntas/NF2/RA4_mas_preguntas.md) ([PDF](../../repaso/mas_preguntas/NF2/RA4_mas_preguntas.pdf)).

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Alta de un curso</title>
+</head>
+
+<body>
+    <style>
+        label { display: block; margin-top: 10px; }
+        small { display: block; color: #555; }
+        .error { color: #dc2626; }
+    </style>
+
+    <h1>Alta de cursos</h1>
+    <form id="formulario" novalidate>
+        <label>Código <input id="codigo" maxlength="9" placeholder="DAW001/25" title="3 letras, 3 cifras, / y las 2 cifras del año"></label>
+        <small>3 letras, 3 cifras, una barra y el año. Ej.: DAW001/25</small>
+        <label>Nombre <input id="nombre" maxlength="100" placeholder="Desarrollo web entorno cliente" title="Solo letras y espacios, de 5 a 100"></label>
+        <small>Solo letras y espacios, de 5 a 100 caracteres</small>
+        <p class="error" id="error"></p>
+        <button>Añadir curso</button>
+    </form>
+    <ul id="lista"></ul>
+
+    <script>
+        const codigo = document.getElementById("codigo");
+        const nombre = document.getElementById("nombre");
+        const error = document.getElementById("error");
+        const cursos = [];
+
+        const PATRON_CODIGO = /^[A-Z]{3}\d{3}\/\d{2}$/;
+        const PATRON_NOMBRE = /^[\p{L} ]{5,100}$/u;
+
+        // Fondo destacado mientras el campo tiene el foco
+        [codigo, nombre].forEach(campo => {
+            campo.addEventListener("focus", () => campo.style.background = "#fef9c3");
+            campo.addEventListener("blur", () => campo.style.background = "");
+        });
+
+        // Código en mayúsculas mientras se escribe
+        codigo.addEventListener("input", () => codigo.value = codigo.value.toUpperCase());
+
+        // Nombre: espacios limpios y primera letra en mayúscula al salir
+        nombre.addEventListener("blur", () => {
+            const limpio = nombre.value.trim().replace(/\s+/g, " ");
+            nombre.value = limpio.charAt(0).toUpperCase() + limpio.slice(1);
+        });
+
+        document.getElementById("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            nombre.dispatchEvent(new Event("blur"));                    // aplica el formato al nombre
+            if (!PATRON_CODIGO.test(codigo.value)) return error.textContent = "Código incorrecto. Ej.: DAW001/25";
+            if (!PATRON_NOMBRE.test(nombre.value)) return error.textContent = "El nombre: solo letras y espacios, de 5 a 100";
+            if (cursos.some(c => c.codigo === codigo.value)) return error.textContent = "Ese código ya existe";
+
+            error.textContent = "";
+            cursos.push({ codigo: codigo.value, nombre: nombre.value });
+            document.getElementById("lista").innerHTML = cursos.map(c => `<li><b>${c.codigo}</b> · ${c.nombre}</li>`).join("");
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

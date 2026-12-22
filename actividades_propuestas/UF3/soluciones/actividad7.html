@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 7 · Extraer datos de un texto</title>
+</head>
+
+<body>
+    <h1>UF3 · Actividad 7</h1>
+    <textarea id="texto" rows="6" cols="70">Para reservar, escribe a reservas@padelnorte.es o llama al 600123456. La sede está en el 08025 de Barcelona y la escuela en el 08030. Dudas: info@padelnorte.es o 934567890. Socio número 1234567.</textarea>
+    <br><button id="analizar">Analizar</button>
+    <div id="salida"></div>
+
+    <script>
+        const lista = (titulo, elementos) =>
+            `<h3>${titulo} (${elementos.length})</h3><ul>${elementos.map(x => `<li>${x}</li>`).join("")}</ul>`;
+
+        document.getElementById("analizar").addEventListener("click", () => {
+            const texto = document.getElementById("texto").value;
+
+            // match con g devuelve todas las coincidencias, o null si no hay ninguna
+            const correos = texto.match(/[\w.-]+@[\w-]+(\.[\w-]+)+/g) || [];
+            const telefonos = texto.match(/\b[6789]\d{8}\b/g) || [];
+            const postales = texto.match(/\b\d{5}\b/g) || [];      // \b: no forma parte de un número más largo
+
+            const oculto = texto.replace(/\b([6789]\d{2})\d{6}\b/g, "$1******");
+
+            document.getElementById("salida").innerHTML =
+                lista("Correos", correos) + lista("Teléfonos", telefonos) + lista("Códigos postales", postales) +
+                "<h3>Texto con los teléfonos ocultos</h3><p>" + oculto + "</p>";
+        });
+    </script>
+</body>
+
+</html>

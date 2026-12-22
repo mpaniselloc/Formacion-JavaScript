@@ -244,7 +244,7 @@ console.log(leerCookie("tema"));                 // "oscuro"
 document.cookie = "idioma=; max-age=0; path=/";  // borrar
 ```
 
-**Tu turno 4.** Ver la tabla de 10-D y la respuesta de la pregunta 3.1 en `repaso/preguntas/NF1_preguntas.md`.
+**Tu turno 4.** Ver la tabla de 10-D y la respuesta de la pregunta 3.1 en `repaso/preguntas/NF1/RA3_preguntas.md`.
 
 ## 🧭 Soluciones paso a paso
 

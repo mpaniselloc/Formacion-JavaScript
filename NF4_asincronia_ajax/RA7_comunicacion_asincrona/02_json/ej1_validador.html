@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Validador de JSON</title>
+</head>
+
+<body>
+    <style>
+        .ok { color: #16a34a; font-weight: bold; }
+        .mal { color: #dc2626; font-weight: bold; }
+        pre { background: #f1f5f9; padding: 10px; }
+    </style>
+
+    <h1>Validador de JSON</h1>
+    <textarea id="entrada" rows="8" cols="70">{"club":"Pádel Norte","pistas":["Central","Norte"],"abierto":true}</textarea>
+    <br><button id="validar">Validar</button>
+    <p id="estado"></p>
+    <pre id="formateado"></pre>
+
+    <script>
+        document.getElementById("validar").addEventListener("click", () => {
+            const estado = document.getElementById("estado");
+            const formateado = document.getElementById("formateado");
+            try {
+                const dato = JSON.parse(document.getElementById("entrada").value);
+                const tipo = Array.isArray(dato) ? "array" : dato === null ? "null" : typeof dato;
+                let tamano = "";
+                if (tipo === "array") tamano = dato.length + " elementos";
+                else if (tipo === "object") tamano = Object.keys(dato).length + " claves";
+
+                estado.className = "ok";
+                estado.textContent = `JSON válido · tipo: ${tipo}${tamano ? " · " + tamano : ""}`;
+                formateado.textContent = JSON.stringify(dato, null, 2);
+            } catch (error) {
+                estado.className = "mal";
+                estado.textContent = "JSON no válido: " + error.message;
+                formateado.textContent = "";
+            }
+        });
+    </script>
+</body>
+
+</html>

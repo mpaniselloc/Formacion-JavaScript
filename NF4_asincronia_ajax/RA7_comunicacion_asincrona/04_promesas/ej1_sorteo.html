@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Sorteo de pistas</title>
+</head>
+
+<body>
+    <style>
+        .mal { color: #dc2626; }
+    </style>
+
+    <h1>Sorteo de pistas</h1>
+    <select id="pareja"></select>
+    <button id="una">Sortear esta pareja</button>
+    <button id="todas">Sortear todas</button>
+    <p id="estado"></p>
+    <ul id="resultado"></ul>
+
+    <script>
+        const PAREJAS = ["Eva y Leo", "Ana y Toni", "Sara y Juan", "Olga y Paco"];
+        const SANCIONADAS = ["Olga y Paco"];
+        const PISTAS = ["Central", "Norte", "Sur"];
+
+        document.getElementById("pareja").innerHTML = PAREJAS.map(p => `<option>${p}</option>`).join("");
+
+        function sortear(pareja) {
+            return new Promise((resolve, reject) => {
+                const tiempo = 500 + Math.random() * 1500;
+                setTimeout(() => {
+                    if (SANCIONADAS.includes(pareja)) reject(new Error(pareja + " está sancionada"));
+                    else resolve(pareja + " → pista " + PISTAS[Math.floor(Math.random() * PISTAS.length)]);
+                }, tiempo);
+            });
+        }
+
+        const estado = document.getElementById("estado");
+        const resultado = document.getElementById("resultado");
+        const botones = document.querySelectorAll("button");
+        const bloquear = si => botones.forEach(b => b.disabled = si);
+
+        document.getElementById("una").addEventListener("click", () => {
+            bloquear(true);
+            estado.textContent = "Sorteando…";
+            resultado.innerHTML = "";
+            sortear(document.getElementById("pareja").value)
+                .then(texto => resultado.innerHTML = `<li>${texto}</li>`)
+                .catch(error => resultado.innerHTML = `<li class="mal">${error.message}</li>`)
+                .finally(() => { estado.textContent = ""; bloquear(false); });
+        });
+
+        document.getElementById("todas").addEventListener("click", () => {
+            bloquear(true);
+            estado.textContent = "Sorteando todas a la vez…";
+            resultado.innerHTML = "";
+            Promise.allSettled(PAREJAS.map(sortear))
+                .then(resultados => {
+                    resultado.innerHTML = resultados.map(r => r.status === "fulfilled"
+                        ? `<li>${r.value}</li>`
+                        : `<li class="mal">${r.reason.message}</li>`).join("");
+                })
+                .finally(() => { estado.textContent = ""; bloquear(false); });
+        });
+    </script>
+</body>
+
+</html>

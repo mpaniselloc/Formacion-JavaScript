@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Cuenta atrás</title>
+</head>
+
+<body>
+    <style>
+        #pantalla { font: bold 5rem monospace; padding: 20px; width: 260px; text-align: center; border-radius: 10px; background: #e2e8f0; }
+        .fin { background: #fca5a5 !important; }
+    </style>
+
+    <h1>Cuenta atrás</h1>
+    <p>
+        <input id="segundos" type="number" min="1" max="3600" value="10">
+        <button id="empezar">Empezar</button>
+        <button id="pausa" disabled>Pausa</button>
+        <button id="reiniciar">Reiniciar</button>
+    </p>
+    <div id="pantalla">0</div>
+    <p id="mensaje"></p>
+
+    <script>
+        let restantes = 0;
+        let id = null;                      // null = no hay intervalo activo
+        const pantalla = document.getElementById("pantalla");
+        const botonPausa = document.getElementById("pausa");
+
+        function pintar() {
+            pantalla.textContent = restantes;
+        }
+
+        function tic() {
+            restantes--;
+            pintar();
+            if (restantes === 0) {
+                parar();
+                pantalla.classList.add("fin");
+                document.getElementById("mensaje").textContent = "¡Tiempo!";
+                botonPausa.disabled = true;
+            }
+        }
+
+        function arrancar() {
+            if (id !== null || restantes === 0) return;   // nunca dos intervalos a la vez
+            id = setInterval(tic, 1000);
+            botonPausa.textContent = "Pausa";
+            botonPausa.disabled = false;
+        }
+
+        function parar() {
+            clearInterval(id);
+            id = null;
+        }
+
+        document.getElementById("empezar").addEventListener("click", () => {
+            if (id !== null) return;
+            restantes = Number(document.getElementById("segundos").value);
+            if (!(restantes > 0)) return;
+            pantalla.classList.remove("fin");
+            document.getElementById("mensaje").textContent = "";
+            pintar();
+            arrancar();
+        });
+
+        botonPausa.addEventListener("click", () => {
+            if (id !== null) {
+                parar();
+                botonPausa.textContent = "Seguir";
+            } else {
+                arrancar();
+            }
+        });
+
+        document.getElementById("reiniciar").addEventListener("click", () => {
+            parar();
+            restantes = 0;
+            pintar();
+            pantalla.classList.remove("fin");
+            document.getElementById("mensaje").textContent = "";
+            botonPausa.disabled = true;
+            botonPausa.textContent = "Pausa";
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Usuarios y sus tareas</title>
+</head>
+
+<body>
+    <style>
+        .hecha { color: gray; text-decoration: line-through; }
+    </style>
+
+    <h1>Tareas por usuario</h1>
+    <select id="usuarios"><option value="">Cargando usuarios…</option></select>
+    <p id="resumen"></p>
+    <ul id="tareas"></ul>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com";
+
+        // Envuelve el XHR para no repetirlo: callback(error, datos)
+        function pedir(url, callback) {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", url, true);
+            xhr.onload = () => {
+                if (xhr.status === 200) callback(null, JSON.parse(xhr.responseText));
+                else callback("Error " + xhr.status, null);
+            };
+            xhr.onerror = () => callback("Sin conexión", null);
+            xhr.send();
+        }
+
+        const select = document.getElementById("usuarios");
+
+        pedir(API + "/users", (error, usuarios) => {
+            if (error) { select.innerHTML = `<option>${error}</option>`; return; }
+            select.innerHTML = `<option value="">-- Elige un usuario --</option>` +
+                usuarios.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+        });
+
+        select.addEventListener("change", () => {
+            const lista = document.getElementById("tareas");
+            const resumen = document.getElementById("resumen");
+            if (!select.value) { lista.innerHTML = ""; resumen.textContent = ""; return; }
+            resumen.textContent = "Cargando…";
+
+            pedir(`${API}/todos?userId=${select.value}`, (error, tareas) => {
+                if (error) { resumen.textContent = error; return; }
+                lista.innerHTML = tareas.map(t => `<li class="${t.completed ? "hecha" : ""}">${t.title}</li>`).join("");
+                resumen.textContent = tareas.filter(t => !t.completed).length + " pendientes de " + tareas.length;
+            });
+        });
+    </script>
+</body>
+
+</html>

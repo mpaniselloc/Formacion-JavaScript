@@ -1,0 +1,10 @@
+[
+    { "id": 1, "nombre": "Pádel iniciación", "dia": "Lunes", "hora": "18:00", "duracion": 1.5, "monitor": 1, "plazas": 8, "ocupadas": 5 },
+    { "id": 2, "nombre": "Pádel avanzado", "dia": "Lunes", "hora": "20:00", "duracion": 1.5, "monitor": 2, "plazas": 8, "ocupadas": 8 },
+    { "id": 3, "nombre": "Preparación física", "dia": "Martes", "hora": "19:00", "duracion": 1, "monitor": 3, "plazas": 12, "ocupadas": 7 },
+    { "id": 4, "nombre": "Pádel para peques", "dia": "Miércoles", "hora": "17:30", "duracion": 1, "monitor": 1, "plazas": 10, "ocupadas": 4 },
+    { "id": 5, "nombre": "Americana de nivel medio", "dia": "Jueves", "hora": "20:00", "duracion": 2, "monitor": 2, "plazas": 16, "ocupadas": 11 },
+    { "id": 6, "nombre": "Estiramientos", "dia": "Viernes", "hora": "18:30", "duracion": 0.5, "monitor": 3, "plazas": 15, "ocupadas": 3 },
+    { "id": 7, "nombre": "Torneo social", "dia": "Sábado", "hora": "10:00", "duracion": 3, "monitor": 2, "plazas": 24, "ocupadas": 20 },
+    { "id": 8, "nombre": "Clínic de volea", "dia": "Sábado", "hora": "12:30", "duracion": 1.5, "monitor": 1, "plazas": 6, "ocupadas": 2 }
+]

@@ -33,4 +33,4 @@ Para regenerarlo, desde la raíz del repositorio:
 node herramientas/generar-pdf.js NF1_fundamentos_js/RA1_arquitectura_y_herramientas
 ```
 
-Preguntas de repaso de este RA: [`repaso/preguntas/NF1_preguntas.md`](../../repaso/preguntas/NF1_preguntas.md), apartado **RA1**.
+Preguntas de repaso de este RA: [`RA1_preguntas.md`](../../repaso/preguntas/NF1/RA1_preguntas.md) ([PDF](../../repaso/preguntas/NF1/RA1_preguntas.pdf)) y, para seguir practicando, [`RA1_mas_preguntas.md`](../../repaso/mas_preguntas/NF1/RA1_mas_preguntas.md) ([PDF](../../repaso/mas_preguntas/NF1/RA1_mas_preguntas.pdf)).

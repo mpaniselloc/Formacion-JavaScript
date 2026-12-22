@@ -1,0 +1,8 @@
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.cursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.curso { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; position: relative; }
+.curso h3 { margin: 0 0 6px; }
+.curso .fav { position: absolute; top: 8px; right: 8px; border: none; background: none; font-size: 1.4rem; cursor: pointer; color: #f59e0b; }
+.error { color: #dc2626; }
+.ok { color: #16a34a; }
+form { margin: 16px 0; padding: 12px; background: #f1f5f9; border-radius: 8px; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Reservas con delegación</title>
+</head>
+
+<body>
+    <style>
+        .confirmada { color: green; font-weight: bold; }
+    </style>
+
+    <h1>Reservas de hoy</h1>
+    <form id="formulario">
+        <input id="nombre" placeholder="Nombre" required>
+        <input id="hora" type="time" required>
+        <button>Reservar</button>
+    </form>
+    <ul id="lista"></ul>
+
+    <script>
+        const lista = document.getElementById("lista");
+
+        // 1. Alta: el formulario no recarga la página
+        document.getElementById("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById("nombre").value.trim();
+            const hora = document.getElementById("hora").value;
+            lista.innerHTML += `<li><span>${hora} · ${nombre}</span>
+                <button class="confirmar">Confirmar</button>
+                <button class="cancelar">Cancelar</button></li>`;
+            e.target.reset();                     // vacía el formulario
+        });
+
+        // 2. Un único manejador para todos los botones de la lista (delegación)
+        lista.addEventListener("click", (e) => {
+            const li = e.target.closest("li");
+            if (e.target.classList.contains("confirmar")) {
+                li.querySelector("span").classList.add("confirmada");
+            } else if (e.target.classList.contains("cancelar")) {
+                li.remove();
+            }
+        });
+    </script>
+</body>
+
+</html>

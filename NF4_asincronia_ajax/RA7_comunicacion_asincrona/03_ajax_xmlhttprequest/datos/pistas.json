@@ -1,0 +1,6 @@
+[
+    { "id": 1, "nombre": "Central", "tipo": "cristal", "cubierta": true },
+    { "id": 2, "nombre": "Norte", "tipo": "muro", "cubierta": false },
+    { "id": 3, "nombre": "Sur", "tipo": "cristal", "cubierta": true },
+    { "id": 4, "nombre": "Escuela", "tipo": "muro", "cubierta": true }
+]

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 8 · Tabla de multiplicar con el DOM</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; margin-top: 10px; }
+        td { border: 1px solid #ccc; padding: 4px 14px; text-align: right; }
+        .par { background: #f1f5f9; }
+        .marcada { background: #fde047 !important; font-weight: bold; }
+        td.resultado { cursor: pointer; }
+    </style>
+
+    <h1>UF3 · Actividad 8</h1>
+    <select id="numero"></select>
+    <div id="zona"></div>
+    <p id="operacion"></p>
+
+    <script>
+        const select = document.getElementById("numero");
+        for (let i = 1; i <= 10; i++) {
+            const opcion = document.createElement("option");
+            opcion.textContent = i;
+            select.appendChild(opcion);
+        }
+
+        function celda(fila, texto, clase) {
+            const td = document.createElement("td");
+            td.textContent = texto;
+            if (clase) td.className = clase;
+            fila.appendChild(td);
+        }
+
+        function construir(n) {
+            const tabla = document.createElement("table");
+            for (let i = 1; i <= 10; i++) {
+                const fila = document.createElement("tr");
+                if (i % 2 === 0) fila.classList.add("par");
+                celda(fila, n);
+                celda(fila, "×");
+                celda(fila, i);
+                celda(fila, "=");
+                celda(fila, n * i, "resultado");
+                tabla.appendChild(fila);
+            }
+            // Un manejador para toda la tabla
+            tabla.addEventListener("click", (e) => {
+                if (!e.target.classList.contains("resultado")) return;
+                tabla.querySelectorAll(".marcada").forEach(c => c.classList.remove("marcada"));
+                e.target.classList.add("marcada");
+                const c = e.target.parentElement.children;
+                document.getElementById("operacion").textContent = `${c[0].textContent} × ${c[2].textContent} = ${c[4].textContent}`;
+            });
+            document.getElementById("zona").replaceChildren(tabla);
+            document.getElementById("operacion").textContent = "";
+        }
+
+        select.addEventListener("change", () => construir(Number(select.value)));
+        construir(1);
+    </script>
+</body>
+
+</html>

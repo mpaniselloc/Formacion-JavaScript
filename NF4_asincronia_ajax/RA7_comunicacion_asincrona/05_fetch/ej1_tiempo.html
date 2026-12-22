@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · El tiempo en el club</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; margin-top: 10px; }
+        td, th { border: 1px solid #ccc; padding: 4px 10px; text-align: center; }
+        .aviso { background: #fef3c7; padding: 8px; border-left: 4px solid #f59e0b; }
+        .error { color: #dc2626; }
+    </style>
+
+    <h1>El tiempo en el club</h1>
+    <select id="ciudad">
+        <option data-lat="41.39" data-lon="2.17">Barcelona</option>
+        <option data-lat="40.42" data-lon="-3.70">Madrid</option>
+        <option data-lat="39.47" data-lon="-0.38">Valencia</option>
+        <option data-lat="43.26" data-lon="-2.93">Bilbao</option>
+    </select>
+    <button id="consultar">Consultar</button>
+    <p id="estado"></p>
+    <div id="resultado"></div>
+
+    <script>
+        const boton = document.getElementById("consultar");
+        const estado = document.getElementById("estado");
+        const resultado = document.getElementById("resultado");
+
+        function pintar(ciudad, datos) {
+            const ahora = datos.current;
+            const dias = datos.daily;
+            let html = `<h2>${ciudad}: ${ahora.temperature_2m} °C · viento ${ahora.wind_speed_10m} km/h</h2>`;
+            if (ahora.wind_speed_10m > 30) {
+                html += `<p class="aviso">Hoy no se recomienda jugar en pistas exteriores</p>`;
+            }
+            html += "<table><tr><th>Día</th><th>Máx.</th><th>Mín.</th></tr>";
+            // Los tres arrays van en paralelo: mismo índice = mismo día
+            dias.time.forEach((dia, i) => {
+                const fecha = new Date(dia).toLocaleDateString("es-ES", { weekday: "short", day: "numeric" });
+                html += `<tr><td>${fecha}</td><td>${dias.temperature_2m_max[i]} °C</td><td>${dias.temperature_2m_min[i]} °C</td></tr>`;
+            });
+            resultado.innerHTML = html + "</table>";
+        }
+
+        boton.addEventListener("click", () => {
+            const opcion = document.getElementById("ciudad").selectedOptions[0];
+            const url = "https://api.open-meteo.com/v1/forecast"
+                + `?latitude=${opcion.dataset.lat}&longitude=${opcion.dataset.lon}`
+                + "&current=temperature_2m,wind_speed_10m"
+                + "&daily=temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto";
+
+            boton.disabled = true;
+            estado.className = "";
+            estado.textContent = "Cargando…";
+            resultado.innerHTML = "";
+
+            fetch(url)
+                .then(r => {
+                    if (!r.ok) throw new Error("Error " + r.status);
+                    return r.json();
+                })
+                .then(datos => {
+                    estado.textContent = "";
+                    pintar(opcion.textContent, datos);
+                })
+                .catch(e => {
+                    estado.className = "error";
+                    estado.textContent = "No se pudo consultar el tiempo: " + e.message;
+                })
+                .finally(() => boton.disabled = false);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica · MVC con DOM y eventos (Tu turno 1)</title>
+</head>
+
+<body>
+    <h1>Socios del club</h1>
+    <form id="formulario">
+        <input id="nombre" placeholder="Nombre (solo letras)"> <button>Añadir</button>
+    </form>
+    <p id="total"></p>
+    <ul id="lista"></ul>
+
+    <script>
+        // Todo en un archivo para poder verlo junto. En un proyecto real, cada clase va en su .js
+
+        class Modelo {
+            #siguienteId = 4;
+            socios = [{ id: 1, nombre: "Eva" }, { id: 2, nombre: "Toni" }, { id: 3, nombre: "Antonio" }];
+
+            anadir(nombre) {
+                if (!/^[\p{L} ]{3,40}$/u.test(nombre)) return false;
+                this.socios.push({ id: this.#siguienteId++, nombre });
+                return true;
+            }
+
+            borrar(id) {
+                this.socios = this.socios.filter(s => s.id !== id);
+            }
+
+            // ✍️ Tu turno 1 · contar()
+        }
+
+        class Vista {
+            constructor() {
+                this.formulario = document.getElementById("formulario");
+                this.campo = document.getElementById("nombre");
+                this.lista = document.getElementById("lista");
+            }
+
+            alEnviar(funcion) {
+                this.formulario.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    funcion(this.campo.value.trim());
+                    this.campo.value = "";
+                });
+            }
+
+            alBorrar(funcion) {
+                this.lista.addEventListener("click", (e) => {
+                    if (e.target.classList.contains("borrar")) funcion(Number(e.target.dataset.id));
+                });
+            }
+
+            pintar(socios) {
+                this.lista.replaceChildren();
+                socios.forEach(s => {
+                    const li = document.createElement("li");
+                    li.textContent = s.nombre + " ";
+                    const boton = document.createElement("button");
+                    boton.textContent = "Borrar";
+                    boton.className = "borrar";
+                    boton.dataset.id = s.id;
+                    li.appendChild(boton);
+                    this.lista.appendChild(li);
+                });
+            }
+
+            // ✍️ Tu turno 1 · mostrarTotal(n)
+        }
+
+        class Controlador {
+            constructor(modelo, vista) {
+                this.modelo = modelo;
+                this.vista = vista;
+                this.vista.alEnviar(nombre => this.anadir(nombre));
+                this.vista.alBorrar(id => this.borrar(id));
+                this.vista.pintar(this.modelo.socios);
+            }
+
+            anadir(nombre) {
+                if (this.modelo.anadir(nombre)) this.vista.pintar(this.modelo.socios);
+            }
+
+            borrar(id) {
+                this.modelo.borrar(id);
+                this.vista.pintar(this.modelo.socios);
+            }
+
+            // ✍️ Tu turno 1 · refrescar(): pintar la lista y el total
+        }
+
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

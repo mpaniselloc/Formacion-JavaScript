@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de actividades</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>Agenda de actividades</h1>
+            <p id="cuentaAtras">Apúntate a una actividad para ver cuánto falta.</p>
+        </div>
+        <div id="tiempo" class="tiempo"></div>
+    </header>
+
+    <main>
+        <section class="filtros">
+            <select id="dia">
+                <option value="">Todos los días</option>
+                <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+                <option>Jueves</option><option>Viernes</option><option>Sábado</option>
+            </select>
+            <input id="buscar" placeholder="Buscar actividad o monitor…">
+            <span id="total"></span>
+        </section>
+
+        <p id="estado" class="estado"></p>
+        <p id="error" class="error" hidden><span></span> <button id="reintentar">Reintentar</button></p>
+
+        <div class="columnas">
+            <section id="actividades" class="actividades"></section>
+            <aside>
+                <h2>Mis actividades</h2>
+                <ul id="mias"></ul>
+                <p id="horas"></p>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/modelo.js"></script>
+    <script src="js/vista.js"></script>
+    <script src="js/controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

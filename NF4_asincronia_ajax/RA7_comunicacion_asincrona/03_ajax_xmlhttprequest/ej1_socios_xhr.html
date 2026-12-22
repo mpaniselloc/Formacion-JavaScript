@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Socios con AJAX</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; margin-top: 10px; }
+        td, th { border: 1px solid #ccc; padding: 4px 10px; }
+        .error { color: #dc2626; }
+    </style>
+
+    <h1>Socios del club</h1>
+    <p>Ábrela con Live Server.</p>
+    <button id="cargar">Cargar socios</button>
+    <label>Nivel mínimo:
+        <select id="nivel">
+            <option value="1">Todos</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+    </label>
+    <p id="estado"></p>
+    <table><thead><tr><th>Nombre</th><th>Nivel</th><th>Alta</th></tr></thead><tbody id="filas"></tbody></table>
+
+    <script>
+        let socios = [];
+        const estado = document.getElementById("estado");
+        const boton = document.getElementById("cargar");
+
+        function pintar() {
+            const minimo = Number(document.getElementById("nivel").value);
+            document.getElementById("filas").innerHTML = socios
+                .filter(s => s.nivel >= minimo)
+                .map(s => `<tr><td>${s.nombre}</td><td>${s.nivel}</td><td>${s.alta}</td></tr>`)
+                .join("");
+        }
+
+        boton.addEventListener("click", () => {
+            estado.className = "";
+            estado.textContent = "Cargando…";
+            boton.disabled = true;
+
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", "datos/socios.json", true);
+            xhr.onload = () => {
+                boton.disabled = false;
+                if (xhr.status === 200) {
+                    socios = JSON.parse(xhr.responseText);    // se guardan para filtrar sin volver a pedir
+                    estado.textContent = socios.length + " socios cargados";
+                    pintar();
+                } else {
+                    estado.className = "error";
+                    estado.textContent = "Error " + xhr.status;
+                }
+            };
+            xhr.onerror = () => {
+                boton.disabled = false;
+                estado.className = "error";
+                estado.textContent = "No se pudo conectar (¿has abierto la página con Live Server?)";
+            };
+            xhr.send();
+        });
+
+        document.getElementById("nivel").addEventListener("change", pintar);
+    </script>
+</body>
+
+</html>

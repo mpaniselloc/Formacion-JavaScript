@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Índice automático</title>
+</head>
+
+<body>
+    <h1>Guía del socio</h1>
+    <nav><ol id="indice"></ol></nav>
+
+    <h2>Cómo reservar</h2>
+    <p>Desde la web o en recepción, con siete días de antelación como máximo.</p>
+    <h2 id="tarifas">Tarifas</h2>
+    <p>14 € la hora en pista de cristal y 10 € en pista de muro.</p>
+    <h2>Escuela</h2>
+    <p>Clases para todos los niveles, de lunes a viernes.</p>
+    <h2>Contacto</h2>
+    <p>Recepción abierta de 8 a 23 h.</p>
+
+    <script>
+        const indice = document.getElementById("indice");
+
+        document.querySelectorAll("h2").forEach((titulo, i) => {
+            if (!titulo.id) titulo.id = "seccion-" + (i + 1);   // si no tiene id, se le pone uno
+            indice.innerHTML += `<li><a href="#${titulo.id}">${titulo.textContent}</a></li>`;
+        });
+    </script>
+</body>
+
+</html>

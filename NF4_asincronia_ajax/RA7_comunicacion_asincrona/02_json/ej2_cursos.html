@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Catálogo de cursos</title>
+</head>
+
+<body>
+    <style>
+        #tarjetas { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tarjeta { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; width: 180px; }
+    </style>
+
+    <h1>Cursos de la escuela</h1>
+    <label>Nivel:
+        <select id="nivel">
+            <option value="">Todos</option>
+            <option>Iniciación</option>
+            <option>Intermedio</option>
+            <option>Avanzado</option>
+        </select>
+    </label>
+    <p id="resumen"></p>
+    <div id="tarjetas"></div>
+
+    <script>
+        // Texto JSON, como si acabara de llegar del servidor
+        const RESPUESTA = `[
+            { "id": 1, "nombre": "Primeros golpes", "nivel": "Iniciación", "precio": 40 },
+            { "id": 2, "nombre": "La volea", "nivel": "Intermedio", "precio": 55 },
+            { "id": 3, "nombre": "Bandeja y víbora", "nivel": "Avanzado", "precio": 70 },
+            { "id": 4, "nombre": "Juego de pared", "nivel": "Intermedio", "precio": 50 },
+            { "id": 5, "nombre": "Para peques", "nivel": "Iniciación", "precio": 30 }
+        ]`;
+
+        const cursos = JSON.parse(RESPUESTA);       // texto → array de objetos
+
+        function pintar(nivel) {
+            const lista = cursos.filter(c => nivel === "" || c.nivel === nivel);
+            document.getElementById("tarjetas").innerHTML = lista
+                .map(c => `<div class="tarjeta"><b>${c.nombre}</b><br>${c.nivel}<br>${c.precio} €</div>`)
+                .join("");
+            const media = lista.length ? lista.reduce((s, c) => s + c.precio, 0) / lista.length : 0;
+            document.getElementById("resumen").textContent = `${lista.length} cursos · precio medio ${media.toFixed(2)} €`;
+        }
+
+        document.getElementById("nivel").addEventListener("change", e => pintar(e.target.value));
+        pintar("");
+    </script>
+</body>
+
+</html>

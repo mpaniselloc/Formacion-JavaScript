@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Contador de la pista</title>
+</head>
+
+<body>
+    <h1>Pista central</h1>
+    <p id="personas"></p>
+    <button id="mas">+1</button>
+    <button id="menos">−1</button>
+    <button id="reiniciar">Reiniciar</button>
+
+    <script>
+        let personas = 0;
+        const salida = document.getElementById("personas");
+
+        function mostrar() {
+            salida.textContent = "Personas en la pista: " + personas;
+        }
+
+        // Cada botón cambia la variable y vuelve a mostrarla
+        document.getElementById("mas").addEventListener("click", () => {
+            personas++;
+            mostrar();
+        });
+
+        document.getElementById("menos").addEventListener("click", () => {
+            if (personas > 0) personas--;      // nunca por debajo de 0
+            mostrar();
+        });
+
+        document.getElementById("reiniciar").addEventListener("click", () => {
+            personas = 0;
+            mostrar();
+        });
+
+        mostrar();   // estado inicial
+    </script>
+</body>
+
+</html>

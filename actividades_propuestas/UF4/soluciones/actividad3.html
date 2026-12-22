@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 3 · Formulario a JSON y vuelta</title>
+</head>
+
+<body>
+    <h1>UF4 · Actividad 3</h1>
+    <form id="formulario">
+        <p><input id="nombre" placeholder="Nombre" value="Eva Ruiz"> <input id="edad" type="number" placeholder="Edad" value="34"></p>
+        <p>
+            <select id="nivel"><option>Iniciación</option><option selected>Intermedio</option><option>Avanzado</option></select>
+            <label><input type="checkbox" id="federado" checked> Federado</label>
+        </p>
+    </form>
+    <button id="aJson">A JSON</button> <button id="desdeJson">Desde JSON</button>
+    <p><textarea id="json" rows="8" cols="50"></textarea></p>
+    <p id="error" style="color: #dc2626;"></p>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        $("aJson").addEventListener("click", () => {
+            const socio = {
+                nombre: $("nombre").value,
+                edad: Number($("edad").value),
+                nivel: $("nivel").value,
+                federado: $("federado").checked
+            };
+            $("json").value = JSON.stringify(socio, null, 2);    // objeto → texto con sangría
+            $("error").textContent = "";
+        });
+
+        $("desdeJson").addEventListener("click", () => {
+            try {
+                const socio = JSON.parse($("json").value);       // texto → objeto
+                $("nombre").value = socio.nombre ?? "";
+                $("edad").value = socio.edad ?? "";
+                $("nivel").value = socio.nivel ?? "Iniciación";
+                $("federado").checked = socio.federado === true;
+                $("error").textContent = "";
+            } catch (e) {
+                $("error").textContent = "JSON incorrecto: " + e.message;
+            }
+        });
+    </script>
+</body>
+
+</html>

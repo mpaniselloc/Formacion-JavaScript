@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · De then a await</title>
+</head>
+
+<body>
+    <style>
+        .columnas { display: flex; gap: 20px; }
+        .columnas div { flex: 1; background: #f1f5f9; padding: 10px; border-radius: 8px; }
+    </style>
+
+    <h1>De then a await</h1>
+    <input id="post" type="number" min="1" max="100" value="1"> <button id="cargar">Cargar con las dos</button>
+    <div class="columnas">
+        <div><h3>Con then</h3><div id="conThen"></div></div>
+        <div><h3>Con await</h3><div id="conAwait"></div></div>
+    </div>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com";
+        const html = (post, comentarios) =>
+            `<b>${post.title}</b><p>${comentarios.length} comentarios</p><ul>${comentarios.map(c => `<li>${c.email}</li>`).join("")}</ul>`;
+
+        // Versión con then (la que había)
+        function cargarConThen(id) {
+            let post;
+            fetch(`${API}/posts/${id}`)
+                .then(r => { if (!r.ok) throw new Error("Error " + r.status); return r.json(); })
+                .then(p => { post = p; return fetch(`${API}/posts/${id}/comments`); })
+                .then(r => r.json())
+                .then(comentarios => document.getElementById("conThen").innerHTML = html(post, comentarios))
+                .catch(e => document.getElementById("conThen").textContent = e.message);
+        }
+
+        // La misma con async / await
+        async function cargarConAwait(id) {
+            try {
+                const r1 = await fetch(`${API}/posts/${id}`);
+                if (!r1.ok) throw new Error("Error " + r1.status);
+                const post = await r1.json();
+                const r2 = await fetch(`${API}/posts/${id}/comments`);
+                const comentarios = await r2.json();
+                document.getElementById("conAwait").innerHTML = html(post, comentarios);
+            } catch (e) {
+                document.getElementById("conAwait").textContent = e.message;
+            }
+        }
+
+        document.getElementById("cargar").addEventListener("click", () => {
+            const id = document.getElementById("post").value;
+            cargarConThen(id);
+            cargarConAwait(id);
+        });
+    </script>
+</body>
+
+</html>

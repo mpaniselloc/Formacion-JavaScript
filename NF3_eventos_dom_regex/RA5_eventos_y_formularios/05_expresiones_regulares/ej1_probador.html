@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Probador de expresiones regulares</title>
+</head>
+
+<body>
+    <style>
+        input { width: 320px; }
+        mark { background: #fde047; }
+        #error { color: #dc2626; }
+    </style>
+
+    <h1>Probador de expresiones regulares</h1>
+    <p>Patrón: /<input id="patron" value="\d+">/ <input id="flags" value="g" style="width: 50px"></p>
+    <p>Texto: <input id="texto" value="Pista 3 de 18:00 a 19:30"></p>
+    <p id="error"></p>
+    <p id="cumple"></p>
+    <p id="coincidencias"></p>
+    <p id="resaltado"></p>
+
+    <script>
+        const campo = id => document.getElementById(id);
+
+        function probar() {
+            campo("error").textContent = "";
+            try {
+                const flags = campo("flags").value;
+                const regex = new RegExp(campo("patron").value, flags);
+                // Para contarlas todas hace falta g: si no está, se añade
+                const global = new RegExp(campo("patron").value, flags.includes("g") ? flags : flags + "g");
+                const texto = campo("texto").value;
+
+                campo("cumple").textContent = "test: " + regex.test(texto);
+                const lista = texto.match(global) || [];        // match devuelve null si no hay coincidencias
+                campo("coincidencias").textContent = lista.length + " coincidencia(s): " + lista.join(" | ");
+                // $& = lo que ha coincidido (el texto se escapa primero para que no se interprete como HTML)
+                const seguro = texto.replace(/</g, "&lt;");
+                campo("resaltado").innerHTML = seguro.replace(global, "<mark>$&</mark>");
+            } catch (error) {
+                campo("error").textContent = "Patrón no válido: " + error.message;
+            }
+        }
+
+        ["patron", "flags", "texto"].forEach(id => campo(id).addEventListener("input", probar));
+        probar();
+    </script>
+</body>
+
+</html>

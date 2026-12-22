@@ -1,7 +1,7 @@
 // Genera un PDF a partir de los Markdown del curso.
 // Uso (desde la raíz del repo):
 //   node herramientas/generar-pdf.js NF1_fundamentos_js                     → junta los README.md de cada lección
-//   node herramientas/generar-pdf.js repaso/preguntas                → junta los .md de la carpeta
+//   node herramientas/generar-pdf.js actividades_propuestas           → junta los .md de la carpeta
 //   node herramientas/generar-pdf.js repaso/resumenes/resumen_NF1.md → PDF de un solo archivo
 //   node herramientas/generar-pdf.js NF1_fundamentos_js/RA2_sintaxis_del_lenguaje → PDF de un RA
 //   node herramientas/generar-pdf.js todo                                   → genera todos los PDF del curso
@@ -18,7 +18,6 @@ const TITULOS = {
   NF3_eventos_dom_regex: "NF3 · Eventos, DOM y expresiones regulares",
   NF4_asincronia_ajax: "NF4 · Asincronía, AJAX y Fetch",
   actividades_propuestas: "Actividades propuestas (UF1–UF4)",
-  preguntas: "Repaso · Preguntas por NF",
 };
 
 const raiz = path.resolve(__dirname, "..");
@@ -27,8 +26,16 @@ const objetivo = process.argv[2];
 if (objetivo === "todo") {
   const lista = [
     "NF1_fundamentos_js", "NF2_arrays_funciones_poo", "NF3_eventos_dom_regex", "NF4_asincronia_ajax",
-    "actividades_propuestas", "repaso/preguntas",
+    "actividades_propuestas",
   ];
+  // Preguntas de repaso: un PDF por archivo (un archivo por RA)
+  for (const carpeta of ["repaso/preguntas", "repaso/mas_preguntas"]) {
+    const base = path.join(raiz, carpeta);
+    if (!fs.existsSync(base)) continue;
+    for (const nf of fs.readdirSync(base).filter((d) => /^NF\d/.test(d)).sort()) {
+      for (const f of fs.readdirSync(path.join(base, nf)).filter((f) => f.endsWith(".md")).sort()) lista.push(`${carpeta}/${nf}/${f}`);
+    }
+  }
   const resumenes = path.join(raiz, "repaso", "resumenes");
   if (fs.existsSync(resumenes)) {
     for (const f of fs.readdirSync(resumenes).filter((f) => f.endsWith(".md")).sort()) lista.push(`repaso/resumenes/${f}`);

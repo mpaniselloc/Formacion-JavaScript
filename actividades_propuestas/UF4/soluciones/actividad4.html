@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 4 · Libros con XMLHttpRequest</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 4px 10px; }
+    </style>
+
+    <h1>UF4 · Actividad 4</h1>
+    <p>Ábrela con Live Server.</p>
+    <button id="cargar">Cargar libros</button>
+    <ul id="estados"></ul>
+    <div id="tabla"></div>
+
+    <script>
+        const NOMBRES = ["UNSENT", "OPENED", "HEADERS_RECEIVED", "LOADING", "DONE"];
+
+        document.getElementById("cargar").addEventListener("click", () => {
+            const estados = document.getElementById("estados");
+            const tabla = document.getElementById("tabla");
+            estados.innerHTML = "";
+            tabla.innerHTML = "";
+
+            const xhr = new XMLHttpRequest();
+            const anotar = () => estados.innerHTML += `<li>readyState ${xhr.readyState} · ${NOMBRES[xhr.readyState]}</li>`;
+            anotar();                                       // 0, antes de open
+
+            xhr.onreadystatechange = () => {
+                anotar();
+                if (xhr.readyState !== 4) return;
+                if (xhr.status === 200) {
+                    const libros = JSON.parse(xhr.responseText);
+                    tabla.innerHTML = "<table><tr><th>Código</th><th>Título</th><th>Autor</th><th>Págs.</th></tr>" +
+                        libros.map(l => `<tr><td>${l.codigo}</td><td>${l.titulo}</td><td>${l.autor}</td><td>${l.paginas}</td></tr>`).join("") +
+                        "</table>";
+                } else {
+                    tabla.textContent = "Error " + xhr.status;
+                }
+            };
+
+            xhr.open("GET", "../datos/libros.json", true);
+            xhr.send();
+        });
+    </script>
+</body>
+
+</html>

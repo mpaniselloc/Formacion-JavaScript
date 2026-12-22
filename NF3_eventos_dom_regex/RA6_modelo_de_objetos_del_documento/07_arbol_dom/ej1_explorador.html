@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Explorador del árbol</title>
+</head>
+
+<body>
+    <h1>Explorador del árbol DOM</h1>
+    <button id="dibujar">Dibujar el árbol de la zona</button>
+
+    <main id="zona" class="ejemplo">
+        <header><h2>Club de pádel</h2></header>
+        <section id="pistas" class="bloque">
+            <p class="info">Tres pistas <b>cubiertas</b></p>
+            <ul><li>Central</li><li>Norte</li><li>Sur</li></ul>
+        </section>
+        <footer><small>Abierto de 8 a 23 h</small></footer>
+    </main>
+
+    <pre id="arbol" style="background: #f1f5f9; padding: 10px;"></pre>
+
+    <script>
+        // Devuelve el árbol como texto, una línea por elemento
+        function dibujar(nodo, nivel = 0) {
+            let linea = "  ".repeat(nivel) + nodo.tagName.toLowerCase();
+            if (nodo.id) linea += "#" + nodo.id;
+            if (nodo.className) linea += "." + nodo.className.split(" ").join(".");
+            if (nodo.children.length) linea += "  (" + nodo.children.length + " hijos)";
+
+            let texto = linea + "\n";
+            for (const hijo of nodo.children) {
+                texto += dibujar(hijo, nivel + 1);      // la función se llama a sí misma con cada hijo
+            }
+            return texto;
+        }
+
+        document.getElementById("dibujar").addEventListener("click", () => {
+            document.getElementById("arbol").textContent = dibujar(document.getElementById("zona"));
+        });
+    </script>
+</body>
+
+</html>

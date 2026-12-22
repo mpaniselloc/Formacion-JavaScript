@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Tabla de reservas</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; margin-top: 12px; }
+        td, th { border: 1px solid #ccc; padding: 4px 10px; }
+        tfoot td { font-weight: bold; }
+    </style>
+
+    <h1>Reservas de la semana</h1>
+    <form id="formulario">
+        <input id="socio" placeholder="Socio" required>
+        <select id="pista"><option>Central</option><option>Norte</option><option>Sur</option></select>
+        <input id="horas" type="number" min="0.5" max="3" step="0.5" value="1" required>
+        <button>Añadir</button>
+    </form>
+
+    <table>
+        <thead><tr><th>Socio</th><th>Pista</th><th>Horas</th><th></th></tr></thead>
+        <tbody id="filas"></tbody>
+        <tfoot><tr><td colspan="2">Total</td><td id="total">0</td><td></td></tr></tfoot>
+    </table>
+
+    <script>
+        const filas = document.getElementById("filas");
+
+        function actualizarTotal() {
+            let total = 0;
+            for (const fila of filas.rows) total += Number(fila.cells[2].textContent);
+            document.getElementById("total").textContent = total;
+        }
+
+        document.getElementById("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fila = filas.insertRow();                       // crea un <tr> al final del tbody
+            for (const id of ["socio", "pista", "horas"]) {
+                fila.insertCell().textContent = document.getElementById(id).value;   // un <td> por dato
+            }
+            const borrar = document.createElement("button");
+            borrar.textContent = "Borrar";
+            borrar.addEventListener("click", () => { fila.remove(); actualizarTotal(); });
+            fila.insertCell().appendChild(borrar);
+
+            actualizarTotal();
+            document.getElementById("socio").value = "";
+        });
+    </script>
+</body>
+
+</html>

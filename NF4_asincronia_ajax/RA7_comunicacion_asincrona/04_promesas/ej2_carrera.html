@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Carrera de promesas</title>
+</head>
+
+<body>
+    <style>
+        .calle { margin: 8px 0; background: #e2e8f0; border-radius: 6px; width: 400px; }
+        .barra { height: 24px; width: 0; background: #2563eb; border-radius: 6px; color: #fff; padding-left: 6px; white-space: nowrap; }
+    </style>
+
+    <h1>Carrera de promesas</h1>
+    <button id="salir">¡Salida!</button>
+    <div id="calles"></div>
+    <p id="ganador"></p>
+    <ol id="clasificacion"></ol>
+
+    <script>
+        const CORREDORES = ["Eva", "Leo", "Ana", "Toni"];
+        const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+        document.getElementById("calles").innerHTML = CORREDORES
+            .map(c => `<div class="calle"><div class="barra" id="b-${c}">${c}</div></div>`).join("");
+
+        document.getElementById("salir").addEventListener("click", (e) => {
+            e.target.disabled = true;
+            document.getElementById("ganador").textContent = "";
+            document.getElementById("clasificacion").innerHTML = "";
+
+            const llegadas = [];
+            const carreras = CORREDORES.map(nombre => {
+                const tiempo = 1000 + Math.random() * 3000;
+                const barra = document.getElementById("b-" + nombre);
+                barra.style.transition = "none";
+                barra.style.width = "0";
+                barra.offsetWidth;                                   // fuerza al navegador a aplicar el 0 antes de animar
+                barra.style.transition = `width ${tiempo}ms linear`;
+                barra.style.width = "100%";
+                return esperar(tiempo).then(() => {
+                    llegadas.push(nombre);
+                    return { nombre, tiempo };
+                });
+            });
+
+            Promise.race(carreras).then(primero =>
+                document.getElementById("ganador").textContent = `Gana ${primero.nombre} en ${(primero.tiempo / 1000).toFixed(2)} s`);
+
+            Promise.all(carreras).then(() => {
+                document.getElementById("clasificacion").innerHTML = llegadas.map(n => `<li>${n}</li>`).join("");
+                e.target.disabled = false;
+            });
+        });
+    </script>
+</body>
+
+</html>

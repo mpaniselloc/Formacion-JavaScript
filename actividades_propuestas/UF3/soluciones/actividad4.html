@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 4 · Teclado</title>
+</head>
+
+<body>
+    <h1>UF3 · Actividad 4</h1>
+    <p><label>Nombre <input id="nombre"></label></p>
+    <p><label>Comentario<br><textarea id="comentario" rows="4" cols="50" maxlength="140"></textarea></label></p>
+    <p id="contador">0 / 140</p>
+
+    <script>
+        const MAXIMO = 140;
+        const comentario = document.getElementById("comentario");
+        const contador = document.getElementById("contador");
+
+        // Sin cifras en el nombre: se cancela la tecla antes de que se escriba
+        document.getElementById("nombre").addEventListener("keydown", (e) => {
+            if (/^\d$/.test(e.key)) e.preventDefault();
+        });
+
+        comentario.addEventListener("input", () => {
+            const n = comentario.value.length;
+            contador.textContent = n + " / " + MAXIMO;
+            contador.style.color = n >= MAXIMO ? "red" : n >= 120 ? "orange" : "";
+        });
+
+        // Escape vacía el campo con el foco (keydown burbujea hasta document)
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && (e.target.id === "nombre" || e.target.id === "comentario")) {
+                e.target.value = "";
+                e.target.dispatchEvent(new Event("input"));   // para que se actualice el contador
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Presupuesto de una reserva</title>
+</head>
+
+<body>
+    <h1>Presupuesto de la reserva</h1>
+    <form id="formulario">
+        <p>Pista:
+            <label><input type="radio" name="pista" value="14" checked> Cristal (14 €/h)</label>
+            <label><input type="radio" name="pista" value="10"> Muro (10 €/h)</label>
+        </p>
+        <p>Horas: <input type="number" name="horas" value="1" min="1" max="3" step="0.5"></p>
+        <p><label><input type="checkbox" name="luz"> Luz (+3 €)</label></p>
+        <p>Palas de alquiler:
+            <select name="palas">
+                <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+        </p>
+    </form>
+    <h2 id="total"></h2>
+
+    <script>
+        const form = document.getElementById("formulario");
+
+        function calcular() {
+            const precioHora = Number(form.querySelector('input[name="pista"]:checked').value);
+            const horas = Number(form.elements["horas"].value) || 0;
+            const luz = form.elements["luz"].checked ? 3 : 0;
+            const palas = Number(form.elements["palas"].value) * 2;
+            const total = precioHora * horas + luz + palas;
+            document.getElementById("total").textContent = "Total: " + total.toFixed(2) + " €";
+        }
+
+        // input burbujea desde cualquier campo hasta el formulario: un solo manejador
+        form.addEventListener("input", calcular);
+        calcular();
+    </script>
+</body>
+
+</html>

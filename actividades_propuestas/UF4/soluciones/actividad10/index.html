@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 10 · Galería de fotos</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+        #galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        figure { margin: 0; position: relative; background: #f1f5f9; border-radius: 8px; padding: 6px; }
+        figure img { width: 100%; display: block; border-radius: 6px; }
+        figcaption { font-size: 0.8em; height: 2.4em; overflow: hidden; }
+        .fav { position: absolute; top: 8px; right: 8px; border: none; background: #fff; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: #f59e0b; }
+        .error { color: #dc2626; }
+    </style>
+</head>
+
+<body>
+    <h1>Galería del club</h1>
+    <label><input type="checkbox" id="soloFavoritas"> Solo favoritas</label>
+    <p id="estado"></p>
+    <p id="error" class="error" hidden><span></span> <button id="reintentar">Reintentar</button></p>
+    <div id="galeria"></div>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

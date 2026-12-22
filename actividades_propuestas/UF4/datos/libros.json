@@ -1,0 +1,6 @@
+[
+    { "codigo": "LIB-0001", "titulo": "Pádel para principiantes", "autor": "Eva Ruiz", "paginas": 120 },
+    { "codigo": "LIB-0002", "titulo": "Táctica de dobles", "autor": "Leo Martín", "paginas": 210 },
+    { "codigo": "LIB-0003", "titulo": "Preparación física", "autor": "Ana Gómez", "paginas": 180 },
+    { "codigo": "LIB-0004", "titulo": "Historia del pádel", "autor": "Toni Vidal", "paginas": 260 }
+]

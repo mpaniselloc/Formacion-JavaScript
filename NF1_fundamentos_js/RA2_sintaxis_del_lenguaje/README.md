@@ -37,4 +37,4 @@ Para regenerarlo, desde la raíz del repositorio:
 node herramientas/generar-pdf.js NF1_fundamentos_js/RA2_sintaxis_del_lenguaje
 ```
 
-Preguntas de repaso de este RA: [`repaso/preguntas/NF1_preguntas.md`](../../repaso/preguntas/NF1_preguntas.md), apartado **RA2**.
+Preguntas de repaso de este RA: [`RA2_preguntas.md`](../../repaso/preguntas/NF1/RA2_preguntas.md) ([PDF](../../repaso/preguntas/NF1/RA2_preguntas.pdf)) y, para seguir practicando, [`RA2_mas_preguntas.md`](../../repaso/mas_preguntas/NF1/RA2_mas_preguntas.md) ([PDF](../../repaso/mas_preguntas/NF1/RA2_mas_preguntas.pdf)).

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 5 · Lista de tareas con delegación</title>
+</head>
+
+<body>
+    <style>
+        .hecha span { text-decoration: line-through; color: gray; }
+        li button { margin-left: 6px; }
+    </style>
+
+    <h1>UF3 · Actividad 5</h1>
+    <input id="tarea" placeholder="Nueva tarea"> <button id="anadir">Añadir</button>
+    <ul id="lista"></ul>
+    <p id="resumen"></p>
+
+    <script>
+        const lista = document.getElementById("lista");
+        const campo = document.getElementById("tarea");
+
+        function resumen() {
+            const total = lista.children.length;
+            const hechas = lista.querySelectorAll(".hecha").length;
+            document.getElementById("resumen").textContent = `${hechas} de ${total} hechas`;
+        }
+
+        function anadir() {
+            const texto = campo.value.trim();
+            if (texto === "") return;
+            const li = document.createElement("li");
+            const span = document.createElement("span");
+            span.textContent = texto;
+            const hecho = document.createElement("button");
+            hecho.textContent = "✓";
+            hecho.dataset.accion = "hecho";
+            const borrar = document.createElement("button");
+            borrar.textContent = "×";
+            borrar.dataset.accion = "borrar";
+            li.append(span, hecho, borrar);
+            lista.appendChild(li);
+            campo.value = "";
+            campo.focus();
+            resumen();
+        }
+
+        document.getElementById("anadir").addEventListener("click", anadir);
+        campo.addEventListener("keydown", e => { if (e.key === "Enter") anadir(); });
+
+        // Delegación: un solo manejador en la lista para todos los botones, también los nuevos
+        lista.addEventListener("click", (e) => {
+            const accion = e.target.dataset.accion;
+            if (!accion) return;
+            const li = e.target.closest("li");
+            if (accion === "hecho") li.classList.toggle("hecha");
+            if (accion === "borrar") li.remove();
+            resumen();
+        });
+
+        resumen();
+    </script>
+</body>
+
+</html>

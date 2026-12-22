@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 6 · Validar un DNI</title>
+</head>
+
+<body>
+    <h1>UF3 · Actividad 6</h1>
+    <input id="dni" placeholder="12345678Z" maxlength="9"> <button id="comprobar">Comprobar</button>
+    <p id="salida"></p>
+
+    <script>
+        const LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+        document.getElementById("comprobar").addEventListener("click", () => {
+            const dni = document.getElementById("dni").value.trim().toUpperCase();
+            const salida = document.getElementById("salida");
+
+            // 1. Formato: 8 cifras y una letra (los paréntesis guardan cada parte)
+            const partes = dni.match(/^(\d{8})([A-Z])$/);
+            if (!partes) {
+                salida.textContent = "Formato incorrecto";
+                return;
+            }
+
+            // 2. La letra: posición número % 23
+            const correcta = LETRAS[Number(partes[1]) % 23];
+            salida.textContent = partes[2] === correcta ? "DNI correcto" : "La letra debería ser " + correcta;
+        });
+    </script>
+</body>
+
+</html>

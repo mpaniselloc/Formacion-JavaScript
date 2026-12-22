@@ -1,8 +1,8 @@
-# Repaso · NF2 (RA4)
+# Repaso · RA4 · Arrays, funciones y objetos definidos por el programador
 
-Preguntas de **teoría** y de **código** para comprobar que dominas el módulo, con las **soluciones al final**.
+Preguntas de **teoría** y de **código** de este RA, con las **soluciones al final**.
 
-**Cómo usarlo:** contesta en papel y sin mirar, y después corrige con las **soluciones del final**. Las preguntas de código puedes comprobarlas en [`../scripts/NF2_scripts.html`](../scripts/NF2_scripts.html) (F12 → Consola).
+**Cómo usarlo:** contesta en papel y sin mirar, y después corrige con las **soluciones del final**. Las preguntas de código puedes comprobarlas en [`NF2_scripts.html`](../../scripts/NF2_scripts.html) (F12 → Consola). Cuando las domines, sigue con [**más preguntas de este RA**](../../mas_preguntas/NF2/RA4_mas_preguntas.md).
 
 ---
 

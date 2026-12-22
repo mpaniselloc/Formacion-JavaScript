@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Repaso NF3 · Scripts de las preguntas de código</title>
+</head>
+<body>
+    <h1>Repaso NF3 · Preguntas de código</h1>
+    <p>Abre la consola (F12). Cada pregunta sale en su propio grupo. <b>Responde primero en papel</b> y luego compara.</p>
+    <p>La 5.6 y la 5.7 se comprueban pulsando los botones de abajo.</p>
+
+    <!-- HTML de las preguntas -->
+    <div id="exterior" style="padding: 10px; background: #e2e8f0;"><button id="boton">5.6 · Púlsame</button></div>
+    <div id="exterior2" style="padding: 10px; background: #fde68a; margin-top: 6px;"><button id="boton2">5.7 · Púlsame (con stopPropagation)</button></div>
+
+    <div hidden>
+        <div id="contenedor"><p id="parrafo">Este es el texto original</p></div>
+        <div id="cabecera" class="principal destacado">Bienvenido</div>
+        <div id="lista">Elemento existente.</div>
+        <div id="contenedor2"><h1>Título</h1><p id="remover">Párrafo a eliminar.</p></div>
+        <ul id="lista2"><li>Item 1</li><li>Item Antiguo 2</li><li>Item 3</li></ul>
+        <ul id="l"><li>A</li><li>B</li><li>C</li></ul>
+    </div>
+
+    <script>
+        function pregunta(titulo, codigo) {
+            console.group(titulo);
+            try { codigo(); } catch (e) { console.log("❌ ERROR:", e.name + ": " + e.message); }
+            console.groupEnd();
+        }
+
+        // 5.6
+        document.getElementById("exterior").addEventListener("click", () => console.log("exterior (burbujeo)"));
+        document.getElementById("exterior").addEventListener("click", () => console.log("exterior (captura)"), true);
+        document.getElementById("boton").addEventListener("click", () => console.log("botón"));
+
+        // 5.7
+        document.getElementById("exterior2").addEventListener("click", () => console.log("exterior (burbujeo)"));
+        document.getElementById("exterior2").addEventListener("click", () => console.log("exterior (captura)"), true);
+        document.getElementById("boton2").addEventListener("click", e => { console.log("botón"); e.stopPropagation(); });
+
+        pregunta("5.11", function () {
+            console.log(/^\d{5}$/.test("08025"));
+            console.log(/^\d{5}$/.test("8025"));
+            console.log("Pista 3 y pista 12".match(/\d+/g));
+            console.log("eva@club.es".replace(/@.*/, "@***"));
+            console.log(/^[A-Z]{3}\d{3}$/i.test("abc123"));
+            console.log("2026-01-16".split(/-/));
+        });
+
+        pregunta("5.12", function () {
+            const codigo = /^[A-Z]{3}\d{3}\/\d{2}$/;
+            const nombre = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{5,100}$/;
+            const telefono = /^[6789]\d{8}$/;
+            console.log("DAW001/25", codigo.test("DAW001/25"), "· daw001/25", codigo.test("daw001/25"));
+            console.log("María José", nombre.test("María José"), "· Eva", nombre.test("Eva"));
+            console.log("600123456", telefono.test("600123456"), "· 500123456", telefono.test("500123456"));
+        });
+
+        pregunta("6.2", function () {
+            const parrafo = document.getElementById("parrafo");
+            const nodoTexto = parrafo.firstChild;
+            console.log("Tipo de nodo:", nodoTexto.nodeType);
+            console.log("Nombre del nodo:", nodoTexto.nodeName);
+            nodoTexto.nodeValue = "¡Texto modificado con éxito!";
+            console.log("Nuevo contenido del párrafo:", parrafo.textContent);
+        });
+
+        pregunta("6.3", function () {
+            const elemento = document.getElementById("cabecera");
+            console.log("Etiqueta:", elemento.tagName);
+            console.log("ID:", elemento.id);
+            console.log("Clases:", elemento.className);
+        });
+
+        pregunta("6.8", function () {
+            const lista = document.getElementById("lista");
+            const nuevoElemento = document.createElement("span");
+            nuevoElemento.textContent = " Nuevo elemento añadido.";
+            lista.appendChild(nuevoElemento);
+            console.log("Contenido del DIV:", lista.innerHTML);
+        });
+
+        pregunta("6.9", function () {
+            const contenedor = document.getElementById("contenedor2");
+            const parrafo = document.getElementById("remover");
+            contenedor.removeChild(parrafo);
+            console.log("Contenido final:", contenedor.innerHTML);
+        });
+
+        pregunta("6.10", function () {
+            const lista = document.getElementById("lista2");
+            const itemNuevo = document.createElement("li");
+            itemNuevo.textContent = "Item Nuevo";
+            lista.replaceChild(itemNuevo, lista.children[1]);
+            console.log(lista.innerHTML);
+        });
+
+        pregunta("6.11", function () {
+            const l = document.getElementById("l");
+            const textos = () => [...l.children].map(li => li.textContent).join(" ");
+            const d = document.createElement("li");
+            d.textContent = "D";
+            l.prepend(d);                                              console.log("1:", textos());
+            l.appendChild(l.children[1]);                              console.log("2:", textos());
+            l.insertBefore(l.lastElementChild, l.firstElementChild);   console.log("3:", textos());
+            l.children[2].remove();                                    console.log("4:", textos());
+        });
+    </script>
+</body>
+</html>

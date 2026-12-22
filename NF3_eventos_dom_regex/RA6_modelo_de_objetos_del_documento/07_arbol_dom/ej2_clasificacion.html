@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Navegar por la clasificación</title>
+</head>
+
+<body>
+    <style>
+        table { border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 4px 12px; }
+        tbody tr { cursor: pointer; }
+        .marcada { background: #fde68a; }
+    </style>
+
+    <h1>Liga de invierno</h1>
+    <table>
+        <thead><tr><th>#</th><th>Pareja</th><th>Puntos</th></tr></thead>
+        <tbody id="filas">
+            <tr><td>1</td><td>Eva y Leo</td><td>24</td></tr>
+            <tr><td>2</td><td>Ana y Toni</td><td>21</td></tr>
+            <tr><td>3</td><td>Sara y Juan</td><td>18</td></tr>
+            <tr><td>4</td><td>Olga y Paco</td><td>12</td></tr>
+        </tbody>
+    </table>
+    <p id="info">Haz clic en una pareja.</p>
+
+    <script>
+        const nombre = fila => fila ? fila.children[1].textContent : "ninguno";
+
+        document.getElementById("filas").addEventListener("click", (e) => {
+            const fila = e.target.closest("tr");
+            if (!fila) return;
+
+            // Quita la marca de la fila anterior y marca esta
+            document.querySelectorAll(".marcada").forEach(f => f.classList.remove("marcada"));
+            fila.classList.add("marcada");
+
+            document.getElementById("info").innerHTML =
+                `<b>${nombre(fila)}</b> · por delante: ${nombre(fila.previousElementSibling)} · por detrás: ${nombre(fila.nextElementSibling)}`;
+        });
+    </script>
+</body>
+
+</html>

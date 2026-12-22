@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Pedido con callbacks</title>
+</head>
+
+<body>
+    <style>
+        .error { color: #dc2626; font-weight: bold; }
+    </style>
+
+    <h1>Cocina del club</h1>
+    <select id="plato">
+        <option>Paella</option>
+        <option>Ensalada</option>
+        <option>Lasaña</option>
+    </select>
+    <button id="pedir">Hacer pedido</button>
+    <p><small>La lasaña está agotada.</small></p>
+    <ol id="pasos"></ol>
+
+    <script>
+        const AGOTADOS = ["Lasaña"];
+        const pasos = document.getElementById("pasos");
+
+        function anotar(texto, clase = "") {
+            const li = document.createElement("li");
+            li.textContent = new Date().toLocaleTimeString() + " · " + texto;
+            li.className = clase;
+            pasos.appendChild(li);
+        }
+
+        // Cada paso: callback(error, resultado)
+        function tomarNota(plato, callback) {
+            setTimeout(() => callback(null, "Nota tomada: " + plato), 1000);
+        }
+
+        function cocinar(plato, callback) {
+            setTimeout(() => {
+                if (AGOTADOS.includes(plato)) callback("No queda " + plato.toLowerCase(), null);
+                else callback(null, plato + " cocinada");
+            }, 2000);
+        }
+
+        function servir(plato, callback) {
+            setTimeout(() => callback(null, plato + " servida en la mesa"), 1000);
+        }
+
+        document.getElementById("pedir").addEventListener("click", (e) => {
+            const plato = document.getElementById("plato").value;
+            pasos.replaceChildren();
+            e.target.disabled = true;
+
+            // Callbacks anidados: cada paso empieza cuando acaba el anterior
+            tomarNota(plato, (error1, r1) => {
+                anotar(r1);
+                cocinar(plato, (error2, r2) => {
+                    if (error2) {
+                        anotar("Error: " + error2, "error");
+                        e.target.disabled = false;
+                        return;
+                    }
+                    anotar(r2);
+                    servir(plato, (error3, r3) => {
+                        anotar(r3);
+                        e.target.disabled = false;
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 10 · Biblioteca del club</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 16px; }
+        .campo { margin: 6px 0; }
+        .error { color: #dc2626; font-size: 0.85em; display: block; min-height: 1em; }
+        li button { margin-left: 6px; }
+    </style>
+</head>
+
+<body>
+    <h1>Biblioteca del club</h1>
+    <form id="formulario" novalidate>
+        <div class="campo"><input id="codigo" placeholder="LIB-0001" maxlength="8"><span class="error" data-error="codigo"></span></div>
+        <div class="campo"><input id="titulo" placeholder="Título" size="40"><span class="error" data-error="titulo"></span></div>
+        <div class="campo"><input id="socio" placeholder="Socio"><span class="error" data-error="socio"></span></div>
+        <button>Prestar</button>
+    </form>
+
+    <p>
+        <button id="mostrarTodos">Mostrar todos</button>
+        <button id="ocultarTodos">Ocultar todos</button>
+        <b id="contadores"></b>
+    </p>
+    <ul id="lista"></ul>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

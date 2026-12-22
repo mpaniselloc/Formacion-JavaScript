@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de cursos · MVC con fetch (Tu turno)</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <h1>Cursos de la escuela</h1>
+    <p>
+        <label>Nivel:
+            <select id="nivel">
+                <option value="">Todos</option>
+                <option>Iniciación</option>
+                <option>Intermedio</option>
+                <option>Avanzado</option>
+            </select>
+        </label>
+    </p>
+    <p id="estado"></p>
+    <p id="error" class="error" hidden><span></span> <button id="reintentar">Reintentar</button></p>
+    <div id="cursos" class="cursos"></div>
+
+    <script src="modelo.js"></script>
+    <script src="vista.js"></script>
+    <script src="controlador.js"></script>
+    <script>
+        const app = new Controlador(new Modelo(), new Vista());
+    </script>
+</body>
+
+</html>

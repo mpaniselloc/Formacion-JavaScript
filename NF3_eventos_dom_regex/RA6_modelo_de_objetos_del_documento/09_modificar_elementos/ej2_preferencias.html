@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Panel de preferencias</title>
+</head>
+
+<body>
+    <style>
+        body { transition: background 0.3s; }
+        .oscuro { background: #111827; color: #f3f4f6; }
+        .grande { font-size: 1.3em; }
+        .contraste { filter: contrast(1.6); }
+    </style>
+
+    <h1>Preferencias</h1>
+    <form id="preferencias">
+        <p><label><input type="checkbox" name="oscuro"> Modo oscuro</label></p>
+        <p><label><input type="checkbox" name="grande"> Letra grande</label></p>
+        <p><label><input type="checkbox" name="contraste"> Alto contraste</label></p>
+    </form>
+    <p>Recarga la página: tus preferencias se mantienen.</p>
+
+    <script>
+        const CLAVE = "club_preferencias";
+        const form = document.getElementById("preferencias");
+        const guardadas = JSON.parse(localStorage.getItem(CLAVE)) || {};
+
+        // Aplica una casilla: el nombre de la casilla es el de la clase
+        const aplicar = casilla => document.body.classList.toggle(casilla.name, casilla.checked);
+
+        // Al cargar: marcar las casillas guardadas y aplicarlas
+        for (const casilla of form.elements) {
+            casilla.checked = guardadas[casilla.name] === true;
+            aplicar(casilla);
+        }
+
+        // Un solo manejador para las tres (change burbujea hasta el formulario)
+        form.addEventListener("change", (e) => {
+            aplicar(e.target);
+            guardadas[e.target.name] = e.target.checked;
+            localStorage.setItem(CLAVE, JSON.stringify(guardadas));
+        });
+    </script>
+</body>
+
+</html>

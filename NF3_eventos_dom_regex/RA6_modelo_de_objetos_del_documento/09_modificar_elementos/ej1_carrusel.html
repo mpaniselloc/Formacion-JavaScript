@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Carrusel de pistas</title>
+</head>
+
+<body>
+    <style>
+        #foto { width: 320px; height: 180px; border-radius: 8px; color: #fff; display: flex; flex-direction: column;
+                align-items: center; justify-content: center; font-family: sans-serif; transition: background 0.3s; }
+        #foto h2 { margin: 0; }
+    </style>
+
+    <h1>Nuestras pistas</h1>
+    <div id="foto"><h2 id="titulo"></h2><p id="texto"></p></div>
+    <p>
+        <button id="anterior">‹ Anterior</button>
+        <span id="contador"></span>
+        <button id="siguiente">Siguiente ›</button>
+    </p>
+    <p><small>También con las flechas del teclado.</small></p>
+
+    <script>
+        const pistas = [
+            { titulo: "Central", color: "#2563eb", texto: "Cristal y grada para 200 personas" },
+            { titulo: "Norte", color: "#16a34a", texto: "Exterior, ideal en verano" },
+            { titulo: "Sur", color: "#dc2626", texto: "Muro e iluminación LED" },
+            { titulo: "Escuela", color: "#7c3aed", texto: "Para las clases de iniciación" }
+        ];
+        let indice = 0;
+        const foto = document.getElementById("foto");
+
+        function mostrar() {
+            const p = pistas[indice];
+            document.getElementById("titulo").textContent = p.titulo;
+            document.getElementById("texto").textContent = p.texto;
+            foto.style.background = p.color;
+            foto.dataset.indice = indice;
+            document.getElementById("contador").textContent = (indice + 1) + " / " + pistas.length;
+        }
+
+        // Circular: después del último vuelve al primero, y al revés
+        const siguiente = () => { indice = (indice + 1) % pistas.length; mostrar(); };
+        const anterior = () => { indice = (indice - 1 + pistas.length) % pistas.length; mostrar(); };
+
+        document.getElementById("siguiente").addEventListener("click", siguiente);
+        document.getElementById("anterior").addEventListener("click", anterior);
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") siguiente();
+            if (e.key === "ArrowLeft") anterior();
+        });
+
+        mostrar();
+    </script>
+</body>
+
+</html>

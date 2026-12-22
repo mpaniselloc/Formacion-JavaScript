@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 · Tablón de mensajes</title>
+</head>
+
+<body>
+    <style>
+        li { margin: 8px 0; }
+        li button { margin-left: 8px; }
+        .error { color: #dc2626; }
+    </style>
+
+    <h1>Tablón del club</h1>
+    <form id="formulario">
+        <input id="titulo" placeholder="Título" required>
+        <input id="cuerpo" placeholder="Mensaje" required size="40">
+        <button>Publicar</button>
+    </form>
+    <p id="estado">Cargando mensajes…</p>
+    <ul id="mensajes"></ul>
+
+    <script>
+        const API = "https://jsonplaceholder.typicode.com/posts";
+        const lista = document.getElementById("mensajes");
+        const estado = document.getElementById("estado");
+
+        // Comprueba la respuesta y la convierte (se usa en las tres peticiones)
+        function comprobar(r) {
+            if (!r.ok) throw new Error("Error " + r.status);
+            return r.json();
+        }
+
+        function crearMensaje(m) {
+            const li = document.createElement("li");
+            const titulo = document.createElement("b");
+            titulo.textContent = m.title;
+            const borrar = document.createElement("button");
+            borrar.textContent = "Borrar";
+            borrar.addEventListener("click", () => {
+                borrar.disabled = true;
+                fetch(`${API}/${m.id}`, { method: "DELETE" })
+                    .then(comprobar)
+                    .then(() => li.remove())
+                    .catch(e => { estado.className = "error"; estado.textContent = e.message; borrar.disabled = false; });
+            });
+            li.append(titulo, " · " + m.body.slice(0, 60) + "…", borrar);
+            return li;
+        }
+
+        fetch(API + "?_limit=10")
+            .then(comprobar)
+            .then(mensajes => {
+                mensajes.forEach(m => lista.appendChild(crearMensaje(m)));
+                estado.textContent = "";
+            })
+            .catch(e => { estado.className = "error"; estado.textContent = "No se pudieron cargar: " + e.message; });
+
+        document.getElementById("formulario").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nuevo = {
+                title: document.getElementById("titulo").value,
+                body: document.getElementById("cuerpo").value,
+                userId: 1
+            };
+            fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(nuevo)
+            })
+                .then(comprobar)
+                .then(creado => {
+                    lista.prepend(crearMensaje(creado));
+                    e.target.reset();
+                })
+                .catch(err => { estado.className = "error"; estado.textContent = err.message; });
+        });
+    </script>
+</body>
+
+</html>

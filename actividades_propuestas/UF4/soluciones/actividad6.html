@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF4 · Solución 6 · Buscador de usuarios</title>
+</head>
+
+<body>
+    <style>
+        li { cursor: pointer; }
+        li:hover { text-decoration: underline; }
+        #ficha { background: #f1f5f9; padding: 10px; border-radius: 8px; }
+    </style>
+
+    <h1>UF4 · Actividad 6</h1>
+    <input id="buscar" placeholder="Nombre o ciudad…">
+    <p id="estado">Cargando…</p>
+    <ul id="lista"></ul>
+    <div id="ficha"></div>
+
+    <script>
+        let usuarios = [];
+        const lista = document.getElementById("lista");
+
+        function pintar() {
+            const t = document.getElementById("buscar").value.trim().toLowerCase();
+            const encontrados = usuarios.filter(u => u.name.toLowerCase().includes(t) || u.address.city.toLowerCase().includes(t));
+            lista.innerHTML = encontrados.map(u => `<li data-id="${u.id}">${u.name} · ${u.address.city}</li>`).join("");
+            document.getElementById("estado").textContent = encontrados.length + " usuarios";
+        }
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(r => { if (!r.ok) throw new Error("Error " + r.status); return r.json(); })
+            .then(datos => { usuarios = datos; pintar(); })
+            .catch(e => document.getElementById("estado").textContent = "No se pudieron cargar: " + e.message);
+
+        document.getElementById("buscar").addEventListener("input", pintar);
+
+        lista.addEventListener("click", (e) => {
+            const li = e.target.closest("li");
+            if (!li) return;
+            const u = usuarios.find(x => x.id === Number(li.dataset.id));
+            document.getElementById("ficha").innerHTML =
+                `<b>${u.name}</b> (${u.username})<br>${u.email}<br>${u.phone}<br>${u.company.name}`;
+        });
+    </script>
+</body>
+
+</html>

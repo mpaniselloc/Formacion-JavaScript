@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>UF3 · Solución 9 · Carrusel con contador</title>
+</head>
+
+<body>
+    <style>
+        #foto { width: 320px; height: 160px; border-radius: 8px; color: #fff; display: flex; align-items: center; justify-content: center; font: bold 1.6rem sans-serif; }
+        #puntos button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #334155; background: #fff; margin: 3px; padding: 0; cursor: pointer; }
+        #puntos button.actual { background: #334155; }
+    </style>
+
+    <h1>UF3 · Actividad 9</h1>
+    <div id="foto"></div>
+    <p>
+        <button id="anterior">Anterior</button>
+        <span id="contador"></span>
+        <button id="siguiente">Siguiente</button>
+    </p>
+    <div id="puntos"></div>
+
+    <script>
+        const fotos = [
+            { titulo: "Pista central", color: "#2563eb" },
+            { titulo: "Cafetería", color: "#16a34a" },
+            { titulo: "Vestuarios", color: "#9333ea" },
+            { titulo: "Escuela", color: "#ea580c" },
+            { titulo: "Terraza", color: "#0891b2" }
+        ];
+        let actual = 0;
+        const puntos = document.getElementById("puntos");
+
+        // Un punto por foto, creado con el DOM
+        fotos.forEach((f, i) => {
+            const punto = document.createElement("button");
+            punto.title = f.titulo;
+            punto.dataset.indice = i;
+            puntos.appendChild(punto);
+        });
+
+        function mostrar() {
+            const foto = document.getElementById("foto");
+            foto.textContent = fotos[actual].titulo;
+            foto.style.background = fotos[actual].color;
+            document.getElementById("contador").textContent = (actual + 1) + " / " + fotos.length;
+            [...puntos.children].forEach((p, i) => p.classList.toggle("actual", i === actual));
+        }
+
+        document.getElementById("siguiente").addEventListener("click", () => { actual = (actual + 1) % fotos.length; mostrar(); });
+        document.getElementById("anterior").addEventListener("click", () => { actual = (actual - 1 + fotos.length) % fotos.length; mostrar(); });
+        puntos.addEventListener("click", (e) => {
+            if (e.target.dataset.indice === undefined) return;
+            actual = Number(e.target.dataset.indice);
+            mostrar();
+        });
+
+        mostrar();
+    </script>
+</body>
+
+</html>

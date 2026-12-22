@@ -30,4 +30,4 @@ Para regenerarlo, desde la raíz del repositorio:
 node herramientas/generar-pdf.js NF1_fundamentos_js/RA3_objetos_predefinidos_y_sesiones
 ```
 
-Preguntas de repaso de este RA: [`repaso/preguntas/NF1_preguntas.md`](../../repaso/preguntas/NF1_preguntas.md), apartado **RA3**.
+Preguntas de repaso de este RA: [`RA3_preguntas.md`](../../repaso/preguntas/NF1/RA3_preguntas.md) ([PDF](../../repaso/preguntas/NF1/RA3_preguntas.pdf)) y, para seguir practicando, [`RA3_mas_preguntas.md`](../../repaso/mas_preguntas/NF1/RA3_mas_preguntas.md) ([PDF](../../repaso/mas_preguntas/NF1/RA3_mas_preguntas.pdf)).
