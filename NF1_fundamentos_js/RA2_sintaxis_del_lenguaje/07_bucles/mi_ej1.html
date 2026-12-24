@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Horario de pistas</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 4px 12px;
+        }
+
+        .punta {
+            background: #ffe0b3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Ejercicio 1 · Horario de pistas</h1>
+
+    <script>
+        let html = "<table><tr><th>Franja</th><th>Tipo</th><th>Precio</th></tr>";
+
+        // 1. Un for con la hora de inicio de cada franja (de 9 a 20)
+        for (let hora = 9; hora < 21; hora++) {
+
+            // 2. Valores normales; si es hora punta, se cambian
+            let tipo = "Normal";
+            let precio = 8;
+            let clase = "";
+
+            if (hora >= 18) {
+                tipo = "Hora punta";
+                precio = 12;
+                clase = "punta";
+            }
+
+            // 3. Añade la fila con sus tres celdas
+            html += `<tr class="${clase}"><td>${hora}:00 - ${hora + 1}:00</td><td>${tipo}</td><td>${precio} €</td></tr>`;
+        }
+
+        html += "</table>";
+        document.write(html);
+
+    </script>
+</body>
+
+</html>

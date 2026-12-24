@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 · Validar con do…while</title>
+</head>
+
+<body>
+    <h1>Ejercicio 3 · Validar con do…while</h1>
+
+    <script>
+        // 1. do…while: pide un nivel entre 1 y 7 y repite mientras no sea válido
+        let nivel;
+
+        do {
+            nivel = parseInt(prompt("Introduce un nivel, entre 1 y 7: "));
+
+        } while (isNaN(nivel) || nivel < 1 || nivel > 7);
+
+
+        // 2. Muestra "Nivel X registrado"
+        document.body.innerHTML += "<p> Nivel: " + nivel + " registrado </p>";
+
+    </script>
+</body>
+
+</html>

@@ -59,6 +59,32 @@
         const pista = { numero: 4, tipo: "cristal", cubierta: true, precio: 12 };
         const horas = ["9:00", "10:00", "11:00"];
 
+        //Con for in para el objeto pista
+        for (let clave in pista) {
+            console.log(clave + " : " + pista[clave]);
+        }
+
+        //Con for of para el array de las horas
+        for (let hora of horas) {
+            console.log(hora);
+        }
+
+        //con foreach para mostrar las horas numeradas
+        horas.forEach(function (horas, indice) {
+            console.log((indice + 1) + " : " + horas);
+        });
+
+        //extra, contar las vocales de murcielagoç
+        let palabra = "murciélago";
+        let vocales = 0;
+
+        for (let letra of palabra.toLowerCase()) {
+            if ("aeiouáéíóú".includes(letra)) {
+                vocales++;
+            }
+        }
+        console.log("La palabra tiene " + vocales + " vocales");
+
 
         // ✍️ Tu turno 4 · traza (hazla antes en papel)
 
