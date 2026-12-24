@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Práctica · Funciones (Tu turno)</title>
 </head>
+
 <body>
     <h1>Práctica · Funciones</h1>
     <p>Rellena cada hueco cuando el README te diga <b>✍️ Tu turno</b>. Mira la consola (F12).</p>
@@ -16,13 +18,31 @@
     <script>
         // ✍️ Tu turno 1 · función calcularIVA(precio) y pruebas en consola
 
+        function calcularIVA(precio) {
+            const IVA = 1.21;
+            return precio * IVA;
+        }
+
+        console.log("El precio con IVA es de: " + calcularIVA(100).toFixed(2));
+
 
         // ✍️ Tu turno 2 · función calcular() para el botón
+        function calcular() {
+
+            let precio = parseFloat(document.getElementById("precio").value);
+            let total = calcularIVA(precio);
+            document.getElementById("resultado").textContent = "El precio con IVA es de: " + total.toFixed(2);
+        }
+
 
 
         // ✍️ Tu turno 3 · función flecha conIVA en una línea
 
+        const conIVA = precio => precio * 1.21;
+        console.log(" con IVA", conIVA(100), "tradicional", calcularIVA(100));
+
 
     </script>
 </body>
+
 </html>

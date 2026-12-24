@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 · Biblioteca de funciones</title>
+</head>
+
+<body>
+    <h1>Ejercicio 1 · Biblioteca de funciones</h1>
+    <p>Abre la consola (F12).</p>
+
+    <script>
+        // 1. esPar(n): devuelve true o false
+
+        function esPar(numero) {
+            return numero % 2 === 0;
+        }
+
+
+        // 2. mayor(a, b, c): devuelve el mayor de los tres, sin Math.max
+
+        function mayor(num1, num2, num3) {
+            if (num1 >= num2 && num1 >= num3) return num1;
+            else if (num2 >= num1 && num2 >= num3) return num2;
+            else return num3;
+        }
+
+
+        // 3. precioPista(dia, socio): tarifa con switch y 20 % de descuento si es socio
+
+        function precioPista(dia, socio) {
+            let precio;
+            switch (dia) {
+                case "lunes":
+                case "martes":
+                case "miercoles":
+                case "jueves":
+                    precio = 8;
+                    break;
+                case "viernes":
+                    precio = 10;
+                    break;
+                case "sabado":
+                case "domingo":
+                    precio = 12;
+                    break;
+                default:
+                    return null;
+            }
+            if (socio) {
+                precio *= 0.8;
+                return precio;
+            }
+            else return precio;
+
+        }
+
+
+        // 4. repetir(texto, veces): devuelve el texto repetido, con un bucle
+
+        function repetir(texto, veces) {
+            let resultadoFinal = "";
+            for (let i = 0; i < veces; i++) {
+                resultadoFinal += texto;
+            }
+            return resultadoFinal;
+        }
+
+
+        // Pruebas
+
+    </script>
+</body>
+
+</html>
